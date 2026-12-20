@@ -20,12 +20,28 @@ Todo o conteúdo fica em arquivos JSON, separados do código:
 
 Ao abrir, o app (`boot.js`) usa a cópia mais nova entre a guardada no aparelho e a que veio com ele, e confere em segundo plano se há uma versão nova no GitHub Pages. Se houver, baixa e oferece recarregar. Não precisa reinstalar nada.
 
-## Publicar conteúdo novo
+## Publicar (um comando só)
 
-1. Edite os JSON em `content/` (e grave os áudios novos, se houver frases novas).
-2. Se gravou áudio: `python tools/pack_audio.py`
-3. Confira e gere o manifesto: `python tools/build_content.py`
-4. Faça commit e push. Em 1 a 2 minutos o GitHub Pages atualiza, e os amigos veem na próxima vez que abrirem o app.
+Depois de mudar conteúdo, código ou imagens:
+
+```
+python tools/publish.py "O que mudou"
+```
+
+O script:
+1. Converte as quebras de linha do Windows (CRLF) para LF, para os arquivos baterem com o que o GitHub serve.
+2. Confere o conteúdo e gera `content/manifest.json` (aulas, itens da loja, eventos, conquistas).
+3. Sobe a versão do cache offline (`sw.js`) quando arquivos do app mudaram.
+4. Gera `live/latest.json`, a atualização de código que os Androids baixam sem reinstalar.
+5. Faz o commit e manda primeiro para o branch `publish-check`. O workflow **Check** confere a sintaxe e abre o site num Chrome na nuvem: o código do app precisa rodar até o fim. **Só se passar** ele move o `main`, que é o que os amigos recebem. Se falhar, nada vai para o ar: corrija e rode de novo (ele retoma de onde parou).
+6. Espera o GitHub Pages e confere os arquivos publicados.
+
+Opções:
+- `--apk`: depois de publicar, gera um APK novo (build, teste no emulador e release, uns 10 minutos). Só é preciso quando mudam `package.json`, `capacitor.config.json`, `assets/` ou o workflow do Android; o script avisa quando for o caso.
+- `--audio`: reempacota as gravações de `../Methuselah-audio-src` antes (frases novas).
+- `--dry-run`: só confere e mostra o que seria publicado, sem commit nem push.
+
+Os amigos recebem o conteúdo novo na próxima vez que abrirem o app; o código novo do Android, no reinício seguinte.
 
 ### Quando o conteúdo precisa de código novo
 
@@ -60,7 +76,7 @@ Em `localhost` o app usa sempre os arquivos do disco. Use `http://localhost:8765
 ## Atualizar o código sem reinstalar (Android)
 
 - O app usa o plugin `@capgo/capacitor-updater` no modo manual, **sem conta na Capgo**: estatísticas e consultas aos servidores deles estão desligadas em `capacitor.config.json`.
-- Depois de mudar `app.js`, `index.html`, `avatar.js`, imagens etc.: rode `python tools/build_live.py` e faça o push. Ele escreve `live/latest.json` com todos os arquivos e o SHA-256 de cada um.
+- Depois de mudar `app.js`, `index.html`, `avatar.js`, imagens etc.: `python tools/publish.py` já gera a atualização (`tools/build_live.py`). Ele escreve `live/latest.json` com todos os arquivos e o SHA-256 de cada um.
 - Ao abrir (e ao voltar para o app), o celular lê esse arquivo, baixa só o que mudou direto do GitHub Pages, confere cada hash e troca para o código novo quando o app for fechado ou ficar em segundo plano.
 - Se o código novo não iniciar em 15 segundos, o plugin volta sozinho para a última versão que funcionava.
 - `MIN_NATIVE` em `tools/build_live.py`: suba para o número do próximo APK quando o código precisar de algo que só um APK novo tem (plugin ou permissão nova). APKs antigos ficam no código anterior até instalarem o novo.
