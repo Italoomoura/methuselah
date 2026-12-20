@@ -1,0 +1,5 @@
+# keep LF everywhere so file hashes match between Windows and the published copy
+* text=auto eol=lf
+*.mp3 binary
+*.png binary
+*.webp binary
