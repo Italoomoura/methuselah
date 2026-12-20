@@ -896,7 +896,7 @@ function onboarding() {
   ];
   app.innerHTML = steps[onbStep]();
   const n = $("#n");
-  if (onbStep === 1) { const i = $("#nm"); i.focus(); i.oninput = () => { S.name = i.value.trim(); n.disabled = !S.name; }; i.onkeydown = e => e.key === "Enter" && S.name && n.click(); }
+  if (onbStep === 1) { const i = $("#nm"); i.focus(); i.oninput = () => { S.name = i.value.trim(); n.disabled = !S.name; }; i.onkeydown = e => { if (e.key === "Enter" && S.name) n.click(); }; /* braces: an on-handler that returns false cancels the key */ }
   if (onbStep === 2) { S.avatarSet = true; avatarEditor($("#avEd"), false); }
   if (onbStep === 3) $$("[data-goal]").forEach(b => b.onclick = () => { S.goal = +b.dataset.goal; $$("[data-goal]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
   if (n) n.onclick = () => { onbStep++; save(); onboarding(); };
@@ -1246,7 +1246,7 @@ function viewFriends() {
     const q = fq.trim().toLowerCase();
     if (!q) return res.innerHTML = "";
     const hits = vis.filter(o => clip(o.name).toLowerCase().includes(q) || clip(o.code, 6).toLowerCase() === q).slice(0, 6);
-    res.innerHTML = hits.length ? hits.map(o => personRow(o, iFollow(o.id) ? `<small class="note">following</small>` : `<button class="btn sm" data-follow="${esc(o.id)}">Follow</button>`)).join("") : `<p class="note">${leagueCol ? "Nobody by that name or code yet. Friends appear once they open the app." : "No shared database here."}</p>`;
+    res.innerHTML = hits.length ? hits.map(o => personRow(o, iFollow(o.id) ? `<small class="note">following</small>` : `<button class="btn sm" data-follow="${esc(o.id)}">Follow</button>`)).join("") : `<p class="note">${leagueCol ? "Nobody by that name or code yet. Friends appear once they open the app." : (cloudOn() && fb ? "Join or start a group first: you can find friends only inside your group." : "No shared database here.")}</p>`;
     bindRows(res);
   };
   $("#fq").oninput = e => { fq = e.target.value; search(); };
