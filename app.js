@@ -39,6 +39,7 @@ const fresh = () => ({
   feed: [], achGot: {}, following: {}, blocked: {}, removed: {}, reacts: {}, giftsOut: [], giftsIn: {}, hideFeed: false,
   code: "", eggs: {}, theme: "", caw: false, achInit: false, track: "vic",
   owned: {}, potions: [], potionMs: 0, potionDay: "", freezes: 0, frozen: {}, freezeNote: "",
+  soc: null, socQuests: {}, parlour: null,
   legend: {}, dailyDone: "", methRun: 0, methBest: 0, methSeasons: 0, methSeen: false,
   evt: {}, evPieces: {}, evSeen: ""
 });
@@ -79,7 +80,8 @@ function publicProfile() {
     name: S.name || "Anonymous", week: weekKey(), weekXP: S.weekXP[weekKey()] || 0, league: S.league, level: levelInfo().L, streak: streak(),
     xp: S.xp, created: S.created, code: S.code, avatar: AVATAR.clean(S.avatar), ach: Object.keys(S.achGot).length,
     following: S.following, blocked: S.blocked, removed: S.removed,
-    feed: S.hideFeed ? [] : S.feed.slice(-40), reacts: S.reacts, gifts: S.giftsOut.slice(-20), updated: Date.now()
+    feed: S.hideFeed ? [] : S.feed.slice(-40), reacts: S.reacts, gifts: S.giftsOut.slice(-20), updated: Date.now(),
+    soc: S.soc && S.soc.g === S.group ? S.soc : null, parlour: S.parlour && S.parlour.g === S.group ? S.parlour : null
   };
 }
 
@@ -682,7 +684,7 @@ function nextEx() {
   (ex.refs || [ex.ref]).forEach(id => id && seen(id));
   L.answered = false;
   const sayBtns = t => `<button class="say" data-say="${esc(t)}" aria-label="Listen">${I.play}</button><button class="say slow" data-slow="${esc(t)}" aria-label="Listen slowly">${I.slow}</button>`;
-  let body = `<p class="kind">${ex.type === "dialogue" ? "Reply to " + NAMES[ex.who || "ophelia"].replace(" the tavern keeper", "") : (KIND[ex.type] || "").replace("ERA English", langOfEra(ex.era)).replace("ERA", ex.era || "Victorian")}${L.kind === "practice" ? " · practice" : ""}</p>`;
+  let body = `<p class="kind">${ex.type === "dialogue" ? "Reply to " + NAMES[ex.who || "ophelia"].replace(" the tavern keeper", "") : (KIND[ex.type] || "").replace("ERA English", langOfEra(ex.era)).replace("ERA", ex.era || "Victorian")}${L.id === "parlour" ? " · parlour game" : L.kind === "practice" ? " · practice" : ""}</p>`;
   const foot = `<button class="btn wide" id="check" disabled>Check</button>`;
   switch (ex.type) {
     case "choose": case "place":
@@ -843,6 +845,7 @@ function finishLesson() {
   else xp = xpFor(o.id, perfect);
   if (o.kind === "legend") { passed = acc >= C.econ.legendPass; if (passed && !S.legend[o.part]) { S.legend[o.part] = Date.now(); feedEvent("legend", o.part + 1); o.crowned = true; } if (!passed) { xp = 0; msg = `You need ${C.econ.legendPass}% for the crown. Try again: the exercises change every time.`; } }
   if (o.id === "daily" && passed) S.dailyDone = today();
+  if (o.id === "parlour") S.parlour = { day: today(), g: S.group, score: o.total - o.firstWrong, ms: Date.now() - o.t0 };
   if (o.kind === "test") { passed = acc >= 70; if (passed) { if (o.id.startsWith("sectest")) { const t = C.parts[o.part].track, s = secOf(o.part), k = secKey(t, s); if (!S.tests[k]) feedEvent("section", C.tracks.findIndex(T => T.id === t) + 1 + (s - 1) * 100); S.tests[k] = 1; } else { if (!S.tests["p" + o.part]) feedEvent("part", o.part + 1); S.tests["p" + o.part] = 1; } } else { xp = 0; msg = "So close: get 70% right first time to pass. Review the Tips and try again."; } }
   if (passed) {
     if (o.kind !== "practice") { S.attempts[o.id] = (S.attempts[o.id] || 0) + 1; if (o.kind === "task") S.done[o.id] = 1; }
@@ -860,7 +863,7 @@ function finishLesson() {
   const say = o.kind === "task" ? (findRef(o.exs.find(e => e.ref && ITEMS[e.ref]?.kind === "s")?.ref) || ITEMS[`p${o.part}s0`]) : null;
   L = null;
   app.innerHTML = `<div class="lesson"><div class="done ${perfect && passed ? "glow" : ""}">${ch("edgar", passed ? "excited" : "sad", passed ? "bounce" : "shake")}
-    <h1>${!passed ? "Almost there" : o.crowned ? "Legendary!" : o.kind === "legend" ? "Crown defended!" : o.id === "daily" ? "Daily practice done!" : o.kind === "practice" ? "Practice done!" : perfect ? "Flawless lesson!" : o.kind === "test" ? "Test complete!" : "Lesson complete!"}</h1>
+    <h1>${!passed ? "Almost there" : o.crowned ? "Legendary!" : o.kind === "legend" ? "Crown defended!" : o.id === "daily" ? "Daily practice done!" : o.id === "parlour" ? "Parlour game done!" : o.kind === "practice" ? "Practice done!" : perfect ? "Flawless lesson!" : o.kind === "test" ? "Test complete!" : "Lesson complete!"}</h1>
     ${msg ? `<p>${esc(msg)}</p>` : ""}
     <div class="cards"><div class="card"><small>XP${o.doubled ? " ×2" : ""}</small><b>+${xp}</b></div><div class="card g"><small>Accuracy</small><b>${acc}%</b></div><div class="card f"><small>Time</small><b>${min} min</b></div></div>
     ${say && passed ? `<div class="today"><small>Say it to a friend today</small><p>${esc(P.sayToday)}</p><small style="font-weight:600">Instead of: ${esc(ITEMS[Object.keys(ITEMS).find(k => ITEMS[k].en === P.sayToday)]?.mod || "")}</small> <button class="say" data-say="${esc(P.sayToday)}" aria-label="Listen">${I.play}</button></div>` : ""}
@@ -870,7 +873,7 @@ function finishLesson() {
   if (passed) { confetti(perfect); S.caw && S.eggs[21] ? caw() : chime(perfect ? [523, 659, 784, 1047] : [523, 659, 784]); }
   if (newAch.length) setTimeout(() => toast("Achievement: " + newAch.join(", ")), 600);
   $("#next").onclick = () => {
-    tab = (o.kind === "legend" || o.id === "daily") && methOpen() ? "meth" : "path";
+    tab = (o.kind === "legend" || o.id === "daily") && methOpen() ? "meth" : o.id === "parlour" ? "friends" : "path";
     const chest = o.kind === "test" && passed && !o.id.startsWith("sectest") && !S.chests[o.part] ? () => openChest(o.part) : null;
     if (lvUp) return levelUp(lvUp, chest);
     if (chest) return chest();
@@ -1187,6 +1190,7 @@ function onOthers() {
       earn(v, "gift from " + clip(o.name)); toast(`${clip(o.name) || "A friend"} sent you ${v} sovereigns`); changed = true;
     }
   }
+  if (checkQuest()) changed = true;
   if (checkAch().length) changed = true;
   if (changed) save();
   if (changed) syncFriends();
@@ -1220,6 +1224,7 @@ function eventText(e) {
     case "legend": { const P = C.parts[v - 1]; return P ? `earned the legendary crown in part ${localPart(v - 1) + 1} of the ${esc(TRK(P.track).name)} track` : ""; }
     case "event": { const E = C.events[v - 1]; return E ? `finished every mission of ${esc(E.name)}` : ""; }
     case "season": return `held the Methuselah league for ${v} season${v === 1 ? "" : "s"} in a row`;
+    case "quest": return "completed a weekly society quest";
     case "ach": return `earned the achievement \u201c${esc(clip(e.v, 40))}\u201d`;
     default: return "";
   }
@@ -1282,9 +1287,7 @@ function viewFriends() {
   search();
   $("#copyInv").onclick = () => {
     const web = "https://italoomoura.github.io/methuselah/";
-    const text = `Join me on Methuselah and learn Victorian English! My friend code is ${S.code}. ${web}#add=${S.code}`;
-    if (NP.Share) return NP.Share.share({ title: "Methuselah", text, dialogTitle: "Invite a friend" }).catch(() => {});
-    navigator.clipboard?.writeText(text).then(() => toast("Invite copied"), () => toast("Could not copy here"));
+    shareText(`Join me on Methuselah and learn Victorian English! My friend code is ${S.code}. ${web}#add=${S.code}`, "Invite a friend");
   };
   $("#mkAv") && ($("#mkAv").onclick = wardrobe);
   bindGroupCard();
@@ -1372,7 +1375,7 @@ window.addEventListener("methuselah-content", () => {
     <div class="row"><button class="btn wide" id="ok">Reload now</button><button class="btn ghost" id="later">Later</button></div></div>`,
     sh => { $("#ok", sh).onclick = () => { save(); location.reload(); }; $("#later", sh).onclick = closeSheet; });
 });
-if (location.hostname === "localhost") window.__dbg = { get L() { return L; }, get S() { return S; }, spokenTexts, render, bgRender, save, levelUp, finishLesson, buildTask, RECIPES, startLesson, openNode }; // local testing only
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__dbg = { get L() { return L; }, get S() { return S; }, spokenTexts, render, bgRender, save, levelUp, finishLesson, buildTask, RECIPES, startLesson, openNode }; // local testing only
 render();
 if ("serviceWorker" in navigator && !inFrame && !NATIVE && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
 
@@ -1513,21 +1516,137 @@ function setGroup(g) {
   if (S.group && fb && S.pid) fb.fs.deleteDoc(fb.fs.doc(fb.db, "groups", S.group, "league", S.pid)).catch(() => {});
   S.group = g; save(); joinGroup(g); render();
 }
+function shareText(text, title) {
+  if (NP.Share) return NP.Share.share({ title: "Methuselah", text, dialogTitle: title }).catch(() => {});
+  navigator.clipboard?.writeText(text).then(() => toast("Invite copied"), () => toast("Could not copy here"));
+}
+
+/* ---------- societies: a crest, a weekly quest filled together, a parlour game every day ---------- */
+// The society is the old group (same code and rows). Its name and crest travel in each member's row; the newest wins.
+var SOC_FIELD = ["#9b2335", "#2a4d8f", "#2e6b3f", "#5e3a74", "#2b2b2b", "#1b4b4f"];
+var SOC_FIELDN = ["Crimson", "Azure", "Green", "Purple", "Sable", "Teal"];
+var SOC_METAL = ["#d9b04a", "#ece6d8"];
+var SOC_SHAPES = ["M10 8H90V58C90 86 70 102 50 112C30 102 10 86 10 58Z", "M10 8H90V66A40 40 0 0 1 10 66Z", "M14 8H86V108L50 90L14 108Z"];
+var SOC_SHAPEN = ["Shield", "Round shield", "Banner"];
+var SOC_DIVN = ["Plain", "Halved", "Chevron", "Chief"];
+var SOC_CHARGEN = ["Crown", "Book", "Key", "Star", "Quill", "Ship", "Sword", "Rose"];
+var SOC_MOTTOS = ["Verba volant", "Hwæt!", "Sapere aude", "Festina lente", "Nil sine labore", "Per verba ad astra", "Forsooth, onward", "Thus endeth the lesson"];
+var SOC_KEYS = { shape: 3, field: 6, div: 4, metal: 2, charge: 8, motto: 8 };
+var SOC_GOAL = 250, SOC_PRIZE = 60;
+function socClean(c) { c = obj(c); const o = {}; for (const k in SOC_KEYS) o[k] = Math.min(SOC_KEYS[k] - 1, Math.max(0, Math.floor(num(c[k])))); return o; }
+function socRandom() { const o = {}; for (const k in SOC_KEYS) o[k] = Math.random() * SOC_KEYS[k] | 0; return o; }
+function socCharge(n, m) {
+  const ink = "#1d1a16", s = `fill="${m}" stroke="${ink}" stroke-width="2" stroke-linejoin="round"`;
+  switch (n) {
+    case 0: return `<path ${s} d="M30 72 27 44 39 55 50 38 61 55 73 44 70 72Z"/><rect ${s} x="29" y="72" width="42" height="7" rx="2"/>`;
+    case 1: return `<path ${s} d="M50 48C42 42 33 42 26 44V75C33 73 42 73 50 79C58 73 67 73 74 75V44C67 42 58 42 50 48Z"/><path d="M50 48V79" stroke="${ink}" stroke-width="2"/>`;
+    case 2: { const d = "M46 58H76M70 58V67M63 58V65"; return `<g fill="none" stroke-linecap="round"><path d="${d}" stroke="${ink}" stroke-width="9"/><circle cx="37" cy="58" r="9" stroke="${ink}" stroke-width="9"/><path d="${d}" stroke="${m}" stroke-width="5"/><circle cx="37" cy="58" r="9" stroke="${m}" stroke-width="5"/></g>`; }
+    case 3: { const pts = Array.from({ length: 10 }, (_, i) => { const r = i % 2 ? 10 : 24, a = Math.PI * (i / 5 - 0.5); return `${(50 + r * Math.cos(a)).toFixed(1)},${(60 + r * Math.sin(a)).toFixed(1)}`; }); return `<polygon ${s} points="${pts.join(" ")}"/>`; }
+    case 4: return `<path ${s} d="M71 32C54 36 40 52 33 82C46 67 61 53 71 32Z"/><path d="M33 82 53 56" stroke="${ink}" stroke-width="2"/>`;
+    case 5: return `<path d="M50 66V34" stroke="${ink}" stroke-width="3"/><path ${s} d="M52 37 68 62H52Z"/><path ${s} d="M48 40 33 62H48Z"/><path ${s} d="M26 66H74L65 79H35Z"/>`;
+    case 6: return `<path ${s} d="M47 30 50 24 53 30V68H47Z"/><rect ${s} x="37" y="68" width="26" height="6" rx="2"/><rect ${s} x="47" y="74" width="6" height="9"/><circle ${s} cx="50" cy="87" r="4"/>`;
+    default: return Array.from({ length: 5 }, (_, i) => { const a = Math.PI * (i * 0.4 - 0.5); return `<circle ${s} cx="${(50 + 11 * Math.cos(a)).toFixed(1)}" cy="${(59 + 11 * Math.sin(a)).toFixed(1)}" r="9"/>`; }).join("") + `<circle ${s} cx="50" cy="59" r="6" fill="#b8862b"/>`;
+  }
+}
+var crestN = 0;
+function crestSvg(c, size = 64) {
+  c = socClean(c); const id = "crest" + ++crestN, shape = SOC_SHAPES[c.shape];
+  const alt = SOC_FIELD[(c.field + 3) % 6];
+  const div = ["", `<rect x="50" width="50" height="120" fill="${alt}"/>`, `<path d="M0 94 50 58 100 94V110L50 74 0 110Z" fill="${alt}"/>`, `<rect width="100" height="30" fill="${alt}"/>`][c.div];
+  return `<svg class="crest" viewBox="0 0 100 120" width="${size}" height="${Math.round(size * 1.2)}" aria-hidden="true"><defs><clipPath id="${id}"><path d="${shape}"/></clipPath></defs>`
+    + `<g clip-path="url(#${id})"><rect width="100" height="120" fill="${SOC_FIELD[c.field]}"/>${div}</g>${socCharge(c.charge, SOC_METAL[c.metal])}<path d="${shape}" fill="none" stroke="#1d1a16" stroke-width="3"/></svg>`;
+}
+function socMeta() {
+  let best = S.soc && S.soc.g === S.group ? S.soc : null;
+  for (const o of groupRows) { const x = obj(o.soc); if (x.g === S.group && num(x.at) > num(best?.at)) best = x; }
+  return { name: clip(best?.name, 28) || "A nameless society", crest: socClean(best?.crest) };
+}
+function socMembers() { return [{ me: true, id: uid, ...publicProfile() }, ...groupRows.filter(o => o.id !== uid && !hiddenPair(o))]; }
+function socQuest() {
+  const wk = weekKey(), mem = socMembers();
+  const sum = mem.reduce((a, o) => a + (o.week === wk ? Math.min(20000, Math.max(0, num(o.weekXP))) : 0), 0);
+  const goal = SOC_GOAL * Math.max(2, mem.length);
+  return { sum, goal, done: sum >= goal, key: S.group + "|" + wk };
+}
+// The quest is full: every member collects the prize once, on their own phone.
+function checkQuest() {
+  if (!S.group || !S.onboarded || !groupRows.length) return false;
+  S.socQuests = obj(S.socQuests);
+  const q = socQuest(); if (!q.done || S.socQuests[q.key]) return false;
+  S.socQuests[q.key] = Date.now(); earn(SOC_PRIZE, "society quest"); feedEvent("quest", Object.keys(S.socQuests).length);
+  toast(`${socMeta().name} filled the weekly quest: +${SOC_PRIZE} sovereigns`);
+  return true;
+}
+var playedParlour = () => !!S.parlour && S.parlour.day === today() && S.parlour.g === S.group;
+var fmtMs = ms => { const t = Math.round(num(ms) / 1000); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+// Same five questions for every member today: the seed is the society code and the date.
+function startParlour() {
+  if (playedParlour()) return toast("You played today's game. A new one tomorrow");
+  const seed = S.group + today(), pool = C.parts.map((P, i) => P.track === "vic" ? i : -1).filter(i => i >= 0);
+  const part = pool[Math.floor(rng(seed)() * pool.length)];
+  closeSheet(); startLesson({ kind: "practice", id: "parlour", exs: buildTask(part, ["chooseSent", "fill", "dialogue", "chooseWordRev", "buildModEn"], seed).filter(Boolean), part });
+}
 function groupCard() {
   if (!fb) return `<p class="note">${cloudErr === "offline" ? "You are offline: friends appear when you connect again." : "Connecting to your friends..."}</p>`;
-  if (!S.group) return `<div class="wotd groupcard"><div class="grow"><b style="font-size:18px">Groups</b><small>Friends no longer need a group: add them with their friend code above. A group is an extra, private ranking for a circle of friends.</small>
-    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" id="gNew">Start a group</button><button class="btn ghost sm" id="gJoin">Join with a code</button></div></div></div>`;
-  return `<p class="note">Group code: <b class="code">${esc(fmtCode(S.group))}</b> · ${others.filter(o => o.id !== uid).length} other${others.filter(o => o.id !== uid).length === 1 ? "" : "s"} in the group · <button class="link" id="gJoin">Change group</button></p>`;
+  if (!S.group) return `<div class="wotd groupcard"><div class="grow"><b style="font-size:18px">Societies</b><small>Found a society with your circle of friends: your own crest, a weekly quest you fill together and a parlour game every day.</small>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" id="gNew">Found a society</button><button class="btn ghost sm" id="gJoin">Join with a code</button></div></div></div>`;
+  const m = socMeta(), q = socQuest();
+  return `<button class="wotd soccard" id="socOpen">${crestSvg(m.crest, 56)}<span class="grow"><b style="font-size:20px">${esc(m.name)}</b>
+    <small>Weekly quest ${q.sum}/${q.goal} XP${q.done ? " · filled!" : ""} · ${playedParlour() ? "parlour game played" : "today's parlour game awaits"}</small>
+    <span class="bar"><span style="width:${Math.min(100, Math.round(100 * q.sum / q.goal))}%"></span></span></span></button>`;
 }
 function bindGroupCard() {
-  $("#gNew") && ($("#gNew").onclick = () => { setGroup(rndCode(12)); toast("Group started: copy the invite and send it to your friends"); });
-  $("#gJoin") && ($("#gJoin").onclick = () => sheet(`<h2>Join a group</h2><p>Paste the group code a friend sent you (12 letters and numbers).</p>
+  $("#gNew") && ($("#gNew").onclick = () => { setGroup(rndCode(12)); S.soc = { g: S.group, name: "", crest: socRandom(), at: Date.now() }; save(); crestEditor(true); });
+  $("#socOpen") && ($("#socOpen").onclick = societySheet);
+  $("#gJoin") && ($("#gJoin").onclick = () => sheet(`<h2>Join a society</h2><p>Paste the society code a friend sent you (12 letters and numbers).</p>
     <div class="field"><input id="gc" placeholder="ABCD-EFGH-JKLM" autocomplete="off" style="font-size:20px;letter-spacing:.08em;text-transform:uppercase"></div>
-    ${S.group ? `<p class="note">You leave your current group: your progress stays, but you appear only in the new group.</p>` : ""}
+    ${S.group ? `<p class="note">You leave your current society: your progress and friends stay.</p>` : ""}
     <div class="row"><button class="btn wide" id="ok">Join</button><button class="btn ghost" id="no">Cancel</button></div>`, sh => {
-      $("#ok", sh).onclick = () => { const g = groupCode($("#gc", sh).value); if (!g) return toast("That code does not look right: 12 letters and numbers"); closeSheet(); setGroup(g); toast("Welcome to the group!"); };
+      $("#ok", sh).onclick = () => { const g = groupCode($("#gc", sh).value); if (!g) return toast("That code does not look right: 12 letters and numbers"); closeSheet(); setGroup(g); toast("Welcome to the society!"); };
       $("#no", sh).onclick = closeSheet;
     }));
+}
+function societySheet() {
+  const m = socMeta(), q = socQuest(), mem = socMembers(), wk = weekKey(), who = o => o.me ? "You" : esc(clip(o.name) || "Anonymous");
+  const table = mem.filter(o => obj(o.parlour).day === today()).map(o => ({ o, sc: Math.min(5, Math.max(0, num(o.parlour.score))), ms: num(o.parlour.ms) })).sort((a, b) => b.sc - a.sc || a.ms - b.ms);
+  const ranked = mem.map(o => ({ o, w: o.week === wk ? num(o.weekXP) : 0 })).sort((a, b) => b.w - a.w);
+  const row = (o, line) => `<div class="frow"><span class="fwho">${AVATAR.svg(o.avatar, 40, "")}<span><b>${line}</b></span></span></div>`;
+  sheet(`<div class="socsheet"><div class="sochead">${crestSvg(m.crest, 84)}<div><h2>${esc(m.name)}</h2><p class="motto">\u201c${esc(SOC_MOTTOS[m.crest.motto])}\u201d</p>
+      <small class="note">${mem.length} member${mem.length === 1 ? "" : "s"} · code <b class="code">${esc(fmtCode(S.group))}</b></small></div></div>
+    <h3>This week's quest</h3><p class="note">Fill the library together: ${q.sum} of ${q.goal} XP. When it is full, every member gets ${SOC_PRIZE} sovereigns.</p>
+    <div class="bar"><span style="width:${Math.min(100, Math.round(100 * q.sum / q.goal))}%"></span></div>
+    <h3>Today's parlour game</h3><p class="note">Five questions, the same for every member today. One try each: the most right answers wins, then the fastest.</p>
+    ${table.length ? `<div class="rank">${table.map((t, i) => row(t.o, `${i + 1}. ${who(t.o)} <small>${t.sc}/5 · ${fmtMs(t.ms)}</small>`)).join("")}</div>` : `<p class="note">Nobody has played today yet.</p>`}
+    ${playedParlour() ? "" : `<button class="btn wide" id="parlour">Play today's game</button>`}
+    <h3>Members this week</h3><div class="rank">${ranked.map(({ o, w }) => row(o, `${who(o)} <small>${w} XP this week</small>`)).join("")}</div>
+    <div class="row"><button class="btn ghost" id="socInv">Send invite</button><button class="btn ghost" id="socEdit">Edit the crest</button></div>
+    <p style="text-align:center"><button class="link" id="socLeave">Leave the society</button></p></div>`, sh => {
+    $("#parlour", sh) && ($("#parlour", sh).onclick = startParlour);
+    $("#socInv", sh).onclick = () => shareText(`Join our society, ${m.name}, on Methuselah! Society code: ${fmtCode(S.group)}. https://italoomoura.github.io/methuselah/#join=${S.group}`, "Invite to the society");
+    $("#socEdit", sh).onclick = () => crestEditor(false);
+    $("#socLeave", sh).onclick = () => sheet(`<h2>Leave ${esc(m.name)}?</h2><p>Your friends and progress stay. You can join again with the code.</p>
+      <div class="row"><button class="btn wide" id="y">Leave</button><button class="btn ghost" id="n">Stay</button></div>`, s2 => {
+        $("#y", s2).onclick = () => { closeSheet(); setGroup(""); toast("You left the society"); };
+        $("#n", s2).onclick = societySheet;
+      });
+  });
+}
+function crestEditor(first) {
+  const m = socMeta(); let c = { ...m.crest };
+  const rows = [["shape", "Shape", SOC_SHAPEN], ["field", "Colour", SOC_FIELDN], ["div", "Pattern", SOC_DIVN], ["metal", "Metal", ["Gold", "Silver"]], ["charge", "Emblem", SOC_CHARGEN], ["motto", "Motto", SOC_MOTTOS]];
+  const draw = sh => { $("#crPrev", sh).innerHTML = crestSvg(c, 96); rows.forEach(([k, , names]) => { $(`[data-v="${k}"]`, sh).textContent = names[c[k]]; }); };
+  sheet(`<h2>${first ? "Found your society" : "The society's crest"}</h2>
+    <div class="field"><input id="socName" maxlength="28" placeholder="The Raven Society" value="${first ? "" : esc(m.name)}" aria-label="Society name"></div>
+    <div class="crestedit"><div id="crPrev"></div><div class="crrows">${rows.map(([k, label]) => `<div class="crrow"><small>${label}</small><button class="btn ghost sm" data-k="${k}" data-d="-1" aria-label="Previous ${label.toLowerCase()}">\u2039</button><b data-v="${k}"></b><button class="btn ghost sm" data-k="${k}" data-d="1" aria-label="Next ${label.toLowerCase()}">\u203a</button></div>`).join("")}</div></div>
+    <div class="row"><button class="btn ghost" id="crRnd">Surprise me</button><button class="btn wide" id="ok">Save</button></div>`, sh => {
+    draw(sh);
+    $$("[data-k]", sh).forEach(b => b.onclick = () => { const k = b.dataset.k; c[k] = (c[k] + +b.dataset.d + SOC_KEYS[k]) % SOC_KEYS[k]; draw(sh); });
+    $("#crRnd", sh).onclick = () => { c = socRandom(); draw(sh); };
+    $("#ok", sh).onclick = () => {
+      S.soc = { g: S.group, name: $("#socName", sh).value.trim().slice(0, 28) || "The Raven Society", crest: socClean(c), at: Date.now() };
+      save(); closeSheet(); render(); toast(first ? "Society founded: send the invite to your friends" : "Crest saved");
+    };
+  });
 }
 function backupCard() {
   if (!cloudOn()) return "";
