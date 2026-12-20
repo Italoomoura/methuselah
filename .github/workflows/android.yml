@@ -31,7 +31,6 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-          cache: gradle
 
       - name: Install Capacitor
         run: npm install --no-audit --no-fund
