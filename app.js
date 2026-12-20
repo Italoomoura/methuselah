@@ -1314,6 +1314,7 @@ function viewProfile() {
     <label class="check"><input type="checkbox" id="hideFeed" ${S.hideFeed ? "checked" : ""}> Hide my news from friends' feeds</label>
     ${S.eggs[13] || S.eggs[33] ? `<p style="margin:12px 0 6px">Colour theme</p><div class="seg"><button data-th="" aria-pressed="${!S.theme}">Classic</button>${[[13, "gaslight"], [33, "absinthe"]].filter(([l]) => S.eggs[l]).map(([, id]) => `<button data-th="${id}" aria-pressed="${S.theme === id}">${THEMES[id]}</button>`).join("")}</div>` : ""}
     ${S.eggs[21] ? `<label class="check"><input type="checkbox" id="caw" ${S.caw ? "checked" : ""}> Edgar's call when a lesson ends</label>` : ""}
+    <p class="note" id="verLine">Version: content ${esc(window.CONTENT?.version ?? "?")}</p>
     <p class="note">Speaking: ${canSpeak() ? (micOk() ? "speech recognition on" : "paused for 15 min (Can't speak now)") : "not available in this browser; speaking exercises become listening"}. Voice: ${CLIPS ? "recorded British voice" : esc(voice ? voice.name : tts ? "host voice (English)" : anyEn ? anyEn.name : "no English voice found")}.</p>
     ${backupCard()}
     ${moveCard()}
@@ -1328,6 +1329,7 @@ function viewProfile() {
   $$("[data-g]").forEach(b => b.onclick = () => { S.goal = +b.dataset.g; save(); render(); });
   bindBackupCard();
   bindMoveCard();
+  showVersion();
   $("#replace").onclick = () => { onbStep = 4; S.onboarded = false; save(); render(); };
   $("#reset").onclick = () => sheet(`<h2>Erase all progress?</h2><p>XP, streak, words and sovereigns go back to zero. This cannot be undone.</p><div class="row"><button class="btn bad" id="y">Erase</button><button class="btn ghost" id="n">Cancel</button></div>`, s => {
     $("#y", s).onclick = () => { const keep = S.name, keepAv = S.avatar, keepCode = S.code, ids = { pid: S.pid, group: S.group, saveKey: S.saveKey }; S = fresh(); Object.assign(S, ids); S.name = keep; S.avatar = keepAv; S.avatarSet = true; S.code = keepCode; onbStep = 3; closeSheet(); save(); render(); };
@@ -1504,6 +1506,20 @@ async function planReminders(ask) {
 // file and its SHA-256. The updater plugin keeps the files this phone already has and downloads only the changed
 // ones, then switches to the new code the next time the app is closed or put in the background.
 // If new code fails to start (no notifyAppReady within 15 s), the plugin goes back to the last code that worked.
+// Profile line: which APK and which live code this phone runs, so a live update can be seen arriving.
+async function showVersion() {
+  const el = $("#verLine"); if (!el) return;
+  const parts = [`content ${window.CONTENT?.version ?? "?"}`];
+  if (NATIVE) {
+    try {
+      const [info, cur] = await Promise.all([NP.App.getInfo(), NP.CapacitorUpdater?.current?.() ?? null]);
+      parts.unshift(`app ${info.version}`);
+      const v = cur?.bundle?.version;
+      parts.splice(1, 0, `code ${!v || v === "builtin" ? "as installed" : v}`);
+    } catch {}
+  } else parts.unshift(inFrame ? "host artifact" : "website");
+  if (el.isConnected) el.textContent = "Version: " + parts.join(" · ");
+}
 let liveBusy = false;
 async function liveUpdate() {
   const U = NP.CapacitorUpdater; if (!U || liveBusy) return;
