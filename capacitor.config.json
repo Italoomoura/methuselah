@@ -8,6 +8,10 @@
   "plugins": {
     "LocalNotifications": {
       "iconColor": "#8b2e48"
+    },
+    "SystemBars": {
+      "insetsHandling": "css",
+      "style": "LIGHT"
     }
   }
 }
