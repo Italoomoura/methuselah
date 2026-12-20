@@ -4,7 +4,7 @@
 import os, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FILES = ["index.html", "boot.js", "app.js", "avatar.js", "manifest.webmanifest", "icon.svg", "edgar.png", "ophelia.png", "quill.png", "mina.png"]
-DIRS = ["art", "audio", "content"]
+DIRS = ["art", "audio", "content", "icons"]
 
 def app_files():
     """Every file of the app, as paths relative to the repository root, with forward slashes."""

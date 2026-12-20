@@ -563,6 +563,7 @@ function render() {
   { const un = unlockedPieces(), eq = (S.avatar.eq ||= {}); for (const k in eq) if (!un.includes(eq[k])) delete eq[k]; }
   ({ path: viewPath, vocab: viewVocab, leagues: viewLeague, friends: viewFriends, profile: viewProfile, shop: viewShop, meth: viewMeth, event: viewEvent })[tab]();
   if (tab === "path") { methWelcome(); eventWelcome(); }
+  bindInstall();
   if (S.freezeNote) { toast(S.freezeNote); S.freezeNote = ""; save(); }
 }
 
@@ -576,6 +577,7 @@ function viewPath() {
   <section class="hero"><div><h1>${esc(Sec.title)}</h1><p>${esc(T.name)} track · Section ${Sec.n} · ${esc(T.period)}</p>
     <div class="goal" aria-label="Daily goal"><span style="width:${Math.min(100, dx / S.goal * 100)}%"></span></div>
     <p>${dx >= S.goal ? "Daily goal reached. Splendid!" : `${S.goal - dx} XP to go for today's goal`}</p></div>${ch("edgar", dx >= S.goal ? "proud" : "neutral", "float")}</section>`;
+  html += installBanner();
   if (risk) html += `<div class="risk">${ch("edgar", "sleeping")}<div><b>Your ${st}-day streak is at risk.</b><br>One lesson or practice today keeps it alive.</div></div>`;
   html += `<div class="wotd"><div class="grow"><small>Word of the day</small><b>${esc(w.en)}</b> <span class="ipa">/${ipaHtml(w.ipa)}/</span><small>Modern: ${esc(w.mod)}</small></div>
     <button class="say" data-say="${esc(w.en)}" aria-label="Listen">${I.play}</button>
@@ -1316,6 +1318,7 @@ function viewProfile() {
     ${S.eggs[21] ? `<label class="check"><input type="checkbox" id="caw" ${S.caw ? "checked" : ""}> Edgar's call when a lesson ends</label>` : ""}
     <p class="note" id="verLine">Version: content ${esc(window.CONTENT?.version ?? "?")}</p>
     <p class="note">Speaking: ${canSpeak() ? (micOk() ? "speech recognition on" : "paused for 15 min (Can't speak now)") : "not available in this browser; speaking exercises become listening"}. Voice: ${CLIPS ? "recorded British voice" : esc(voice ? voice.name : tts ? "host voice (English)" : anyEn ? anyEn.name : "no English voice found")}.</p>
+    ${installCard()}
     ${backupCard()}
     <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 30px"><button class="btn ghost" id="replace">Retake placement test</button><button class="btn bad" id="reset">Erase progress</button></div>`);
   $("#pn").onchange = e => { S.name = e.target.value.trim() || S.name; save(); render(); };
@@ -1385,7 +1388,7 @@ const FB_SDK = "https://www.gstatic.com/firebasejs/12.4.0/";
 var CODE_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const rndCode = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => CODE_ABC[b % 32]).join("");
 function groupCode(raw) { const c = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return c.length >= 12 && c.length <= 20 && [...c].every(x => CODE_ABC.includes(x)) ? c : ""; }
-const fmtCode = c => String(c || "").replace(/(.{4})(?=.)/g, "$1-");
+function fmtCode(c) { return String(c || "").replace(/(.{4})(?=.)/g, "$1-"); }
 var fb = null, cloudErr = "", groupUnsub = null;
 function cloudOn() { return !!(FIREBASE && FIREBASE.apiKey) && !window.host?.use; }
 async function cloudStart() {
@@ -1484,6 +1487,39 @@ function restoreSheet() {
       $("#no", sh).onclick = closeSheet;
     });
 }
+
+/* ---------- installing: iPhone home screen app, Android APK ---------- */
+// The website runs on every phone; installed it opens full screen with its own icon. iPhones install it from
+// Safari (Share > Add to Home Screen); Android phones get the APK. An app on the iPhone home screen keeps its
+// own storage, apart from Safari: progress made in Safari moves over with the recovery code.
+// Functions, not constants: the first screen is drawn before this part of the file runs.
+function apkUrl() { return "https://github.com/Italoomoura/methuselah/releases/latest/download/methuselah.apk"; }
+function isIOS() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
+function isAndroid() { return /Android/.test(navigator.userAgent); }
+function installed() { return NATIVE || matchMedia("(display-mode: standalone)").matches || navigator.standalone === true; }
+function canInstall() { return !inFrame && !installed() && (isIOS() || isAndroid()); }
+function shareIcon() { return `<svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:-3px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>`; }
+function installSteps() {
+  if (isIOS()) return `<ol style="margin:8px 0 0;padding-left:20px"><li>Open this page in <b>Safari</b>.</li><li>Tap Share ${shareIcon()} at the bottom of the screen.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open Methuselah from your home screen.</li></ol>
+    ${S.saveKey ? `<small style="display:block;margin-top:6px">Progress made here in the browser stays here. In the installed app, tap <b>I have a recovery code</b> and use <b class="code">${esc(fmtCode(S.saveKey))}</b>.</small>` : ""}`;
+  return `<p style="margin:6px 0 0">Download the app and open the file to install it. Android may ask you to allow installs from your browser.</p><p style="margin:8px 0 0"><a class="btn sm" href="${apkUrl()}">Download for Android</a></p>
+    ${S.saveKey ? `<small style="display:block;margin-top:6px">To keep this progress, tap <b>I have a recovery code</b> in the app and use <b class="code">${esc(fmtCode(S.saveKey))}</b>.</small>` : ""}`;
+}
+function installBanner() {
+  if (!canInstall() || S.installHintOff) return "";
+  return `<div class="wotd inst" id="instBanner"><div class="grow"><b class="h">Put Methuselah on your home screen</b>
+    <small>It opens full screen, like any other app.</small>${installSteps()}
+    <p style="margin:8px 0 0"><button class="link" id="instX">Not now</button></p></div></div>`;
+}
+function installCard() {
+  if (!canInstall()) return "";
+  return `<h2 class="sec">Install the app</h2><div class="wotd inst"><div class="grow"><b class="h">${isIOS() ? "On your iPhone" : "On your Android phone"}</b>${installSteps()}</div></div>`;
+}
+function bindInstall() {
+  $("#instX") && ($("#instX").onclick = () => { S.installHintOff = true; save(); $("#instBanner")?.remove(); });
+}
+// Ask the browser to keep this site's storage (progress lives in localStorage, plus the cloud backup).
+if (!NATIVE && !inFrame) navigator.storage?.persist?.().catch(() => {});
 
 /* ---------- Android app (Capacitor) ---------- */
 // Streak reminders: one local notification at 7 pm for each of the next 7 days, skipping today once you have studied.

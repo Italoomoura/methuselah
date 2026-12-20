@@ -1,13 +1,13 @@
 {
- "version": "1.4.0",
- "serial": 4,
+ "version": "1.5.0",
+ "serial": 5,
  "minNative": 7,
  "url": "https://italoomoura.github.io/methuselah/live/latest.json",
  "files": [
   {
    "file_name": "app.js",
-   "file_hash": "b138cca2b82adf7e389c1c525651048df61d81960cd250931ab9304e473c7f24",
-   "download_url": "https://italoomoura.github.io/methuselah/app.js?v=b138cca2b82a"
+   "file_hash": "3f20c211b65e625b312713a566f33ece7baacbebb42c260d719f73180da3c10a",
+   "download_url": "https://italoomoura.github.io/methuselah/app.js?v=3f20c211b65e"
   },
   {
    "file_name": "art/bess-angry.webp",
@@ -285,14 +285,34 @@
    "download_url": "https://italoomoura.github.io/methuselah/icon.svg?v=3256eb8fd0a7"
   },
   {
+   "file_name": "icons/apple-touch-icon.png",
+   "file_hash": "2fadd0c7331d01f5ffd8d8b3e716f31afdb5de5bf2f9699cae76451121d8098d",
+   "download_url": "https://italoomoura.github.io/methuselah/icons/apple-touch-icon.png?v=2fadd0c7331d"
+  },
+  {
+   "file_name": "icons/icon-192.png",
+   "file_hash": "0321c22542854928bcec1cd32d840deb2ce049890abe0a4b7fbe04991d3b2474",
+   "download_url": "https://italoomoura.github.io/methuselah/icons/icon-192.png?v=0321c2254285"
+  },
+  {
+   "file_name": "icons/icon-512.png",
+   "file_hash": "c4e6f2ee2f1e4bdf8346e36be7988fdb68e0604c69a38b7858afd12bedb551df",
+   "download_url": "https://italoomoura.github.io/methuselah/icons/icon-512.png?v=c4e6f2ee2f1e"
+  },
+  {
+   "file_name": "icons/icon-maskable-512.png",
+   "file_hash": "26ca3c46b738e85e8af7894b798fd96818f0bcf486a7aaf06724ecb3ccbc1a7d",
+   "download_url": "https://italoomoura.github.io/methuselah/icons/icon-maskable-512.png?v=26ca3c46b738"
+  },
+  {
    "file_name": "index.html",
-   "file_hash": "360000b4bb29fd3b7ee460b81e861a27f11111001ae951cafa4fe1dc994ac4a3",
-   "download_url": "https://italoomoura.github.io/methuselah/index.html?v=360000b4bb29"
+   "file_hash": "6760d6819241a4b62859bd2abaf68036c7fb555dd159b6fca139c818f3d1f623",
+   "download_url": "https://italoomoura.github.io/methuselah/index.html?v=6760d6819241"
   },
   {
    "file_name": "manifest.webmanifest",
-   "file_hash": "bedbbda3a06b5412d35debd1fdfa7afa6e44a9ba4d279a4dbb87ca56879eef68",
-   "download_url": "https://italoomoura.github.io/methuselah/manifest.webmanifest?v=bedbbda3a06b"
+   "file_hash": "6b910bccaea99f1eb5910d099ba2c30565f3f7915d4bb338b87bd6d93e501ee2",
+   "download_url": "https://italoomoura.github.io/methuselah/manifest.webmanifest?v=6b910bccaea9"
   },
   {
    "file_name": "mina.png",

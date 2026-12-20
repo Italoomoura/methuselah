@@ -71,3 +71,11 @@ Em `localhost` o app usa sempre os arquivos do disco. Use `http://localhost:8765
 - O log do sistema e um print da tela ficam no artefato `smoke-result` da execução.
 - **Android smoke test** (Actions) roda o mesmo teste num release já publicado: útil quando um amigo diz que o app não abre.
 - `tools/android-proguard.pro`: regras que impedem a minificação do build de release de apagar código usado por reflexão (foi o que travou o 1.0.7).
+
+## iPhone (site instalado na tela de início)
+
+- No iPhone, o app é o próprio site: Safari → Compartilhar → **Adicionar à Tela de Início**. Abre em tela cheia, com ícone (`icons/`) e funciona offline pelo `sw.js`.
+- O site mostra um guia de instalação só para quem abre no celular pelo navegador: passo a passo no iPhone, botão de download do APK no Android. Também aparece no Perfil.
+- O app instalado no iPhone tem armazenamento separado do Safari: o progresso feito no Safari passa para o app pelo código de recuperação (o guia mostra o código).
+- Convites `#join=` abertos no iPhone caem no Safari, não no app instalado: lá dentro, use **Join with a code** com o código do grupo, que vai na mensagem do convite.
+- O que o iPhone não tem: lembretes às 19h (exigiriam um servidor de push). O reconhecimento de voz depende do Safari; sem ele, os exercícios de fala viram de escuta.
