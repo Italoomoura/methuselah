@@ -88,7 +88,8 @@ native_changes = [f for f in changes if f in NATIVE or f.startswith("assets/")]
 step("Offline cache (sw.js)")
 sw = open(os.path.join(ROOT, "sw.js"), encoding="utf-8").read()
 m = re.search(r'methuselah-v(\d+)', sw)
-if app_changes and "sw.js" not in changes:
+last = re.search(r'methuselah-v(\d+)', run("git", "show", "HEAD:sw.js", check=False, quiet=True) or "")
+if app_changes and last and m.group(0) == last.group(0):   # not raised by hand since the last commit
     new = f"methuselah-v{int(m.group(1)) + 1}"
     print(f"{m.group(0)} -> {new}")
     if not DRY: open(os.path.join(ROOT, "sw.js"), "w", encoding="utf-8", newline="\n").write(sw.replace(m.group(0), new))

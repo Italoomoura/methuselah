@@ -45,7 +45,7 @@ jobs:
         run: npx cap add android
 
       - name: Icons and splash screen
-        run: npx @capacitor/assets generate --android --iconBackgroundColor "#8b2e48" --splashBackgroundColor "#ffffff" --splashBackgroundColorDark "#1c0c13"
+        run: npx @capacitor/assets generate --android --iconBackgroundColor "#1b4b4f" --splashBackgroundColor "#ffffff" --splashBackgroundColorDark "#1c0c13"
 
       - name: Version
         run: |

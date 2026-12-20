@@ -1,8 +1,8 @@
 {
- "version": 1,
+ "version": 2,
  "minApp": 1,
  "files": {
-  "course": "74b273d062",
+  "course": "7455cde303",
   "shop": "7aa49aca16",
   "events": "cb903bbd38",
   "achievements": "1a89ba0cc5"

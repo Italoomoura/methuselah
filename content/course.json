@@ -5227,7 +5227,16 @@
   "mina": {
    "name": "Mina",
    "img": "mina.png",
-   "art": {}
+   "art": {
+    "neutral": "mina-happy",
+    "happy": "mina-happy",
+    "proud": "mina-excited",
+    "excited": "mina-excited",
+    "surprised": "mina-surprised",
+    "sad": "mina-surprised",
+    "thinking": "mina-thinking",
+    "angry": "mina-angry"
+   }
   },
   "bess": {
    "name": "Bess the tavern keeper",

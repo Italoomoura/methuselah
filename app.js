@@ -803,6 +803,8 @@ function verdict(ok, o = {}) {
   const foot = $("#foot");
   foot.className = "foot " + (ok ? "ok" : "no");
   foot.innerHTML = `<div><div class="verdict">${ch(who, expr, ok ? "jump" : "shake")}<div><h3>${ok ? praise : o.quiet ? "Nearly!" : "Not quite"}</h3><p>${explain}</p>${!ok && tag && ex.type !== "match" ? `<span class="tag">${esc(tag)}</span>` : ""}</div></div><button class="btn ${ok ? "ok" : "bad"}" id="cont">Continue</button></div>`;
+  // Mina, who wrote the modern sentence, reacts to the translation.
+  const mina = $(".scene .ch .char.mina"); if (mina) mina.parentElement.innerHTML = CHARS.mina(ok ? "excited" : "surprised");
   if (ok && ex.type !== "place") chime([660, 880]);
   const bar = $(".bar span"); if (bar) bar.style.width = (L.right / L.total * 100) + "%";
   $("#cont").onclick = () => nextEx(); $("#cont").focus();
