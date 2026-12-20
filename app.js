@@ -542,6 +542,18 @@ function shell(inner) {
   $$("[data-tab]").forEach(b => b.onclick = () => { tab = b.dataset.tab; render(); scrollTo(0, 0); });
   $("#toShop").onclick = () => { tab = "shop"; render(); scrollTo(0, 0); };
 }
+// Redraws that come from the network (cloud save, friends' updates) wait while a text field has focus:
+// rebuilding the screen under a phone keyboard throws away the field being typed in.
+let bgWait = false;
+function bgRender() {
+  if (L) return;
+  const a = document.activeElement;
+  if (a && app.contains(a) && a.matches("input:not([type=checkbox]),textarea")) {
+    if (!bgWait) { bgWait = true; a.addEventListener("blur", () => { bgWait = false; setTimeout(bgRender, 0); }, { once: true }); }
+    return;
+  }
+  render();
+}
 function render() {
   if (!S.onboarded) return onboarding();
   closeWeeks();
@@ -1154,8 +1166,8 @@ function onOthers() {
   }
   if (checkAch().length) changed = true;
   if (changed) save();
-  if (pendingInvite && others.length && S.onboarded) { const code = pendingInvite; const o = visibleOthers().find(x => clip(x.code, 6).toUpperCase() === code); if (o) { pendingInvite = ""; tab = "friends"; render(); return personSheet(o.id); } }
-  if (!L && !$("#sheet") && (tab === "leagues" || tab === "friends" || changed)) render();
+  if (pendingInvite && others.length && S.onboarded) { const code = pendingInvite; const o = visibleOthers().find(x => clip(x.code, 6).toUpperCase() === code); if (o && !bgWait) { pendingInvite = ""; tab = "friends"; render(); return personSheet(o.id); } }
+  if (!L && !$("#sheet") && (tab === "leagues" || tab === "friends" || changed)) bgRender();
 }
 function follow(id, on) {
   if (on) S.following[id] = Date.now(); else delete S.following[id];
@@ -1329,7 +1341,7 @@ window.addEventListener("methuselah-content", () => {
     <div class="row"><button class="btn wide" id="ok">Reload now</button><button class="btn ghost" id="later">Later</button></div></div>`,
     sh => { $("#ok", sh).onclick = () => { save(); location.reload(); }; $("#later", sh).onclick = closeSheet; });
 });
-if (location.hostname === "localhost") window.__dbg = { get L() { return L; }, get S() { return S; }, spokenTexts, connect, render, save, levelUp, finishLesson, buildTask, RECIPES, startLesson, openNode }; // local testing only
+if (location.hostname === "localhost") window.__dbg = { get L() { return L; }, get S() { return S; }, spokenTexts, connect, render, bgRender, save, levelUp, finishLesson, buildTask, RECIPES, startLesson, openNode }; // local testing only
 render();
 if ("serviceWorker" in navigator && !inFrame && !NATIVE && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
 async function connect(cl) {
@@ -1344,7 +1356,7 @@ async function connect(cl) {
     dbDoc = db.doc(`data/users/${uid}/state`);
     leagueCol = db.collection("league");
     const snap = await dbDoc.get();
-    if (snap.exists) { const d = snap.data(); if ((d.updated || 0) > (S.updated || 0)) { S = migrate({ ...fresh(), ...JSON.parse(JSON.stringify(d)) }); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} if (!L) render(); } }
+    if (snap.exists) { const d = snap.data(); if ((d.updated || 0) > (S.updated || 0)) { S = migrate({ ...fresh(), ...JSON.parse(JSON.stringify(d)) }); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} bgRender(); } }
     if (S.onboarded) pushDb(); // also publishes the profile fields friends read
     leagueCol.onSnapshot(q => { others = q.docs.map(d => ({ id: d.id, ...d.data() })); onOthers(); });
   } catch (e) { console.warn(e); }
@@ -1390,7 +1402,7 @@ async function cloudStart() {
   dbDoc = saveDoc(S.saveKey);
   try {
     const snap = await dbDoc.get();
-    if (snap.exists) { const d = snap.data(); if ((d.updated || 0) > (S.updated || 0)) { S = migrate({ ...fresh(), ...d }); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} if (!L) render(); } }
+    if (snap.exists) { const d = snap.data(); if ((d.updated || 0) > (S.updated || 0)) { S = migrate({ ...fresh(), ...d }); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} bgRender(); } }
   } catch (e) { console.warn("cloud save", e); }
   joinGroup(S.group);
   save();
@@ -1406,7 +1418,7 @@ function saveDoc(key) {
 function joinGroup(g) {
   if (groupUnsub) { groupUnsub(); groupUnsub = null; }
   others = []; leagueCol = null;
-  if (!fb || !g) { if (!L) render(); return; }
+  if (!fb || !g) { bgRender(); return; }
   const col = fb.fs.collection(fb.db, "groups", g, "league");
   leagueCol = { doc: id => ({ set: o => fb.fs.setDoc(fb.fs.doc(col, id), { p: JSON.stringify(o), updated: Date.now() }) }) };
   groupUnsub = fb.fs.onSnapshot(col, q => {
