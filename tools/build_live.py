@@ -19,10 +19,11 @@ BASE = "https://italoomoura.github.io/methuselah/"
 OUT = os.path.join(ROOT, "live", "latest.json")
 
 def sha(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(1 << 20), b""): h.update(chunk)
-    return h.hexdigest()
+    # Hash the file as git stores it and GitHub Pages serves it: .gitattributes turns CRLF into LF in text files,
+    # so a Windows copy with CRLF must not give a different hash.
+    data = open(path, "rb").read()
+    if b"\0" not in data[:8000]: data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 def build():
     files = [{"file_name": f, "file_hash": sha(os.path.join(ROOT, f)), "download_url": f"{BASE}{f}"} for f in app_files()]

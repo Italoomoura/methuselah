@@ -1,6 +1,6 @@
 {
- "version": "1.1.0",
- "serial": 1,
+ "version": "1.2.0",
+ "serial": 2,
  "minNative": 7,
  "url": "https://italoomoura.github.io/methuselah/live/latest.json",
  "files": [
@@ -291,8 +291,8 @@
   },
   {
    "file_name": "manifest.webmanifest",
-   "file_hash": "5fd2b866f585babf1f4463aa2494375c06541ea98a8c3a9469f2086f1b5fa51c",
-   "download_url": "https://italoomoura.github.io/methuselah/manifest.webmanifest?v=5fd2b866f585"
+   "file_hash": "bedbbda3a06b5412d35debd1fdfa7afa6e44a9ba4d279a4dbb87ca56879eef68",
+   "download_url": "https://italoomoura.github.io/methuselah/manifest.webmanifest?v=bedbbda3a06b"
   },
   {
    "file_name": "mina.png",
