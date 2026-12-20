@@ -888,14 +888,14 @@ function levelUp(l, after) {
 let onbStep = 0;
 function onboarding() {
   const steps = [
-    () => `<div class="onb">${ch("edgar", "happy", "bounce")}<h1 class="brand">Methuselah</h1><p>From today's English to Victorian English, in 5-minute lessons. Edgar, the raven in the top hat, will be your guide.</p><button class="btn wide" id="n">Get started</button><button class="btn ghost wide" id="haveCode">I already have a progress code</button></div>`,
+    () => `<div class="onb">${ch("edgar", "happy", "bounce")}<h1 class="brand">Methuselah</h1><p>From today's English to Victorian English, in 5-minute lessons. Edgar, the raven in the top hat, will be your guide.</p><button class="btn wide" id="n">Get started</button>${cloudOn() ? `<button class="btn ghost wide" id="haveCode">I have a recovery code</button>` : ""}</div>`,
     () => `<div class="onb">${ch("ophelia", "neutral")}<h1 style="font-size:34px">What shall we call you?</h1><p>Lady Ophelia insists on proper introductions.</p><div class="field"><label for="nm">Your username</label><input id="nm" maxlength="24" autocomplete="nickname" value="${esc(S.name)}"></div><button class="btn wide" id="n" ${S.name ? "" : "disabled"}>Continue</button></div>`,
     () => `<div class="onb"><h1 style="font-size:34px">Make your portrait</h1><p>Friends will see it beside your name. You can change it, and add the pieces you earn, in your profile.</p><div id="avEd"></div><button class="btn wide" id="n">Continue</button></div>`,
     () => `<div class="onb">${ch("edgar", "thinking", "float")}<h1 style="font-size:34px">Daily goal</h1><p>How much XP a day? You can change it later in your profile.</p><div class="opts">${[[10, "Casual", "1 lesson"], [20, "Regular", "2 lessons"], [30, "Serious", "3 lessons"]].map(([v, n, d]) => `<button class="opt" data-goal="${v}" aria-pressed="${S.goal === v}"><b>${v} XP</b> · ${n} <span class="note">· ${d}</span></button>`).join("")}</div><button class="btn wide" id="n">Continue</button></div>`,
     () => `<div class="onb">${ch("quill", "happy")}<h1 style="font-size:34px">Where do you start?</h1><p>The placement test has 12 questions, from Victorian back to Old English. Get them right and you skip the early parts.</p><button class="btn wide" id="pl">Take the placement test</button><button class="btn ghost wide" id="zero">Start from scratch</button></div>`
   ];
   app.innerHTML = steps[onbStep]();
-  $("#haveCode") && ($("#haveCode").onclick = importSheet);
+  $("#haveCode") && ($("#haveCode").onclick = restoreSheet);
   const n = $("#n");
   if (onbStep === 1) { const i = $("#nm"); i.focus(); i.oninput = () => { S.name = i.value.trim(); n.disabled = !S.name; }; i.onkeydown = e => { if (e.key === "Enter" && S.name) n.click(); }; /* braces: an on-handler that returns false cancels the key */ }
   if (onbStep === 2) { S.avatarSet = true; avatarEditor($("#avEd"), false); }
@@ -1317,7 +1317,6 @@ function viewProfile() {
     <p class="note" id="verLine">Version: content ${esc(window.CONTENT?.version ?? "?")}</p>
     <p class="note">Speaking: ${canSpeak() ? (micOk() ? "speech recognition on" : "paused for 15 min (Can't speak now)") : "not available in this browser; speaking exercises become listening"}. Voice: ${CLIPS ? "recorded British voice" : esc(voice ? voice.name : tts ? "host voice (English)" : anyEn ? anyEn.name : "no English voice found")}.</p>
     ${backupCard()}
-    ${moveCard()}
     <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 30px"><button class="btn ghost" id="replace">Retake placement test</button><button class="btn bad" id="reset">Erase progress</button></div>`);
   $("#pn").onchange = e => { S.name = e.target.value.trim() || S.name; save(); render(); };
   $("#editAv").onclick = () => wardrobe();
@@ -1328,7 +1327,6 @@ function viewProfile() {
   $("#caw") && ($("#caw").onchange = e => { S.caw = e.target.checked; save(); if (S.caw) caw(); });
   $$("[data-g]").forEach(b => b.onclick = () => { S.goal = +b.dataset.g; save(); render(); });
   bindBackupCard();
-  bindMoveCard();
   showVersion();
   $("#replace").onclick = () => { onbStep = 4; S.onboarded = false; save(); render(); };
   $("#reset").onclick = () => sheet(`<h2>Erase all progress?</h2><p>XP, streak, words and sovereigns go back to zero. This cannot be undone.</p><div class="row"><button class="btn bad" id="y">Erase</button><button class="btn ghost" id="n">Cancel</button></div>`, s => {
@@ -1462,12 +1460,20 @@ function backupCard() {
 }
 function bindBackupCard() {
   $("#copyKey") && ($("#copyKey").onclick = () => navigator.clipboard?.writeText(fmtCode(S.saveKey)).then(() => toast("Recovery code copied"), () => toast("Could not copy here")));
-  $("#restore") && ($("#restore").onclick = () => sheet(`<h2>Restore progress</h2><p>Paste your recovery code. The progress on this phone is replaced by the saved one.</p>
+  $("#restore") && ($("#restore").onclick = restoreSheet);
+}
+function restoreSheet() {
+  sheet(`<h2>Restore progress</h2><p>Paste your recovery code. The progress on this phone is replaced by the saved one.</p>
     <div class="field"><input id="rk" placeholder="ABCD-EFGH-JKLM-NPQR" autocomplete="off" style="font-size:18px;letter-spacing:.06em;text-transform:uppercase"></div>
     <div class="row"><button class="btn wide" id="ok">Restore</button><button class="btn ghost" id="no">Cancel</button></div>`, sh => {
       $("#ok", sh).onclick = async () => {
         const k = String($("#rk", sh).value).toUpperCase().replace(/[^A-Z0-9]/g, "");
         if (k.length !== 16 || ![...k].every(x => CODE_ABC.includes(x))) return toast("A recovery code has 16 letters and numbers");
+        if (!fb) {
+          toast("Connecting to the backup…");
+          for (let i = 0; i < 30 && !fb; i++) await new Promise(r => setTimeout(r, 500));
+          if (!fb) return toast("Could not reach the backup. Check your connection.");
+        }
         try {
           const snap = await saveDoc(k).get();
           if (!snap.exists) return toast("No progress saved with that code");
@@ -1476,7 +1482,7 @@ function bindBackupCard() {
         } catch (e) { toast("Could not reach the backup. Check your connection."); }
       };
       $("#no", sh).onclick = closeSheet;
-    }));
+    });
 }
 
 /* ---------- Android app (Capacitor) ---------- */
@@ -1550,80 +1556,6 @@ if (NATIVE) {
   // Coming back to the app: plan the reminders again (the day may have changed).
   NP.App?.addListener("resume", () => { planReminders(); liveUpdate(); });
   planReminders();
-}
-
-/* ---------- move progress: export / import as a text code ---------- */
-// Works everywhere (host artifact, website, Android app) because it needs no server: the whole learning progress
-// is gzipped into one line of text. Friends, follows and gifts stay behind: they belong to each place's own network,
-// and so do this device's ids (invite code, recovery code, group).
-const MOVE_PREFIX = "METHUSELAH1:";
-const MOVE_SKIP = new Set(["code", "following", "blocked", "removed", "reacts", "giftsOut", "giftsIn", "pid", "saveKey", "group", "speakOffUntil", "updated"]);
-const MOVE_KEYS = [...Object.keys(fresh()), "remindOff"].filter(k => !MOVE_SKIP.has(k));
-const b64u = bytes => { let t = ""; for (let i = 0; i < bytes.length; i += 0x8000) t += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(t).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); };
-const unb64u = str => Uint8Array.from(atob(str.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
-async function gz(bytes, how) { return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(how === "in" ? new CompressionStream("gzip") : new DecompressionStream("gzip"))).arrayBuffer()); }
-async function exportCode() {
-  const o = {}; for (const k of MOVE_KEYS) if (S[k] !== undefined) o[k] = S[k];
-  o.exported = Date.now();
-  return MOVE_PREFIX + b64u(await gz(new TextEncoder().encode(JSON.stringify(o)), "in"));
-}
-async function readCode(text) {
-  const m = String(text).replace(/\s+/g, "").match(/METHUSELAH1:([A-Za-z0-9_-]+)/);
-  if (!m) throw new Error("That is not a Methuselah progress code");
-  let o;
-  try { o = JSON.parse(new TextDecoder().decode(await gz(unb64u(m[1]), "out"))); } catch { throw new Error("The code is incomplete. Copy all of it and try again"); }
-  if (!o || typeof o !== "object" || Array.isArray(o) || typeof o.attempts !== "object" || typeof o.xp !== "number") throw new Error("That code holds no progress");
-  const fr = fresh(), clean = {};
-  for (const k of MOVE_KEYS) if (k in o && (fr[k] === undefined || o[k] === null || typeof o[k] === typeof fr[k] || (fr[k] === null))) clean[k] = o[k];
-  return clean;
-}
-const lessonsDone = st => Object.keys(st.attempts || {}).length;
-function moveCard() {
-  return `<h2 class="sec">Move your progress</h2><div class="wotd"><div class="grow"><b style="font-size:18px">Take your progress elsewhere</b>
-    <small>Copy a progress code here and paste it on another phone, in the app or on the website. Friends and gifts stay behind; you join your group again there.</small>
-    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn ghost sm" id="mvOut">Copy progress code</button><button class="btn ghost sm" id="mvIn">Paste a progress code</button></div></div></div>`;
-}
-function bindMoveCard() {
-  $("#mvOut") && ($("#mvOut").onclick = async () => {
-    let code; try { code = await exportCode(); } catch (e) { return toast("Could not make the code on this device"); }
-    sheet(`<h2>Your progress code</h2><p>It holds your XP, lessons, words, streak, crowns, pieces and settings. Paste it in Methuselah on the other device: Profile, Move your progress, Paste a progress code.</p>
-      <textarea id="mvCode" class="typer" readonly style="min-height:110px;font-size:12px;word-break:break-all">${esc(code)}</textarea>
-      <div class="row"><button class="btn wide" id="mvCopy">Copy</button>${NP.Share ? `<button class="btn ghost" id="mvShare">Share</button>` : ""}${!inFrame && !NATIVE ? `<button class="btn ghost" id="mvFile">Save as file</button>` : ""}<button class="btn ghost" id="no">Close</button></div>`, sh => {
-      const ta = $("#mvCode", sh);
-      const pick = () => { ta.focus(); ta.select(); ta.setSelectionRange(0, code.length); };
-      $("#mvCopy", sh).onclick = () => {
-        const ok = () => toast("Progress code copied");
-        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(code).then(ok, () => { pick(); toast(document.execCommand?.("copy") ? "Progress code copied" : "Select the code and copy it"); });
-        else { pick(); toast(document.execCommand?.("copy") ? "Progress code copied" : "Select the code and copy it"); }
-      };
-      $("#mvShare", sh) && ($("#mvShare", sh).onclick = () => NP.Share.share({ title: "Methuselah progress", text: code, dialogTitle: "Send your progress code" }).catch(() => {}));
-      $("#mvFile", sh) && ($("#mvFile", sh).onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([code], { type: "text/plain" })); a.download = `methuselah-progress-${today()}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
-      $("#no", sh).onclick = closeSheet;
-    });
-  });
-  $("#mvIn") && ($("#mvIn").onclick = importSheet);
-}
-function importSheet() {
-  sheet(`<h2>Paste a progress code</h2><p>The progress on this device is replaced by the one in the code. Your friends, group and recovery code here stay as they are.</p>
-    <textarea id="mvPaste" class="typer" placeholder="METHUSELAH1:..." autocomplete="off" autocapitalize="off" spellcheck="false" style="min-height:110px;font-size:12px;word-break:break-all"></textarea>
-    <p class="note" style="margin:6px 0 0">Or choose the file: <input type="file" id="mvPick" accept=".txt,text/plain"></p>
-    <div class="row"><button class="btn wide" id="ok">Bring it in</button><button class="btn ghost" id="no">Cancel</button></div>`, sh => {
-    $("#mvPick", sh).onchange = async e => { const f = e.target.files?.[0]; if (f) $("#mvPaste", sh).value = (await f.text()).slice(0, 2e6); };
-    $("#no", sh).onclick = closeSheet;
-    $("#ok", sh).onclick = async () => {
-      let got; try { got = await readCode($("#mvPaste", sh).value); } catch (e) { return toast(e.message); }
-      const here = lessonsDone(S), there = lessonsDone(got);
-      const go = () => {
-        const keep = {}; for (const k of MOVE_SKIP) if (S[k] !== undefined) keep[k] = S[k];
-        S = migrate({ ...fresh(), ...got, ...keep, onboarded: true });
-        save(); closeSheet(); tab = "path"; render(); scrollTo(0, 0);
-        toast(`Welcome back, ${clip(S.name) || "friend"}: ${S.xp} XP and ${there} ${there === 1 ? "lesson" : "lessons"} brought in`);
-      };
-      if (here > 0 || S.xp > 0) sheet(`<h2>Replace this progress?</h2><p>Here: <b>${S.xp} XP</b>, ${here} ${here === 1 ? "lesson" : "lessons"}. In the code: <b>${got.xp} XP</b>, ${there} ${there === 1 ? "lesson" : "lessons"}${got.name ? `, as ${esc(clip(got.name))}` : ""}. This cannot be undone.</p>
-        <div class="row"><button class="btn bad wide" id="y">Replace</button><button class="btn ghost" id="n">Cancel</button></div>`, s2 => { $("#y", s2).onclick = go; $("#n", s2).onclick = closeSheet; });
-      else go();
-    };
-  });
 }
 
 // Start sharing last, once every setting above exists.

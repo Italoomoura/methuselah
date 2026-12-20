@@ -1,13 +1,13 @@
 {
- "version": "1.3.0",
- "serial": 3,
+ "version": "1.4.0",
+ "serial": 4,
  "minNative": 7,
  "url": "https://italoomoura.github.io/methuselah/live/latest.json",
  "files": [
   {
    "file_name": "app.js",
-   "file_hash": "c75a7a4d08cb78101003e8689f80c12d521814bf0727ba45df03861877cfbfdd",
-   "download_url": "https://italoomoura.github.io/methuselah/app.js?v=c75a7a4d08cb"
+   "file_hash": "b138cca2b82adf7e389c1c525651048df61d81960cd250931ab9304e473c7f24",
+   "download_url": "https://italoomoura.github.io/methuselah/app.js?v=b138cca2b82a"
   },
   {
    "file_name": "art/bess-angry.webp",
