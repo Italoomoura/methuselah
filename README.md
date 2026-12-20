@@ -47,3 +47,12 @@ Em `localhost` o app usa sempre os arquivos do disco. Use `http://localhost:8765
 - Ninguém consegue listar grupos ou saves: só quem conhece o código acessa.
 - Mudou `firestore.rules`? Cole o arquivo em Firebase console → Firestore Database → Regras → Publicar.
 - Dentro do host.ai, o artifact continua usando o banco do próprio artifact.
+
+## App Android (Capacitor, gerado na nuvem)
+
+- O APK é gerado pelo GitHub Actions: aba **Actions → Android APK → Run workflow** (ou um push de tag `v*`). Leva uns 3 minutos e o arquivo aparece em **Releases** como `methuselah.apk`.
+- Link fixo para mandar aos amigos: https://github.com/Italoomoura/methuselah/releases/latest/download/methuselah.apk
+- Lições, itens da loja, conquistas e eventos novos chegam pelo GitHub Pages, sem reinstalar. Só é preciso gerar outro APK quando mudar código (`app.js`, `index.html`...), e quem já tem o app instala por cima sem perder nada.
+- A assinatura usa a chave em `../Methuselah-keys` (nunca no repositório), copiada nos segredos `ANDROID_KEYSTORE_B64` e `ANDROID_KEYSTORE_PASS`. **Se a chave se perder, nenhuma atualização instala por cima** — faça backup da pasta.
+- Arquivos: `package.json` e `capacitor.config.json` (projeto), `tools/build_www.py` (o que vai dentro do app), `assets/` (ícone e splash), `.github/workflows/android.yml` (build).
+- No app: reconhecimento de voz do próprio celular, lembrete às 19h nos dias sem estudo (desliga no Perfil), botão Voltar do Android e o compartilhar do Android para convites.
