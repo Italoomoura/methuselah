@@ -1,13 +1,13 @@
 {
- "version": "1.7.0",
- "serial": 7,
+ "version": "1.8.0",
+ "serial": 8,
  "minNative": 7,
  "url": "https://italoomoura.github.io/methuselah/live/latest.json",
  "files": [
   {
    "file_name": "app.js",
-   "file_hash": "36b0025a21740f3f7b7988e01153945a79bd4ae4721b7bf61ee0d8b7d3b1f96b",
-   "download_url": "https://italoomoura.github.io/methuselah/app.js?v=36b0025a2174"
+   "file_hash": "67dbe228254f8118a1a350fef53db92cd748808efe45bdac01293ba09e9c2bd9",
+   "download_url": "https://italoomoura.github.io/methuselah/app.js?v=67dbe228254f"
   },
   {
    "file_name": "art/bess-angry.webp",
@@ -266,8 +266,8 @@
   },
   {
    "file_name": "avatar.js",
-   "file_hash": "ea782e319090dbd105a18151f1f7dc8627fe0c4da275b97bfe8bbe00b90c9aaa",
-   "download_url": "https://italoomoura.github.io/methuselah/avatar.js?v=ea782e319090"
+   "file_hash": "974da565baafd5244baa2355ece33fb356ac2d1e01b6b972519897d81bf16310",
+   "download_url": "https://italoomoura.github.io/methuselah/avatar.js?v=974da565baaf"
   },
   {
    "file_name": "boot.js",
@@ -336,8 +336,8 @@
   },
   {
    "file_name": "index.html",
-   "file_hash": "d864aebc4907806cbaa25a44970453b68176b49092bcd17c17651ae1dbfe2ad7",
-   "download_url": "https://italoomoura.github.io/methuselah/index.html?v=d864aebc4907"
+   "file_hash": "f6c8fd79efb72d0cae23ec84ff5606ec1461cc7d2806a8d4aeaf067a4b56014d",
+   "download_url": "https://italoomoura.github.io/methuselah/index.html?v=f6c8fd79efb7"
   },
   {
    "file_name": "manifest.webmanifest",

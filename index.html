@@ -277,6 +277,14 @@ h2.sec{font-size:22px;margin:24px 0 10px}
 .pill{min-height:38px;padding:0 12px;border-radius:10px;border:2px solid var(--line);font-weight:700;font-size:14px}
 .pill[aria-pressed=true],.piece[aria-pressed=true]{border-color:var(--acc);color:var(--acc);background:#fbf0f3}
 .pieces{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.studio{position:sticky;top:-22px;z-index:2;background:#fff;margin:0 -4px;padding:4px 4px 6px;border-bottom:2px solid var(--soft)}
+[data-theme] .studio{background:var(--bg)}
+.studio .avprev{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 0 8px}
+.avtabs{margin:0;grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important;gap:6px}.avtabs button{padding:8px 2px;text-align:center}.tracks.avtabs button b{font:800 13px/1.2 "Nunito Sans",sans-serif}
+.pieces.thumbs{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}
+.thumbs .piece{padding:6px 2px}.thumbs .avatar{border-radius:12px}
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:420px){.studio .avprev .avatar{width:110px;height:110px}}
 .piece{display:grid;justify-items:center;gap:4px;padding:8px 4px;border-radius:14px;border:2px solid var(--line);font-size:12px;line-height:1.2;text-align:center}
 .piece small{display:flex;gap:3px;align-items:center;justify-content:center;font-weight:700}
 .piece small svg{width:12px;height:12px}

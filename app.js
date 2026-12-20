@@ -894,7 +894,7 @@ function onboarding() {
   const steps = [
     () => `<div class="onb">${ch("edgar", "happy", "bounce")}<h1 class="brand">Methuselah</h1><p>From today's English to Victorian English, in 5-minute lessons. Edgar, the raven in the top hat, will be your guide.</p><button class="btn wide" id="n">Get started</button>${cloudOn() ? `<button class="btn ghost wide" id="haveCode">I have a recovery code</button>` : ""}</div>`,
     () => `<div class="onb">${ch("ophelia", "neutral")}<h1 style="font-size:34px">What shall we call you?</h1><p>Lady Ophelia insists on proper introductions.</p><div class="field"><label for="nm">Your username</label><input id="nm" maxlength="24" autocomplete="nickname" value="${esc(S.name)}"></div><button class="btn wide" id="n" ${S.name ? "" : "disabled"}>Continue</button></div>`,
-    () => `<div class="onb"><h1 style="font-size:34px">Make your portrait</h1><p>Friends will see it beside your name. You can change it, and add the pieces you earn, in your profile.</p><div id="avEd"></div><button class="btn wide" id="n">Continue</button></div>`,
+    () => `<div class="onb"><h1 style="font-size:34px">Sit for your portrait</h1><p>Edgar holds the brush. Friends see your portrait beside your name; change it, and add the pieces you earn, in your profile.</p><div id="avEd"></div><button class="btn wide" id="n">Continue</button></div>`,
     () => `<div class="onb">${ch("edgar", "thinking", "float")}<h1 style="font-size:34px">Daily goal</h1><p>How much XP a day? You can change it later in your profile.</p><div class="opts">${[[10, "Casual", "1 lesson"], [20, "Regular", "2 lessons"], [30, "Serious", "3 lessons"]].map(([v, n, d]) => `<button class="opt" data-goal="${v}" aria-pressed="${S.goal === v}"><b>${v} XP</b> · ${n} <span class="note">· ${d}</span></button>`).join("")}</div><button class="btn wide" id="n">Continue</button></div>`,
     () => `<div class="onb">${ch("quill", "happy")}<h1 style="font-size:34px">Where do you start?</h1><p>The placement test has 12 questions, from Victorian back to Old English. Get them right and you skip the early parts.</p><button class="btn wide" id="pl">Take the placement test</button><button class="btn ghost wide" id="zero">Start from scratch</button></div>`
   ];
@@ -1105,23 +1105,45 @@ function viewShop() {
 }
 
 /* ---------- Avatar editor ---------- */
+// The portrait studio: tabs of visual pickers. Base parts are free; pieces (Wardrobe tab) are earned.
+let avTab = "face";
 function avatarEditor(box, pieces) {
   const A = AVATAR;
+  const TABS = [["face", "Face"], ["hair", "Hair"], ["attire", "Attire"], ["backdrop", "Backdrop"], ...(pieces ? [["wardrobe", "Wardrobe"]] : [])];
+  if (!TABS.some(([t]) => t === avTab)) avTab = "face";
   const draw = focusSel => {
     const a = S.avatar = A.clean(S.avatar), un = unlockedPieces();
-    const sw = (key, cols, label) => `<div class="avrow"><span>${label}</span><div>${cols.map((c, i) => `<button class="sw" style="background:${c}" data-k="${key}" data-v="${i}" aria-label="${label} ${i + 1}" aria-pressed="${a[key] === i}"></button>`).join("")}</div></div>`;
-    const op = (key, names, label) => `<div class="avrow"><span>${label}</span><div>${names.map((n, i) => `<button class="pill" data-k="${key}" data-v="${i}" aria-pressed="${a[key] === i}">${esc(n)}</button>`).join("")}</div></div>`;
+    const sw = (key, cols, names, order = cols.map((_, i) => i)) => `<div class="swatches">${order.map(i => `<button class="sw" style="background:${cols[i]}" data-k="${key}" data-v="${i}" aria-label="${esc(names[i])}" title="${esc(names[i])}" aria-pressed="${a[key] === i}"></button>`).join("")}</div>`;
+    const thumbs = (key, idxs, names, view = "") => `<div class="pieces thumbs">${idxs.map(i => `<button class="piece" data-k="${key}" data-v="${i}" aria-pressed="${a[key] === i}">${A.svg({ ...a, eq: view ? {} : a.eq, [key]: i }, 60, "", view)}<small>${esc(names[i])}</small></button>`).join("")}</div>`;
+    const row = (label, body) => `<div class="avrow col"><span>${label}</span>${body}</div>`;
+    const all = list => list.map((_, i) => i);
     const need = p => p.src === "event" ? `${(C.events.find(e => e.id === p.ev) || {}).name || "Event"}` : p.src === "shop" ? `Shop · ${A.PRICE[p.rarity]}` : p.src === "level" ? `Level ${p.at}` : `${C.leagues[p.at].name} league`;
-    let h = `<div class="avprev">${A.svg(a, 150, "Your avatar")}</div>` + sw("skin", A.SKIN, "Skin") + op("face", A.FACES, "Face") + op("hair", A.HAIRS, "Hair") + sw("hairCol", A.HAIRC, "Hair colour") + op("outfit", A.OUTFIT.map(o => o.name), "Outfit") + sw("bg", A.BG, "Background");
-    if (pieces) h += `<p class="note" style="margin-top:14px">Pieces come from levels (one every 5 levels), from leagues (two for each league you reach), from the shop and from seasonal events. They never leave you, even if you drop a league.</p>` + A.SLOTS.map(([slot, label]) => {
+    let body = "";
+    if (avTab === "face") body = row("Complexion", sw("skin", A.SKIN, A.SKINN, A.ORDER.skin)) + row("Expression", thumbs("face", all(A.FACES), A.FACES, "face"))
+      + row("Eyes", thumbs("eyes", all(A.EYES), A.EYES, "face")) + row("Lips", sw("lips", A.LIPC, A.LIPS))
+      + row("Marks", thumbs("marks", all(A.MARKS), A.MARKS, "face")) + row("Piercings", thumbs("pierce", all(A.PIERCE), A.PIERCE, "face"));
+    if (avTab === "hair") body = A.GROUPS.hair.map(([g, idxs]) => row(g, thumbs("hair", idxs, A.HAIRS, "face"))).join("")
+      + row("Colour", sw("hairCol", A.HAIRC, A.HAIRCN, A.ORDER.hairCol)) + row("Whiskers", thumbs("beard", all(A.BEARDS), A.BEARDS, "face"));
+    if (avTab === "attire") body = (a.eq.outfit ? `<p class="note">You are wearing the ${esc(A.PIECES[a.eq.outfit].name)}. Take it off in the Wardrobe to see these.</p>` : "")
+      + A.GROUPS.outfit.map(([g, idxs]) => row(g, thumbs("outfit", idxs, A.OUTFIT.map(o => o.name)))).join("");
+    if (avTab === "backdrop") body = A.GROUPS.bg.map(([g, idxs]) => row(g, thumbs("bg", idxs, A.BGN))).join("");
+    if (avTab === "wardrobe") body = `<p class="note">Pieces come from levels (one every 5 levels), from leagues (two for each league you reach), from the shop and from seasonal events. They never leave you, even if you drop a league.</p>` + A.SLOTS.map(([slot, label]) => {
       const ps = Object.entries(A.PIECES).filter(([, p]) => p.slot === slot).sort(([x, p], [y, q]) => (un.includes(y) - un.includes(x)) || ((p.src === "level" ? p.at : p.at * 8) - (q.src === "level" ? q.at : q.at * 8)));
       return `<div class="avrow col"><span>${label}</span><div class="pieces"><button class="piece" data-slot="${slot}" data-id="" aria-pressed="${!a.eq[slot]}"><span class="none"></span><small>None</small></button>${ps.map(([id, p]) => {
         const ok = un.includes(id);
         return `<button class="piece ${ok ? "" : "locked"}" data-slot="${slot}" data-id="${id}" aria-pressed="${a.eq[slot] === id}" aria-label="${esc(p.name)}${ok ? "" : ", locked: " + need(p)}">${A.svg({ ...a, eq: { [slot]: id } }, 64, "")}<small>${ok ? esc(p.name) : I.lock + need(p)}</small></button>`;
       }).join("")}</div></div>`;
     }).join("");
-    box.innerHTML = h;
+    box.innerHTML = `<div class="studio"><div class="avprev">${A.svg(a, 150, "Your portrait")}<button class="btn ghost sm" id="avRand">Let Edgar paint you</button></div>
+      <div class="tracks avtabs" role="tablist" aria-label="Portrait">${TABS.map(([t, n]) => `<button role="tab" data-avtab="${t}" aria-selected="${t === avTab}"><b>${n}</b></button>`).join("")}</div></div>${body}`;
+    $$("[data-avtab]", box).forEach(b => b.onclick = () => { avTab = b.dataset.avtab; draw(`[data-avtab="${avTab}"]`); });
     $$("[data-k]", box).forEach(b => b.onclick = () => { S.avatar[b.dataset.k] = +b.dataset.v; save(); draw(`[data-k="${b.dataset.k}"][data-v="${b.dataset.v}"]`); });
+    $("#avRand", box).onclick = () => {
+      const r = n => Math.random() * n | 0, some = (n, p) => Math.random() < p ? 1 + r(n - 1) : 0;
+      S.avatar = { ...S.avatar, skin: r(A.SKIN.length - 1), face: r(A.FACES.length), hair: r(A.HAIRS.length), hairCol: r(A.HAIRC.length), outfit: r(A.OUTFIT.length), bg: r(A.BG.length),
+        beard: some(A.BEARDS.length, .3), eyes: some(A.EYES.length, .3), lips: some(A.LIPS.length, .25), marks: some(A.MARKS.length, .3), pierce: some(A.PIERCE.length, .2) };
+      save(); draw("#avRand"); toast("Edgar dips his brush: a new portrait!");
+    };
     $$("[data-slot]", box).forEach(b => b.onclick = () => {
       const id = b.dataset.id, slot = b.dataset.slot;
       if (id && !un.includes(id)) return toast(A.PIECES[id].src === "event" ? `${A.PIECES[id].name}: finish every mission of ${need(A.PIECES[id])} (it comes back every year)` : A.PIECES[id].src === "shop" ? `${A.PIECES[id].name}: sold in the shop for ${A.PRICE[A.PIECES[id].rarity]} sovereigns, when it is in stock` : `${A.PIECES[id].name}: unlocks at ${need(A.PIECES[id])}`);
@@ -1133,7 +1155,7 @@ function avatarEditor(box, pieces) {
   draw();
 }
 function wardrobe() {
-  sheet(`<h2>Your avatar</h2><div id="avEd"></div><div class="row"><button class="btn wide" id="ok">Done</button></div>`, s => {
+  sheet(`<h2>The portrait studio</h2><p class="note">Sit still, if you please: Edgar holds the brush, you choose. Every era is here, from mead hall to motorbike.</p><div id="avEd"></div><div class="row"><button class="btn wide" id="ok">Done</button></div>`, s => {
     S.avatarSet = true; avatarEditor($("#avEd", s), true);
     $("#ok", s).onclick = () => { closeSheet(); const got = checkAch(); save(); render(); if (got.length) toast("Achievement: " + got.join(", ")); };
   });
