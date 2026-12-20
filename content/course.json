@@ -5642,6 +5642,942 @@
    "sayToday": "Get thee hence!",
    "track": "ren",
    "sec": 2
+  },
+  {
+   "title": "Whilom ther was: telling a tale",
+   "tips": [
+    [
+     "Whilom",
+     "Chaucer's tales start with <i>whilom</i>: once, long ago. <i>Whilom ther was a riche man</i> is his <i>once upon a time there was a rich man</i>."
+    ],
+    [
+     "Strong verbs",
+     "Some verbs change their vowel in the past, as <i>sing</i> and <i>sang</i> do today: <i>spak</i> (spoke), <i>cam</i> (came), <i>saugh</i> (saw), <i>rood</i> (rode), <i>yaf</i> (gave)."
+    ],
+    [
+     "Weak verbs",
+     "Others add <i>-de</i> or <i>-te</i>, with the final <i>-e</i> still spoken: <i>seyde</i> (said), <i>herde</i> (heard), <i>wente</i> (went)."
+    ],
+    [
+     "highte",
+     "<i>highte</i> means was called: <i>a duc that highte Theseus</i>, a duke called Theseus. You met <i>ycleped</i>, which means the same."
+    ],
+    [
+     "-en for they",
+     "In the past too, <i>they</i> often takes <i>-en</i>: <i>they herden</i>, they heard. With <i>he</i> or <i>she</i> there is no ending: <i>he herde</i>."
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Whilom ther was a riche man.",
+     "mod": "Once upon a time there was a rich man.",
+     "tag": "Vocabulary",
+     "rule": "whilom: once, long ago."
+    },
+    {
+     "en": "He spak to the kyng.",
+     "mod": "He spoke to the king.",
+     "tag": "Conjugation",
+     "rule": "spak: spoke. Strong verbs change their vowel."
+    },
+    {
+     "en": "She cam into the halle.",
+     "mod": "She came into the hall.",
+     "tag": "Spelling",
+     "rule": "cam: came. halle: hall, with a spoken final -e."
+    },
+    {
+     "en": "I saugh a fair mayde.",
+     "mod": "I saw a beautiful girl.",
+     "tag": "Vocabulary",
+     "rule": "saugh: saw. mayde: girl, maiden."
+    },
+    {
+     "en": "He wente hoom.",
+     "mod": "He went home.",
+     "tag": "Spelling",
+     "rule": "hoom: home, said with a long o."
+    },
+    {
+     "en": "They herden a voys.",
+     "mod": "They heard a voice.",
+     "tag": "Wrong ending",
+     "rule": "With they, the past often ends in -en: herden."
+    },
+    {
+     "en": "Ther was a duc that highte Theseus.",
+     "mod": "There was a duke called Theseus.",
+     "tag": "Vocabulary",
+     "rule": "highte: was called."
+    },
+    {
+     "en": "He took his hors and rood awey.",
+     "mod": "He took his horse and rode away.",
+     "tag": "Spelling",
+     "rule": "rood: rode. awey: away."
+    },
+    {
+     "en": "She yaf hym a ryng.",
+     "mod": "She gave him a ring.",
+     "tag": "Vocabulary",
+     "rule": "yaf: gave. hym: him."
+    },
+    {
+     "en": "And thus endeth my tale.",
+     "mod": "And so my story ends.",
+     "tag": "Wrong ending",
+     "rule": "With it or he, -eth: endeth."
+    }
+   ],
+   "words": [
+    {
+     "en": "whilom",
+     "ipa": "ˈʍiːlɔm",
+     "mod": "once, long ago"
+    },
+    {
+     "en": "spak",
+     "ipa": "spak",
+     "mod": "spoke"
+    },
+    {
+     "en": "cam",
+     "ipa": "kaːm",
+     "mod": "came"
+    },
+    {
+     "en": "saugh",
+     "ipa": "saux",
+     "mod": "saw"
+    },
+    {
+     "en": "highte",
+     "ipa": "ˈhiçtə",
+     "mod": "was called"
+    },
+    {
+     "en": "hoom",
+     "ipa": "hɔːm",
+     "mod": "home"
+    },
+    {
+     "en": "tale",
+     "ipa": "ˈtaːlə",
+     "mod": "story"
+    },
+    {
+     "en": "mayde",
+     "ipa": "ˈmaidə",
+     "mod": "girl, maiden"
+    }
+   ],
+   "fills": [
+    {
+     "before": "",
+     "after": "ther was a riche man.",
+     "answer": "Whilom",
+     "options": [
+      "Whilom",
+      "Once",
+      "Whilst",
+      "Hwilum"
+     ],
+     "tag": "Vocabulary",
+     "rule": "Whilom: once, long ago. Hwilum is the Old English spelling.",
+     "id": "p24f0"
+    },
+    {
+     "before": "He",
+     "after": "to the kyng.",
+     "answer": "spak",
+     "options": [
+      "spak",
+      "spoke",
+      "speketh",
+      "spræc"
+     ],
+     "tag": "Conjugation",
+     "rule": "spak: spoke. Speketh is the present. Spræc is Old English.",
+     "id": "p24f1"
+    },
+    {
+     "before": "Ther was a duc that",
+     "after": "Theseus.",
+     "answer": "highte",
+     "options": [
+      "highte",
+      "called",
+      "hatte",
+      "highteth"
+     ],
+     "tag": "Vocabulary",
+     "rule": "highte: was called. Hatte is the Old English form.",
+     "id": "p24f2"
+    },
+    {
+     "before": "She",
+     "after": "hym a ryng.",
+     "answer": "yaf",
+     "options": [
+      "yaf",
+      "gave",
+      "geaf",
+      "yeveth"
+     ],
+     "tag": "Conjugation",
+     "rule": "yaf: gave. Yeveth is the present: gives.",
+     "id": "p24f3"
+    }
+   ],
+   "dialogues": [
+    {
+     "who": "wulfric",
+     "line": "What saugh ye on the wey?",
+     "answer": "I saugh a fair mayde.",
+     "options": [
+      "I saugh a fair mayde.",
+      "I saw a cute girl.",
+      "I seeth a fair maid, forsooth.",
+      "I beheld a most charming young lady."
+     ],
+     "tag": "Conjugation",
+     "rule": "saugh: saw. Forsooth is Renaissance; most charming is Victorian.",
+     "id": "p24d0"
+    },
+    {
+     "who": "wulfric",
+     "line": "Telle us a tale!",
+     "answer": "Whilom ther was a riche man.",
+     "options": [
+      "Whilom ther was a riche man.",
+      "So, once there was this rich guy.",
+      "Whilom ther be a riche man, prithee.",
+      "Once upon a time there lived a wealthy gentleman."
+     ],
+     "tag": "Vocabulary",
+     "rule": "Whilom opens a tale. Prithee is Renaissance.",
+     "id": "p24d1"
+    }
+   ],
+   "readings": [
+    {
+     "src": "G. Chaucer, The Canterbury Tales, The Knight's Tale (c. 1400), public domain",
+     "passage": "Whilom, as olde stories tellen us,\nTher was a duc that highte Theseus;\nOf Atthenes he was lord and governour,\nAnd in his tyme swich a conquerour,\nThat gretter was ther noon under the sonne.",
+     "q": "\"highte\" in modern English:",
+     "answer": "was called",
+     "options": [
+      "was called",
+      "was high",
+      "hated",
+      "fought"
+     ]
+    }
+   ],
+   "sayToday": "Whilom ther was a riche man.",
+   "track": "med",
+   "sec": 2
+  },
+  {
+   "title": "Ye and thou: courtesy",
+   "tips": [
+    [
+     "Ye for your betters",
+     "To a lord, a lady or a stranger, say <i>ye</i>, even to one person. Keep <i>thou</i> for friends, family, children and servants. Calling a lord <i>thou</i> was an insult."
+    ],
+    [
+     "ye and yow",
+     "<i>ye</i> does the action, <i>yow</i> receives it: <i>ye been welcome</i>, <i>I thanke yow</i>. Your is <i>youre</i>."
+    ],
+    [
+     "Please and thank you",
+     "<i>I preye yow</i> is please. <i>Grant mercy</i> is thank you, from French <i>grand merci</i>. The Renaissance squashed it into <i>gramercy</i>."
+    ],
+    [
+     "Sire and dame",
+     "<i>sire</i> is sir, <i>dame</i> is madam, a lady. <i>Lordynges</i> is how Chaucer's pilgrims say ladies and gentlemen."
+    ],
+    [
+     "Polite commands",
+     "A command to <i>ye</i> ends in <i>-eth</i>: <i>herkneth</i> (listen), <i>sitteth doun</i> (sit down). It sounds like he speketh, but it is the polite plural."
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "I thanke yow, sire.",
+     "mod": "Thank you, sir.",
+     "tag": "ye/yow mix-up",
+     "rule": "After a verb, yow: I thanke yow."
+    },
+    {
+     "en": "I preye yow, sitteth doun.",
+     "mod": "Please sit down.",
+     "tag": "Conjugation",
+     "rule": "A polite command to ye ends in -eth: sitteth."
+    },
+    {
+     "en": "Grant mercy, dame.",
+     "mod": "Thank you, madam.",
+     "tag": "Vocabulary",
+     "rule": "grant mercy: thank you."
+    },
+    {
+     "en": "Ye been right welcome.",
+     "mod": "You're very welcome.",
+     "tag": "Conjugation",
+     "rule": "With ye, be is been. right: very."
+    },
+    {
+     "en": "Thou art my brother.",
+     "mod": "You're my brother.",
+     "tag": "thou/ye mix-up",
+     "rule": "Thou for family and friends."
+    },
+    {
+     "en": "Wol ye ryde with us?",
+     "mod": "Will you ride with us?",
+     "tag": "Conjugation",
+     "rule": "wol: will. With ye, no ending."
+    },
+    {
+     "en": "Sire, what is youre name?",
+     "mod": "Sir, what's your name?",
+     "tag": "Spelling",
+     "rule": "youre: your."
+    },
+    {
+     "en": "Herkneth, lordynges!",
+     "mod": "Listen, ladies and gentlemen!",
+     "tag": "Vocabulary",
+     "rule": "herkneth: listen (to all of you). lordynges: sirs and ladies."
+    },
+    {
+     "en": "God save yow, sire!",
+     "mod": "God keep you, sir!",
+     "tag": "ye/yow mix-up",
+     "rule": "After save, yow."
+    },
+    {
+     "en": "Farewel, my deere freend.",
+     "mod": "Goodbye, my dear friend.",
+     "tag": "Spelling",
+     "rule": "farewel: goodbye. freend: friend."
+    }
+   ],
+   "words": [
+    {
+     "en": "ye",
+     "ipa": "jeː",
+     "mod": "you (polite, doing)"
+    },
+    {
+     "en": "yow",
+     "ipa": "juː",
+     "mod": "you (polite, receiving)"
+    },
+    {
+     "en": "youre",
+     "ipa": "ˈjuːrə",
+     "mod": "your"
+    },
+    {
+     "en": "sire",
+     "ipa": "ˈsiːrə",
+     "mod": "sir"
+    },
+    {
+     "en": "dame",
+     "ipa": "ˈdaːmə",
+     "mod": "madam, lady"
+    },
+    {
+     "en": "preye",
+     "ipa": "ˈprɛiə",
+     "mod": "pray, ask"
+    },
+    {
+     "en": "herkneth",
+     "ipa": "ˈhɛrknəθ",
+     "mod": "listen!"
+    },
+    {
+     "en": "farewel",
+     "ipa": "ˈfaːrwɛl",
+     "mod": "goodbye"
+    }
+   ],
+   "fills": [
+    {
+     "before": "I thanke",
+     "after": ", sire.",
+     "answer": "yow",
+     "options": [
+      "yow",
+      "ye",
+      "thou",
+      "eow"
+     ],
+     "tag": "ye/yow mix-up",
+     "rule": "After a verb, yow. Eow is Old English.",
+     "id": "p25f0"
+    },
+    {
+     "before": "Ye",
+     "after": "right welcome.",
+     "answer": "been",
+     "options": [
+      "been",
+      "art",
+      "is",
+      "beoð"
+     ],
+     "tag": "Conjugation",
+     "rule": "With ye, been. Art goes with thou. Beoð is Old English.",
+     "id": "p25f1"
+    },
+    {
+     "before": "I preye yow,",
+     "after": "doun.",
+     "answer": "sitteth",
+     "options": [
+      "sitteth",
+      "sittest",
+      "sat",
+      "sitting"
+     ],
+     "tag": "Conjugation",
+     "rule": "A polite command ends in -eth: sitteth.",
+     "id": "p25f2"
+    },
+    {
+     "before": "",
+     "after": "mercy, dame.",
+     "answer": "Grant",
+     "options": [
+      "Grant",
+      "Grand",
+      "Great",
+      "Gift"
+     ],
+     "tag": "Vocabulary",
+     "rule": "Grant mercy: thank you, from French grand merci.",
+     "id": "p25f3"
+    }
+   ],
+   "dialogues": [
+    {
+     "who": "wulfric",
+     "line": "Good day, sire. Wol ye ryde with us?",
+     "answer": "Yis, grant mercy!",
+     "options": [
+      "Yis, grant mercy!",
+      "Yeah, thanks!",
+      "Yis, I thanketh yow!",
+      "Aye, most kindly, I dare say."
+     ],
+     "tag": "Vocabulary",
+     "rule": "Grant mercy: thank you. Thanketh is wrong with I. I dare say is Victorian.",
+     "id": "p25d0"
+    },
+    {
+     "who": "wulfric",
+     "line": "Sire, how shal I clepe yow?",
+     "answer": "Men clepen me Robyn.",
+     "options": [
+      "Men clepen me Robyn.",
+      "Call me Rob.",
+      "Men clepeth me Robyn.",
+      "One may call me Robin, I dare say."
+     ],
+     "tag": "Wrong ending",
+     "rule": "men clepen: people call. With men, -en.",
+     "id": "p25d1"
+    }
+   ],
+   "readings": [
+    {
+     "src": "G. Chaucer, The Canterbury Tales, The Clerk's Prologue (c. 1400), public domain",
+     "passage": "\"Sire Clerk of Oxenford,\" oure Hooste sayde,\n\"Ye ryde as coy and stille as dooth a mayde\nWere newe spoused, sittynge at the bord;\nThis day ne herde I of youre tonge a word.\"",
+     "q": "Why does the Host say ye to the Clerk, not thou?",
+     "answer": "He is being polite",
+     "options": [
+      "He is being polite",
+      "There are many clerks",
+      "The Clerk is a child",
+      "He is angry with him"
+     ]
+    }
+   ],
+   "sayToday": "Grant mercy, dame.",
+   "track": "med",
+   "sec": 2
+  },
+  {
+   "title": "The realm: kyng and court",
+   "tips": [
+    [
+     "Old words of power",
+     "<i>kyng</i>, <i>queene</i>, <i>lord</i> and <i>lady</i> are Old English words, older than the Norman Conquest."
+    ],
+    [
+     "French words of power",
+     "After 1066 the rulers spoke French, so the court gave English <i>court</i>, <i>castel</i>, <i>reaume</i> (realm), <i>baroun</i>, <i>renoun</i> and <i>governour</i>."
+    ],
+    [
+     "Knyght and squier",
+     "A <i>squier</i> served a knight and hoped to become one. Chaucer's Squier is the Knight's own son."
+    ],
+    [
+     "swerd",
+     "<i>swerd</i> is sword, and the <i>w</i> was still spoken. <i>He drough his swerd</i>: he drew his sword."
+    ],
+    [
+     "Culture",
+     "Richard II's court spoke French and English. By 1400, the year Chaucer died, English had won, and Henry IV was the first king since 1066 to speak it as his mother tongue."
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "The kyng is in his castel.",
+     "mod": "The king is in his castle.",
+     "tag": "Spelling",
+     "rule": "kyng: king. castel: castle."
+    },
+    {
+     "en": "The queene is wys and fair.",
+     "mod": "The queen is wise and beautiful.",
+     "tag": "Spelling",
+     "rule": "queene: queen. wys: wise."
+    },
+    {
+     "en": "He was a lord of greet renoun.",
+     "mod": "He was a very famous lord.",
+     "tag": "Vocabulary",
+     "rule": "renoun: fame, renown."
+    },
+    {
+     "en": "This is the reaume of Engelond.",
+     "mod": "This is the kingdom of England.",
+     "tag": "Spelling",
+     "rule": "reaume: realm, kingdom."
+    },
+    {
+     "en": "He was a squier to a knyght.",
+     "mod": "He was a knight's squire.",
+     "tag": "Vocabulary",
+     "rule": "squier: a young man who serves a knight."
+    },
+    {
+     "en": "He drough his swerd.",
+     "mod": "He drew his sword.",
+     "tag": "Conjugation",
+     "rule": "drough: drew."
+    },
+    {
+     "en": "The court was ful of lordes and ladyes.",
+     "mod": "The court was full of lords and ladies.",
+     "tag": "Spelling",
+     "rule": "Plurals in -es, with the e spoken: lordes."
+    },
+    {
+     "en": "God save the kyng!",
+     "mod": "Long live the king!",
+     "tag": "Vocabulary",
+     "rule": "God save: may God keep."
+    },
+    {
+     "en": "The knyghtes justen in the feeld.",
+     "mod": "The knights joust in the field.",
+     "tag": "Wrong ending",
+     "rule": "With a plural, -en: justen."
+    },
+    {
+     "en": "A knyght ther was, and that a worthy man.",
+     "mod": "There was a knight, and a worthy man at that.",
+     "tag": "Vocabulary",
+     "rule": "worthy: brave, honourable."
+    }
+   ],
+   "words": [
+    {
+     "en": "kyng",
+     "ipa": "kiŋɡ",
+     "mod": "king"
+    },
+    {
+     "en": "queene",
+     "ipa": "ˈkweːnə",
+     "mod": "queen"
+    },
+    {
+     "en": "castel",
+     "ipa": "ˈkastɛl",
+     "mod": "castle"
+    },
+    {
+     "en": "court",
+     "ipa": "kuːrt",
+     "mod": "court"
+    },
+    {
+     "en": "reaume",
+     "ipa": "rɛˈaumə",
+     "mod": "realm, kingdom"
+    },
+    {
+     "en": "squier",
+     "ipa": "ˈskwiːər",
+     "mod": "squire"
+    },
+    {
+     "en": "swerd",
+     "ipa": "swɛrd",
+     "mod": "sword"
+    },
+    {
+     "en": "renoun",
+     "ipa": "rɛˈnuːn",
+     "mod": "fame"
+    }
+   ],
+   "fills": [
+    {
+     "before": "The",
+     "after": "is in his castel.",
+     "answer": "kyng",
+     "options": [
+      "kyng",
+      "king",
+      "cyning",
+      "kingeth"
+     ],
+     "tag": "Spelling",
+     "rule": "kyng: king. Cyning is Old English.",
+     "id": "p26f0"
+    },
+    {
+     "before": "This is the",
+     "after": "of Engelond.",
+     "answer": "reaume",
+     "options": [
+      "reaume",
+      "realm",
+      "rice",
+      "reaumes"
+     ],
+     "tag": "Spelling",
+     "rule": "reaume: realm. Rice is the Old English word.",
+     "id": "p26f1"
+    },
+    {
+     "before": "He drough his",
+     "after": ".",
+     "answer": "swerd",
+     "options": [
+      "swerd",
+      "sword",
+      "sweord",
+      "swerdes"
+     ],
+     "tag": "Spelling",
+     "rule": "swerd: sword. Sweord is Old English.",
+     "id": "p26f2"
+    },
+    {
+     "before": "The knyghtes",
+     "after": "in the feeld.",
+     "answer": "justen",
+     "options": [
+      "justen",
+      "justeth",
+      "joust",
+      "justest"
+     ],
+     "tag": "Wrong ending",
+     "rule": "With a plural, -en: justen.",
+     "id": "p26f3"
+    }
+   ],
+   "dialogues": [
+    {
+     "who": "wulfric",
+     "line": "Who is that lord?",
+     "answer": "He is the kyng of Engelond.",
+     "options": [
+      "He is the kyng of Engelond.",
+      "That's the king of England, mate.",
+      "He be the kyng of Engelond, forsooth.",
+      "He is His Majesty, I dare say."
+     ],
+     "tag": "Spelling",
+     "rule": "kyng, Engelond. Forsooth is Renaissance.",
+     "id": "p26d0"
+    },
+    {
+     "who": "wulfric",
+     "line": "What dide the knyght?",
+     "answer": "He drough his swerd.",
+     "options": [
+      "He drough his swerd.",
+      "He pulled out his sword.",
+      "He droughed his swerd.",
+      "He did draw forth his blade, methinks."
+     ],
+     "tag": "Conjugation",
+     "rule": "drough: drew. It changes its vowel, with no -ed.",
+     "id": "p26d1"
+    }
+   ],
+   "readings": [
+    {
+     "src": "T. Malory, Le Morte d'Arthur (printed 1485), public domain",
+     "passage": "Whoso pulleth oute this swerd of this stone and anvyld is rightwys kynge borne of all Brytaygne.",
+     "q": "\"rightwys kynge\" in modern English:",
+     "answer": "rightful king",
+     "options": [
+      "rightful king",
+      "right-handed king",
+      "wise king",
+      "righteous knight"
+     ]
+    }
+   ],
+   "sayToday": "God save the kyng!",
+   "track": "med",
+   "sec": 2
+  },
+  {
+   "title": "Tales of the pilgrims",
+   "tips": [
+    [
+     "quod",
+     "<i>quod</i> means said, and it comes after what was said: <i>That is sooth, quod she</i>. The Renaissance spelt it <i>quoth</i>."
+    ],
+    [
+     "The Wife of Bath",
+     "She has had five husbands and trusts her own experience more than the learned books, the <i>auctoritee</i>."
+    ],
+    [
+     "The Miller",
+     "A <i>stout carl</i>, a strong fellow, who can break a door with his head. His tale is so rude that Chaucer apologises before telling it."
+    ],
+    [
+     "The Pardoner",
+     "He sells pardons and preaches that <i>coveitise</i> (greed) is the root of all evil, to get his listeners' money."
+    ],
+    [
+     "Chauntecleer",
+     "In the Nun's Priest's Tale, a proud <i>cok</i> (rooster) is flattered by a fox, which <i>hente</i> (grabbed) him by the throat."
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Housbondes at chirche dore she hadde fyve.",
+     "mod": "She had married five husbands at the church door.",
+     "tag": "Vocabulary",
+     "rule": "chirche dore: church door, where weddings took place."
+    },
+    {
+     "en": "Experience is right ynogh for me.",
+     "mod": "Experience is quite enough for me.",
+     "tag": "Vocabulary",
+     "rule": "right: quite. ynogh: enough."
+    },
+    {
+     "en": "The Millere was a stout carl.",
+     "mod": "The Miller was a strong fellow.",
+     "tag": "Vocabulary",
+     "rule": "carl: fellow, man."
+    },
+    {
+     "en": "Coveitise is the roote of al yvel.",
+     "mod": "Greed is the root of all evil.",
+     "tag": "Spelling",
+     "rule": "coveitise: greed. yvel: evil."
+    },
+    {
+     "en": "The fox hente Chauntecleer.",
+     "mod": "The fox grabbed Chauntecleer.",
+     "tag": "Vocabulary",
+     "rule": "hente: seized, grabbed."
+    },
+    {
+     "en": "Chauntecleer was a proud cok.",
+     "mod": "Chauntecleer was a proud rooster.",
+     "tag": "Spelling",
+     "rule": "cok: rooster."
+    },
+    {
+     "en": "That is sooth, quod she.",
+     "mod": "That's true, she said.",
+     "tag": "Vocabulary",
+     "rule": "sooth: true. quod: said."
+    },
+    {
+     "en": "She hadde been at Rome.",
+     "mod": "She had been to Rome.",
+     "tag": "Conjugation",
+     "rule": "hadde: had."
+    },
+    {
+     "en": "He hadde a walet ful of pardoun.",
+     "mod": "He had a bag full of pardons.",
+     "tag": "Vocabulary",
+     "rule": "walet: bag."
+    },
+    {
+     "en": "Ech of us shal telle a tale.",
+     "mod": "Each of us will tell a story.",
+     "tag": "Spelling",
+     "rule": "ech: each. shal: shall, will."
+    }
+   ],
+   "words": [
+    {
+     "en": "quod",
+     "ipa": "kwɔd",
+     "mod": "said"
+    },
+    {
+     "en": "sooth",
+     "ipa": "soːθ",
+     "mod": "true, truth"
+    },
+    {
+     "en": "ynogh",
+     "ipa": "iˈnux",
+     "mod": "enough"
+    },
+    {
+     "en": "hente",
+     "ipa": "ˈhɛntə",
+     "mod": "grabbed"
+    },
+    {
+     "en": "cok",
+     "ipa": "kɔk",
+     "mod": "rooster"
+    },
+    {
+     "en": "carl",
+     "ipa": "karl",
+     "mod": "fellow"
+    },
+    {
+     "en": "walet",
+     "ipa": "ˈwalət",
+     "mod": "bag"
+    },
+    {
+     "en": "coveitise",
+     "ipa": "kuvɛiˈtiːzə",
+     "mod": "greed"
+    }
+   ],
+   "fills": [
+    {
+     "before": "That is sooth,",
+     "after": "she.",
+     "answer": "quod",
+     "options": [
+      "quod",
+      "quoth",
+      "said",
+      "cwæð"
+     ],
+     "tag": "Vocabulary",
+     "rule": "quod: said. Quoth is Renaissance, cwæð Old English.",
+     "id": "p27f0"
+    },
+    {
+     "before": "Experience is right",
+     "after": "for me.",
+     "answer": "ynogh",
+     "options": [
+      "ynogh",
+      "enough",
+      "genoh",
+      "ynoghes"
+     ],
+     "tag": "Spelling",
+     "rule": "ynogh: enough. Genoh is Old English.",
+     "id": "p27f1"
+    },
+    {
+     "before": "The fox",
+     "after": "Chauntecleer.",
+     "answer": "hente",
+     "options": [
+      "hente",
+      "grabbed",
+      "hentest",
+      "hunted"
+     ],
+     "tag": "Conjugation",
+     "rule": "hente: grabbed. Hentest goes with thou.",
+     "id": "p27f2"
+    },
+    {
+     "before": "Ech of us",
+     "after": "telle a tale.",
+     "answer": "shal",
+     "options": [
+      "shal",
+      "shalt",
+      "sceal",
+      "shallen"
+     ],
+     "tag": "Conjugation",
+     "rule": "With us, shal. Shalt goes with thou. Sceal is Old English.",
+     "id": "p27f3"
+    }
+   ],
+   "dialogues": [
+    {
+     "who": "wulfric",
+     "line": "How many housbondes hadde the Wyf of Bathe?",
+     "answer": "She hadde fyve.",
+     "options": [
+      "She hadde fyve.",
+      "Five, can you believe it?",
+      "She hadst fyve.",
+      "She had five, I dare say, poor fellows."
+     ],
+     "tag": "Conjugation",
+     "rule": "hadde: had. Hadst goes with thou.",
+     "id": "p27d0"
+    },
+    {
+     "who": "wulfric",
+     "line": "Is it sooth that the fox hente the cok?",
+     "answer": "Yis, it is sooth.",
+     "options": [
+      "Yis, it is sooth.",
+      "Yeah, totally.",
+      "Yis, it beeth sooth.",
+      "Aye, 'tis true, forsooth."
+     ],
+     "tag": "Conjugation",
+     "rule": "It is: is, not beeth. 'Tis and forsooth are Renaissance.",
+     "id": "p27d1"
+    }
+   ],
+   "readings": [
+    {
+     "src": "G. Chaucer, The Canterbury Tales, The Wife of Bath's Prologue (c. 1400), public domain",
+     "passage": "Experience, though noon auctoritee\nWere in this world, is right ynogh for me\nTo speke of wo that is in mariage;\nFor, lordynges, sith I twelf yeer was of age,\nHousbondes at chirche dore I have had fyve.",
+     "q": "\"right ynogh\" in modern English:",
+     "answer": "quite enough",
+     "options": [
+      "quite enough",
+      "right now",
+      "not enough",
+      "the right way"
+     ]
+    }
+   ],
+   "sayToday": "That is sooth, quod she.",
+   "track": "med",
+   "sec": 2
   }
  ],
  "placement": [
@@ -6099,6 +7035,11 @@
      "n": 1,
      "title": "Pilgrims at the Tabard",
      "goal": "Read and write simple Middle English in the spelling of Chaucer's London."
+    },
+    {
+     "n": 2,
+     "title": "Tales and the realm",
+     "goal": "Tell a tale in the past, speak politely to lords and ladies, and read Chaucer and Malory."
     }
    ]
   },

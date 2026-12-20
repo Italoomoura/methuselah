@@ -24,12 +24,12 @@ def add(t, track):
 for P in course["parts"]:
     tr = P["track"]
     for x in P["sentences"]:
-        add(x["en"], tr); [add(w, tr) for w in toks(x["en"])]; [add(w, tr) for w in toks(x["mod"])]
+        add(x["en"], tr); [add(w, tr) for w in toks(x["en"])]; [add(w, "mod") for w in toks(x["mod"])]   # modern translation words: modern voice
     for x in P["words"]: add(x["en"], tr)
     for x in P["dialogues"]: add(x["line"], tr)
     add(P.get("sayToday"), tr)
 
-modern = out.get("vic", []) + out.get("ren", [])
+modern = out.get("vic", []) + out.get("ren", []) + out.get("mod", [])
 if not out: print("Nothing missing: every spoken line has a clip.")
 for tr, items in out.items(): print(f"{tr}: {len(items)} missing")
 for tr in ("med", "old"):

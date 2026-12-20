@@ -1,5 +1,5 @@
 # Records Middle English clips in a reconstructed Chaucerian pronunciation, by feeding hand-written IPA straight to the voice.
-# Usage: python tools/voice/me_record.py <voice.onnx> <out_dir>   (writes me_index.json in out_dir; merge it into index.json)
+# Usage: python tools/voice/me_record.py <voice.onnx> <out_dir> [items.json, default me_items.json]   (writes me_index.json in out_dir; merge it into index.json)
 import sys, os, json, re, hashlib
 import numpy as np, lameenc
 from piper import PiperVoice, SynthesisConfig
@@ -27,9 +27,25 @@ IPA = {
  "verray": "ˈvɛrai", "was": "was", "we": "weː", "wel": "wɛl", "welcome": "ˈwɛlkʊm", "wende": "ˈwɛndə", "wey": "wɛi",
  "whan": "ʍan", "what": "ʍat", "wher": "ʍeːr", "whider": "ˈʍidər", "who": "ʍoː", "with": "wiθ", "wolde": "ˈwɔldə",
  "world": "wʊrld", "wyde": "ˈwiːdə", "wyf": "wiːf", "wys": "wiːs", "yaf": "jaf", "ycleped": "iˈkleːpəd", "ye": "jeː",
+ # section 2: Tales and the realm
+ "at": "at", "awey": "aˈwɛi", "bathe": "ˈbaːθə", "brother": "ˈbroːðər", "cam": "kaːm", "carl": "karl",
+ "castel": "ˈkastɛl", "chauntecleer": "ˈtʃauntəkleːr", "chirche": "ˈtʃirtʃə", "clepe": "ˈkleːpə", "cok": "kɔk", "court": "kuːrt",
+ "coveitise": "kuvɛiˈtiːzə", "dame": "ˈdaːmə", "deere": "ˈdeːrə", "dore": "ˈdɔːrə", "doun": "duːn", "drough": "drux",
+ "duc": "dyk", "ech": "eːtʃ", "endeth": "ˈɛndəθ", "engelond": "ˈɛŋɡəlɔnd", "experience": "ɛkspɛriˈɛnsə", "farewel": "ˈfaːrwɛl",
+ "feeld": "feːld", "for": "fɔr", "fox": "fɔks", "freend": "freːnd", "fyve": "ˈfiːvə", "god": "ɡɔd",
+ "grant": "ɡrant", "hadde": "ˈhadə", "halle": "ˈhalə", "hente": "ˈhɛntə", "herden": "ˈhɛrdən", "herkneth": "ˈhɛrknəθ",
+ "highte": "ˈhiçtə", "hoom": "hɔːm", "housbondes": "ˈhuzbɔndəs", "how": "huː", "hym": "him", "into": "ˈintoː",
+ "justen": "ˈdʒustən", "knyghtes": "ˈkniçtəs", "kyng": "kiŋɡ", "ladyes": "ˈlaːdiəs", "lord": "lɔrd", "lordes": "ˈlɔrdəs",
+ "lordynges": "ˈlɔrdiŋɡəs", "many": "ˈmani", "mayde": "ˈmaidə", "me": "meː", "mercy": "mɛrˈsiː", "millere": "ˈmilərə",
+ "pardoun": "parˈduːn", "preye": "ˈprɛiə", "proud": "pruːd", "queene": "ˈkweːnə", "quod": "kwɔd", "reaume": "rɛˈaumə",
+ "renoun": "rɛˈnuːn", "riche": "ˈritʃə", "right": "riçt", "rome": "ˈroːmə", "ryng": "riŋɡ", "saugh": "saux",
+ "save": "ˈsaːvə", "shal": "ʃal", "sire": "ˈsiːrə", "sitteth": "ˈsitəθ", "sooth": "soːθ", "spak": "spak",
+ "squier": "ˈskwiːər", "stout": "stuːt", "swerd": "swɛrd", "tale": "ˈtaːlə", "telle": "ˈtɛlə", "thanke": "ˈθaŋkə",
+ "theseus": "ˈθeːzeus", "thus": "ðus", "voys": "vuis", "walet": "ˈwalət", "wente": "ˈwɛntə", "whilom": "ˈʍiːlɔm",
+ "wol": "wɔl", "worthy": "ˈwurði", "ynogh": "iˈnux", "youre": "ˈjuːrə", "yow": "juː", "yvel": "ˈiːvəl",
 }
 
-ITEMS = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "me_items.json"), encoding="utf-8"))
+ITEMS = json.load(open(sys.argv[3] if len(sys.argv) > 3 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "me_items.json"), encoding="utf-8"))
 model, out = sys.argv[1:3]
 voice = PiperVoice.load(model)
 rate = voice.config.sample_rate
