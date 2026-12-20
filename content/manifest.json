@@ -1,11 +1,11 @@
 {
- "version": 2,
+ "version": 4,
  "minApp": 1,
  "files": {
-  "course": "7455cde303",
+  "course": "630c498e1f",
   "shop": "7aa49aca16",
   "events": "cb903bbd38",
   "achievements": "1a89ba0cc5"
  },
- "audio": "4e8b53232a"
+ "audio": "1e98e0f9c8"
 }

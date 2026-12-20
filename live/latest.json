@@ -1,6 +1,6 @@
 {
- "version": "1.8.0",
- "serial": 8,
+ "version": "1.9.0",
+ "serial": 9,
  "minNative": 7,
  "url": "https://italoomoura.github.io/methuselah/live/latest.json",
  "files": [
@@ -181,88 +181,88 @@
   },
   {
    "file_name": "audio/index.json",
-   "file_hash": "c08c2320d46d00414b0b1f8e9c6c566a33c1dc247c14c92e6bcaf16fbf621277",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/index.json?v=c08c2320d46d"
+   "file_hash": "9493ad3c50ea522f52e4df515132a3203df3c252e245519251e31911c1d425a4",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/index.json?v=9493ad3c50ea"
   },
   {
-   "file_name": "audio/pack-0-42dfe750.mp3",
-   "file_hash": "87ce91dd249265a9bce1e08c131adfeca90834e406b791fd9c8854ba2e9f03d9",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-0-42dfe750.mp3?v=87ce91dd2492"
+   "file_name": "audio/pack-0-32faa711.mp3",
+   "file_hash": "e92a901417d4530d4c28134f36043b01f16776100100dc6dc71758b6ad5c69fe",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-0-32faa711.mp3?v=e92a901417d4"
   },
   {
-   "file_name": "audio/pack-1-b74df358.mp3",
-   "file_hash": "97f0e99ac3d9313c57ca3a6fbf4c93f0afbf4c2c883efd10d07675f69e0d2b6a",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-1-b74df358.mp3?v=97f0e99ac3d9"
+   "file_name": "audio/pack-1-519de0eb.mp3",
+   "file_hash": "55326c8d75c33ddb5b116c7e1fa7f82961f638d5998a1f049663d4a7c6872eb3",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-1-519de0eb.mp3?v=55326c8d75c3"
   },
   {
-   "file_name": "audio/pack-2-88537606.mp3",
-   "file_hash": "a144812f451a4871c88900007ee5d6703226c1f4f1b3fa1e6b4a017880de3461",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-2-88537606.mp3?v=a144812f451a"
+   "file_name": "audio/pack-2-9f489c50.mp3",
+   "file_hash": "97580f5de1413d659fe906755b1ef52474c1e5369a94a2930fedbb8af250ffa3",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-2-9f489c50.mp3?v=97580f5de141"
   },
   {
-   "file_name": "audio/pack-3-595afbbb.mp3",
-   "file_hash": "eea7030f8a58f010504cea82d3a64268dbb0728cc574956c233505b06d446476",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-3-595afbbb.mp3?v=eea7030f8a58"
+   "file_name": "audio/pack-3-ec9df7e7.mp3",
+   "file_hash": "119df68078da717356355f8a6c1bcd3a4ba894faf7f562fb90de4811696ab175",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-3-ec9df7e7.mp3?v=119df68078da"
   },
   {
-   "file_name": "audio/pack-4-7aef8584.mp3",
-   "file_hash": "dd7a0a658751d45913011a200caaec8f31cffefc078c34fa6be78c2bd5c7ea09",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-4-7aef8584.mp3?v=dd7a0a658751"
+   "file_name": "audio/pack-4-f9b1eae8.mp3",
+   "file_hash": "7dc24e84c08f8adf567a7d1927a44efc89e8e03d770930f58b416b28bc7724a6",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-4-f9b1eae8.mp3?v=7dc24e84c08f"
   },
   {
-   "file_name": "audio/pack-5-b1eee7d8.mp3",
-   "file_hash": "7e4ca3c8b270271a59e78cb1879623f5cce8d83a31715103b997970d94c4e788",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-5-b1eee7d8.mp3?v=7e4ca3c8b270"
+   "file_name": "audio/pack-5-df17d7f2.mp3",
+   "file_hash": "47dab62916293c5fe2d8161b1f1754956aec49679daa4502793bcd32e428087c",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-5-df17d7f2.mp3?v=47dab6291629"
   },
   {
-   "file_name": "audio/pack-6-cf128572.mp3",
-   "file_hash": "2a0d65181e7a050d6e41954eeecdebb07a70c4e0657bf882d6c07579f931f7dc",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-6-cf128572.mp3?v=2a0d65181e7a"
+   "file_name": "audio/pack-6-d881e8bd.mp3",
+   "file_hash": "e65eea3708f51ede94dbd2a37cbb6b0495e0746136f5fb9ed7898409b95a8911",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-6-d881e8bd.mp3?v=e65eea3708f5"
   },
   {
-   "file_name": "audio/pack-7-40926884.mp3",
-   "file_hash": "aaec62d7e3d9b97792a651bf93f64d8d549d4c368a1966f0ee2de547c04ea878",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-7-40926884.mp3?v=aaec62d7e3d9"
+   "file_name": "audio/pack-7-e5fbbba5.mp3",
+   "file_hash": "9a6e90c05aadcc901441823fda98148b1d648b7f5b3ba0de13a74468d24bea56",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-7-e5fbbba5.mp3?v=9a6e90c05aad"
   },
   {
-   "file_name": "audio/pack-8-bff7ace5.mp3",
-   "file_hash": "c7a421543df509a707e1deb6e16aedaa274311f7eb44d3ace1d38ede9a2f868a",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-8-bff7ace5.mp3?v=c7a421543df5"
+   "file_name": "audio/pack-8-080e5c48.mp3",
+   "file_hash": "cdb760dce2b119981e98ebb3f4120582949d87d692d479791454dec573722fa3",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-8-080e5c48.mp3?v=cdb760dce2b1"
   },
   {
-   "file_name": "audio/pack-9-a2f2866c.mp3",
-   "file_hash": "eb333d205cf9573efdf183fc576772b534a2a9e397f040b8428485d23fb39146",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-9-a2f2866c.mp3?v=eb333d205cf9"
+   "file_name": "audio/pack-9-17500031.mp3",
+   "file_hash": "a7e2f38ff4429fb136084051aaf263fcd73abcc71ee5dc17487d8d6b5ba693e1",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-9-17500031.mp3?v=a7e2f38ff442"
   },
   {
-   "file_name": "audio/pack-a-b1d4f2d4.mp3",
-   "file_hash": "8c3119b1062a75556109334367e8a3c4d5c19c2c58fce1b34f96ebc6d027bd1f",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-a-b1d4f2d4.mp3?v=8c3119b1062a"
+   "file_name": "audio/pack-a-18d927ad.mp3",
+   "file_hash": "a0e0cb9a9538cefeec2f3a3754cce0cec074390a5b7106f9b581d54979b94743",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-a-18d927ad.mp3?v=a0e0cb9a9538"
   },
   {
-   "file_name": "audio/pack-b-5163c485.mp3",
-   "file_hash": "0d6469b452dcff7fe090f31806d02e9b98cba8a582cf18915217ab1cf40aa241",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-b-5163c485.mp3?v=0d6469b452dc"
+   "file_name": "audio/pack-b-7e1211ef.mp3",
+   "file_hash": "174c8a31f3bf0b3159cfd9f808153b86d1b498e640fc44781ba562345383f10f",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-b-7e1211ef.mp3?v=174c8a31f3bf"
   },
   {
-   "file_name": "audio/pack-c-80e45050.mp3",
-   "file_hash": "2d342aea9cc1e4e9018b86d25d27073a6afdd7b3ca2392ad662f2e907f73fe27",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-c-80e45050.mp3?v=2d342aea9cc1"
+   "file_name": "audio/pack-c-55d96891.mp3",
+   "file_hash": "6e0e5dbd8ff9462256e08005e15e5b376e6335f8586b7101a47c7aeba4c47abf",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-c-55d96891.mp3?v=6e0e5dbd8ff9"
   },
   {
-   "file_name": "audio/pack-d-3682226a.mp3",
-   "file_hash": "fb76d061e2f3aa65d7467b6fc0458d9c1320d10f246337efbc8cdede1c0667a1",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-d-3682226a.mp3?v=fb76d061e2f3"
+   "file_name": "audio/pack-d-b086b7be.mp3",
+   "file_hash": "312800d22674f2c2e4fa253246e5edbbd38726eb1f3bec02049afaf3680c2dc7",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-d-b086b7be.mp3?v=312800d22674"
   },
   {
-   "file_name": "audio/pack-e-bd482bf2.mp3",
-   "file_hash": "e3323af894b2bb45c8fe5015a0e01e979ad5ae4bc7959883672d32481ae356bd",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-e-bd482bf2.mp3?v=e3323af894b2"
+   "file_name": "audio/pack-e-9102c525.mp3",
+   "file_hash": "87db3bd1ad25f04acd23e4d58f36cfbc0952747c8e1ab4cb80f399237c14b66c",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-e-9102c525.mp3?v=87db3bd1ad25"
   },
   {
-   "file_name": "audio/pack-f-abb12de1.mp3",
-   "file_hash": "81ec36a77ee84c2c2caf1aabe93e0f83f96830b5973369f4fd4f69f9b13c7982",
-   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-f-abb12de1.mp3?v=81ec36a77ee8"
+   "file_name": "audio/pack-f-6e554cb0.mp3",
+   "file_hash": "69f190b5714a2bf8997fb1203cdd56fef8f7193af9e31e6798c1ec9656c25f69",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-f-6e554cb0.mp3?v=69f190b5714a"
   },
   {
    "file_name": "avatar.js",
@@ -281,8 +281,8 @@
   },
   {
    "file_name": "content/course.json",
-   "file_hash": "00ed2b3855bbf0aab2eb70f7423b24b3313cd29938bffbd5147723e4e6d8af06",
-   "download_url": "https://italoomoura.github.io/methuselah/content/course.json?v=00ed2b3855bb"
+   "file_hash": "c21d1daa2cf8c7a6c3a35bf1db7c49e93f40a6348f33d0ef01e9ed828b1ffde2",
+   "download_url": "https://italoomoura.github.io/methuselah/content/course.json?v=c21d1daa2cf8"
   },
   {
    "file_name": "content/events.json",
@@ -291,8 +291,8 @@
   },
   {
    "file_name": "content/manifest.json",
-   "file_hash": "7ea259b84c2e86295cc33e05f25ff851b8d728c23b50d240c520e7eadd78e722",
-   "download_url": "https://italoomoura.github.io/methuselah/content/manifest.json?v=7ea259b84c2e"
+   "file_hash": "77be2e59d29c7ce221f32e7743464b0b9f13a2c9b91fbe858ef5fe2e9d4d6c95",
+   "download_url": "https://italoomoura.github.io/methuselah/content/manifest.json?v=77be2e59d29c"
   },
   {
    "file_name": "content/shop.json",

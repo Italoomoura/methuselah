@@ -4706,6 +4706,942 @@
    "sayToday": "My heart is not my own.",
    "track": "vic",
    "sec": 2
+  },
+  {
+   "title": "Thou knave! Insults and praise",
+   "tips": [
+    [
+     "Building an insult",
+     "Shakespeare stacks words of scorn on a noun: <i>thou saucy varlet, thou base wretch, thou lily-livered boy</i>. The more words, the worse the insult."
+    ],
+    [
+     "Thou as a weapon",
+     "<i>You</i> was polite. Saying <i>thou</i> to a stranger or to your better was rude, so <i>thou</i> could be an insult all by itself."
+    ],
+    [
+     "Words of scorn",
+     "<i>knave</i> (rogue), <i>varlet</i> (rascal), <i>villain</i> (scoundrel), <i>cur</i> (mean dog), <i>wretch</i> (miserable creature), <i>saucy</i> (cheeky), <i>base</i> (low)."
+    ],
+    [
+     "Words of praise",
+     "<i>fair</i> (beautiful), <i>sweet</i> (dear), <i>gentle</i> (kind, well-born), <i>noble</i> (honourable), <i>wit</i> (cleverness): <i>sweet lady, gentle sir, noble friend</i>."
+    ],
+    [
+     "Culture",
+     "Audiences loved a battle of wits. In <i>Henry IV</i>, Prince Hal and Falstaff trade insults for a whole scene, and the crowd laughed at every one."
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Thou art a knave.",
+     "mod": "You're a crook.",
+     "tag": "Vocabulary",
+     "rule": "knave: a rogue, a dishonest man."
+    },
+    {
+     "en": "Thou art a villain.",
+     "mod": "You're a scoundrel.",
+     "tag": "Vocabulary",
+     "rule": "villain: a wicked man."
+    },
+    {
+     "en": "Out of my sight, thou cur!",
+     "mod": "Get out of my sight, you dog!",
+     "tag": "Vocabulary",
+     "rule": "cur: a mean dog, and an insult for a man."
+    },
+    {
+     "en": "Thou art as fair as the morning.",
+     "mod": "You're as beautiful as the morning.",
+     "tag": "Vocabulary",
+     "rule": "fair: beautiful."
+    },
+    {
+     "en": "He is a saucy varlet.",
+     "mod": "He's a cheeky rascal.",
+     "tag": "Vocabulary",
+     "rule": "saucy: cheeky. varlet: rascal."
+    },
+    {
+     "en": "Thou art a gentle soul.",
+     "mod": "You're a kind person.",
+     "tag": "Vocabulary",
+     "rule": "gentle: kind and well-mannered."
+    },
+    {
+     "en": "I scorn thee, thou base wretch.",
+     "mod": "I despise you, you lowlife.",
+     "tag": "thou/thee mix-up",
+     "rule": "After a verb, the object form: I scorn thee."
+    },
+    {
+     "en": "Thy wit is as quick as a greyhound's mouth.",
+     "mod": "You're very quick-witted.",
+     "tag": "Vocabulary",
+     "rule": "wit: cleverness. A greyhound's mouth is quick to catch."
+    },
+    {
+     "en": "Thou hast no more brain than I have in mine elbows.",
+     "mod": "You've got no brains at all.",
+     "tag": "Conjugation",
+     "rule": "have with thou is hast; with I it stays have."
+    },
+    {
+     "en": "Thou lily-livered boy!",
+     "mod": "You coward!",
+     "tag": "Vocabulary",
+     "rule": "lily-livered: cowardly (a pale liver meant no courage)."
+    }
+   ],
+   "words": [
+    {
+     "en": "knave",
+     "ipa": "neɪv",
+     "mod": "rogue"
+    },
+    {
+     "en": "varlet",
+     "ipa": "ˈvɑːlɪt",
+     "mod": "rascal"
+    },
+    {
+     "en": "cur",
+     "ipa": "kɜː",
+     "mod": "mean dog (an insult)"
+    },
+    {
+     "en": "wretch",
+     "ipa": "retʃ",
+     "mod": "miserable creature"
+    },
+    {
+     "en": "saucy",
+     "ipa": "ˈsɔːsi",
+     "mod": "cheeky"
+    },
+    {
+     "en": "fair",
+     "ipa": "feə",
+     "mod": "beautiful"
+    },
+    {
+     "en": "gentle",
+     "ipa": "ˈdʒentl",
+     "mod": "kind, well-born"
+    },
+    {
+     "en": "wit",
+     "ipa": "wɪt",
+     "mod": "cleverness"
+    }
+   ],
+   "fills": [
+    {
+     "before": "He is a saucy",
+     "after": ".",
+     "answer": "varlet",
+     "options": [
+      "varlet",
+      "valet",
+      "varlets",
+      "varleth"
+     ],
+     "tag": "Vocabulary",
+     "rule": "varlet: rascal. A valet is a servant.",
+     "id": "p20f0"
+    },
+    {
+     "before": "I scorn",
+     "after": ", thou base wretch.",
+     "answer": "thee",
+     "options": [
+      "thee",
+      "thou",
+      "thy",
+      "thine"
+     ],
+     "tag": "thou/thee mix-up",
+     "rule": "After a verb, the object form: thee.",
+     "id": "p20f1"
+    },
+    {
+     "before": "Thou",
+     "after": "no more brain than I have in mine elbows.",
+     "answer": "hast",
+     "options": [
+      "hast",
+      "hath",
+      "have",
+      "haveth"
+     ],
+     "tag": "Conjugation",
+     "rule": "With thou, have becomes hast. Hath is for he or she.",
+     "id": "p20f2"
+    },
+    {
+     "before": "Thou art as",
+     "after": "as the morning.",
+     "answer": "fair",
+     "options": [
+      "fair",
+      "fare",
+      "fairly",
+      "faired"
+     ],
+     "tag": "Vocabulary",
+     "rule": "fair: beautiful. A fare is the price of a journey.",
+     "id": "p20f3"
+    }
+   ],
+   "dialogues": [
+    {
+     "who": "bess",
+     "line": "That rogue drank my ale and paid not!",
+     "answer": "Then he is a base knave.",
+     "options": [
+      "Then he is a base knave.",
+      "Then he art a base knave.",
+      "What a jerk, honestly.",
+      "How exceedingly vexing, I dare say."
+     ],
+     "tag": "Conjugation",
+     "rule": "art goes only with thou; with he, use is. I dare say is Victorian.",
+     "id": "p20d0"
+    },
+    {
+     "who": "bess",
+     "line": "How dost thou like my new gown?",
+     "answer": "Thou art as fair as the morning.",
+     "options": [
+      "Thou art as fair as the morning.",
+      "Thou is as fair as the morning.",
+      "It's lowkey cute.",
+      "You look positively charming, my dear."
+     ],
+     "tag": "Conjugation",
+     "rule": "With thou, be is art. Positively charming is Victorian.",
+     "id": "p20d1"
+    }
+   ],
+   "readings": [
+    {
+     "src": "W. Shakespeare, King Lear, Act 2, Scene 2 (c. 1606), public domain",
+     "passage": "A knave; a rascal; an eater of broken meats; a base, proud, shallow, beggarly, three-suited, hundred-pound, filthy, worsted-stocking knave.",
+     "q": "Kent is calling Oswald:",
+     "answer": "a low, dishonest scoundrel",
+     "options": [
+      "a low, dishonest scoundrel",
+      "a brave and loyal servant",
+      "a rich and proud lord",
+      "a clever, witty friend"
+     ]
+    }
+   ],
+   "sayToday": "Thou art a gentle soul.",
+   "track": "ren",
+   "sec": 2
+  },
+  {
+   "title": "Zounds! Oaths and exclamations",
+   "tips": [
+    [
+     "Minced oaths",
+     "Swearing by God was blasphemy, so oaths were clipped: <i>zounds</i> (God's wounds), <i>'sblood</i> (God's blood), <i>gadzooks</i> (God's hooks)."
+    ],
+    [
+     "Marry and troth",
+     "<i>Marry</i> (by the Virgin Mary) means <i>well</i> or <i>indeed</i>. <i>By my troth</i> and <i>in faith</i> mean <i>honestly</i>: troth is faith, loyalty."
+    ],
+    [
+     "Joy, sorrow, scorn",
+     "<i>alas</i> and <i>alack</i> (sadly), <i>fie</i> (shame, ugh: <i>fie upon thee!</i>), <i>lo</i> (look!), <i>gramercy</i> (many thanks)."
+    ],
+    [
+     "Swearing by things",
+     "People swore by anything: <i>by my hand</i>, <i>by this light</i>, <i>by heaven</i>. <i>Heaven forfend</i> means <i>God forbid</i>."
+    ],
+    [
+     "Culture",
+     "In 1606 a law fined actors ten pounds for each time they took God's name on stage, so later copies of the plays soften the oaths."
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Zounds, the ale is gone!",
+     "mod": "Damn, the beer's gone!",
+     "tag": "Vocabulary",
+     "rule": "zounds: an oath, from God's wounds."
+    },
+    {
+     "en": "Marry, I know not.",
+     "mod": "Well, I don't know.",
+     "tag": "Negation",
+     "rule": "marry: well, indeed. Put not after the verb: I know not."
+    },
+    {
+     "en": "By my troth, it is true.",
+     "mod": "Honestly, it's true.",
+     "tag": "Vocabulary",
+     "rule": "by my troth: on my honour, honestly."
+    },
+    {
+     "en": "Fie, for shame!",
+     "mod": "Shame on you!",
+     "tag": "Vocabulary",
+     "rule": "fie expresses shame or disgust."
+    },
+    {
+     "en": "Alas, my purse is empty.",
+     "mod": "Sadly, my wallet is empty.",
+     "tag": "Vocabulary",
+     "rule": "alas: sadly. A purse held a man's money too."
+    },
+    {
+     "en": "Gramercy, good sir!",
+     "mod": "Thanks a lot, sir!",
+     "tag": "Politeness formula",
+     "rule": "gramercy: many thanks, from the French grand merci."
+    },
+    {
+     "en": "In faith, he speaketh well.",
+     "mod": "Really, he speaks well.",
+     "tag": "Wrong ending",
+     "rule": "With he, the ending is -eth: speaketh."
+    },
+    {
+     "en": "Lo, the king cometh!",
+     "mod": "Look, here comes the king!",
+     "tag": "Wrong ending",
+     "rule": "lo: look! With he, -eth: cometh."
+    },
+    {
+     "en": "Fie, what a foul day!",
+     "mod": "Ugh, what a horrible day!",
+     "tag": "Vocabulary",
+     "rule": "foul: nasty, bad."
+    },
+    {
+     "en": "Heaven forfend!",
+     "mod": "God forbid!",
+     "tag": "Vocabulary",
+     "rule": "forfend: forbid."
+    }
+   ],
+   "words": [
+    {
+     "en": "zounds",
+     "ipa": "zaʊndz",
+     "mod": "an oath: God's wounds"
+    },
+    {
+     "en": "marry",
+     "ipa": "ˈmæri",
+     "mod": "well, indeed"
+    },
+    {
+     "en": "troth",
+     "ipa": "trəʊθ",
+     "mod": "faith, honesty"
+    },
+    {
+     "en": "fie",
+     "ipa": "faɪ",
+     "mod": "shame!"
+    },
+    {
+     "en": "alas",
+     "ipa": "əˈlæs",
+     "mod": "sadly"
+    },
+    {
+     "en": "lo",
+     "ipa": "ləʊ",
+     "mod": "look!"
+    },
+    {
+     "en": "forfend",
+     "ipa": "fɔːˈfend",
+     "mod": "forbid"
+    },
+    {
+     "en": "gramercy",
+     "ipa": "ɡrəˈmɜːsi",
+     "mod": "many thanks"
+    }
+   ],
+   "fills": [
+    {
+     "before": "",
+     "after": "upon thee, thou varlet!",
+     "answer": "Fie",
+     "options": [
+      "Fie",
+      "Lo",
+      "Alas",
+      "Marry"
+     ],
+     "tag": "Vocabulary",
+     "rule": "fie expresses shame or disgust: fie upon thee.",
+     "id": "p21f0"
+    },
+    {
+     "before": "By my",
+     "after": ", it is true.",
+     "answer": "troth",
+     "options": [
+      "troth",
+      "trough",
+      "throat",
+      "thrice"
+     ],
+     "tag": "Vocabulary",
+     "rule": "by my troth: honestly. Troth is faith.",
+     "id": "p21f1"
+    },
+    {
+     "before": "Lo, the king",
+     "after": "!",
+     "answer": "cometh",
+     "options": [
+      "cometh",
+      "comest",
+      "comes",
+      "come"
+     ],
+     "tag": "Wrong ending",
+     "rule": "With he, -eth: cometh. Comest is for thou.",
+     "id": "p21f2"
+    },
+    {
+     "before": "Marry, I",
+     "after": "not.",
+     "answer": "know",
+     "options": [
+      "know",
+      "knowest",
+      "don't know",
+      "knoweth"
+     ],
+     "tag": "Negation",
+     "rule": "With I, the verb stays plain and not follows it: I know not.",
+     "id": "p21f3"
+    }
+   ],
+   "dialogues": [
+    {
+     "who": "bess",
+     "line": "Zounds! Who hath drunk all the ale?",
+     "answer": "Marry, I know not.",
+     "options": [
+      "Marry, I know not.",
+      "Marry, I do not knowest.",
+      "No idea, tbh.",
+      "I haven't the faintest idea."
+     ],
+     "tag": "Negation",
+     "rule": "Put not after the verb: I know not. Knowest is only for thou. Not the faintest idea is Victorian.",
+     "id": "p21d0"
+    },
+    {
+     "who": "bess",
+     "line": "Thy horse hath run off with thy cart!",
+     "answer": "Alas, what shall I do?",
+     "options": [
+      "Alas, what shall I do?",
+      "Alas, what shalt I do?",
+      "Oh no, that sucks.",
+      "Good heavens, how dreadfully inconvenient!"
+     ],
+     "tag": "Conjugation",
+     "rule": "With I, shall stays shall. Shalt is only for thou.",
+     "id": "p21d1"
+    }
+   ],
+   "readings": [
+    {
+     "src": "W. Shakespeare, Romeo and Juliet, Act 3, Scene 1 (c. 1595), public domain",
+     "passage": "No, 'tis not so deep as a well, nor so wide as a church-door; but 'tis enough, 'twill serve: ask for me to-morrow, and you shall find me a grave man. A plague o' both your houses!",
+     "q": "\"A plague o' both your houses!\" is:",
+     "answer": "a curse on both families",
+     "options": [
+      "a curse on both families",
+      "a blessing for both families",
+      "an invitation to both houses",
+      "a joke about a sick house"
+     ]
+    }
+   ],
+   "sayToday": "By my troth, it is true.",
+   "track": "ren",
+   "sec": 2
+  },
+  {
+   "title": "Shall I compare thee? Love and sonnets",
+   "tips": [
+    [
+     "Lovers say thou",
+     "Lovers, friends and family said <i>thou</i>: <i>I love thee, thy smile, my heart is thine</i>. It was the tender form, as well as the rude one."
+    ],
+    [
+     "Mine and thine",
+     "Before a vowel, <i>my</i> and <i>thy</i> become <i>mine</i> and <i>thine</i>: <i>mine eyes, thine ear</i>. Alone they mean <i>mine</i> and <i>yours</i>: <i>my heart is thine</i>."
+    ],
+    [
+     "Asking with dost",
+     "Questions put the verb first: <i>Dost thou love me? Doth she know? Wilt thou be mine?</i>"
+    ],
+    [
+     "Clipped words",
+     "Poets drop letters to keep the rhythm: <i>'tis</i> (it is), <i>'twas</i> (it was), <i>ne'er</i> (never), <i>e'er</i> (ever), <i>o'er</i> (over)."
+    ],
+    [
+     "Culture",
+     "Shakespeare's 154 sonnets came out in 1609. A sonnet has 14 lines; Sonnet 18 begins <i>Shall I compare thee to a summer's day?</i>"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "I love thee with all my heart.",
+     "mod": "I love you with all my heart.",
+     "tag": "thou/thee mix-up",
+     "rule": "After a verb, the object form: I love thee."
+    },
+    {
+     "en": "Dost thou love me?",
+     "mod": "Do you love me?",
+     "tag": "Question order",
+     "rule": "do with thou is dost, and it comes first in a question."
+    },
+    {
+     "en": "Thine eyes are brighter than the stars.",
+     "mod": "Your eyes are brighter than the stars.",
+     "tag": "thou/thee mix-up",
+     "rule": "Before a vowel, thy becomes thine: thine eyes."
+    },
+    {
+     "en": "I shall ne'er forget thee.",
+     "mod": "I'll never forget you.",
+     "tag": "Vocabulary",
+     "rule": "ne'er: never."
+    },
+    {
+     "en": "'Tis a fair night for love.",
+     "mod": "It's a lovely night for romance.",
+     "tag": "Vocabulary",
+     "rule": "'tis: it is."
+    },
+    {
+     "en": "Wilt thou be mine?",
+     "mod": "Will you be mine?",
+     "tag": "Question order",
+     "rule": "will with thou is wilt, and it comes first in a question."
+    },
+    {
+     "en": "My heart is thine.",
+     "mod": "My heart is yours.",
+     "tag": "thou/thee mix-up",
+     "rule": "thine on its own means yours."
+    },
+    {
+     "en": "Swear not by the moon.",
+     "mod": "Don't swear by the moon.",
+     "tag": "Negation",
+     "rule": "In commands, not comes after the verb: swear not."
+    },
+    {
+     "en": "Shall I compare thee to a summer's day?",
+     "mod": "Should I compare you to a summer day?",
+     "tag": "thou/thee mix-up",
+     "rule": "After a verb, the object form: compare thee."
+    },
+    {
+     "en": "Parting is such sweet sorrow.",
+     "mod": "Saying goodbye is so bittersweet.",
+     "tag": "Vocabulary",
+     "rule": "parting: saying goodbye."
+    }
+   ],
+   "words": [
+    {
+     "en": "woo",
+     "ipa": "wuː",
+     "mod": "court, try to win the love of"
+    },
+    {
+     "en": "'tis",
+     "ipa": "tɪz",
+     "mod": "it is"
+    },
+    {
+     "en": "ne'er",
+     "ipa": "neə",
+     "mod": "never"
+    },
+    {
+     "en": "e'er",
+     "ipa": "eə",
+     "mod": "ever"
+    },
+    {
+     "en": "o'er",
+     "ipa": "ɔː",
+     "mod": "over"
+    },
+    {
+     "en": "sweet",
+     "ipa": "swiːt",
+     "mod": "dear (to someone loved)"
+    },
+    {
+     "en": "mistress",
+     "ipa": "ˈmɪstrɪs",
+     "mod": "lady, beloved"
+    },
+    {
+     "en": "sonnet",
+     "ipa": "ˈsɒnɪt",
+     "mod": "14-line love poem"
+    }
+   ],
+   "fills": [
+    {
+     "before": "I love",
+     "after": "with all my heart.",
+     "answer": "thee",
+     "options": [
+      "thee",
+      "thou",
+      "thy",
+      "thine"
+     ],
+     "tag": "thou/thee mix-up",
+     "rule": "After a verb, the object form: thee.",
+     "id": "p22f0"
+    },
+    {
+     "before": "",
+     "after": "eyes are brighter than the stars.",
+     "answer": "Thine",
+     "options": [
+      "Thine",
+      "Thy",
+      "Thou",
+      "Thee"
+     ],
+     "tag": "thou/thee mix-up",
+     "rule": "Before a vowel, thine: thine eyes.",
+     "id": "p22f1"
+    },
+    {
+     "before": "",
+     "after": "thou love me?",
+     "answer": "Dost",
+     "options": [
+      "Dost",
+      "Doth",
+      "Does",
+      "Do"
+     ],
+     "tag": "Question order",
+     "rule": "do with thou is dost. Doth is for he or she.",
+     "id": "p22f2"
+    },
+    {
+     "before": "I shall",
+     "after": "forget thee.",
+     "answer": "ne'er",
+     "options": [
+      "ne'er",
+      "e'er",
+      "o'er",
+      "'tis"
+     ],
+     "tag": "Vocabulary",
+     "rule": "ne'er: never. E'er is ever, o'er is over.",
+     "id": "p22f3"
+    }
+   ],
+   "dialogues": [
+    {
+     "who": "bess",
+     "line": "Yon fellow hath sung beneath thy window all night!",
+     "answer": "Then he doth woo me.",
+     "options": [
+      "Then he doth woo me.",
+      "Then he dost woo me.",
+      "Ugh, he's so cringe.",
+      "How very ardent of him, to be sure."
+     ],
+     "tag": "Conjugation",
+     "rule": "With he, does is doth. Dost is only for thou.",
+     "id": "p22d0"
+    },
+    {
+     "who": "bess",
+     "line": "Dost thou love him?",
+     "answer": "Aye, with all my heart.",
+     "options": [
+      "Aye, with all my heart.",
+      "Aye, with all mine heart.",
+      "Yeah, totally.",
+      "I am most sincerely attached to him."
+     ],
+     "tag": "Mixed register",
+     "rule": "Mine only comes before a vowel: my heart. Most sincerely attached is Victorian, totally is modern.",
+     "id": "p22d1"
+    }
+   ],
+   "readings": [
+    {
+     "src": "W. Shakespeare, Sonnet 18 (1609), public domain",
+     "passage": "Shall I compare thee to a summer's day?\nThou art more lovely and more temperate:\nRough winds do shake the darling buds of May,\nAnd summer's lease hath all too short a date.",
+     "q": "\"Thou art more lovely\" in modern English:",
+     "answer": "You are more lovely",
+     "options": [
+      "You are more lovely",
+      "You were more lovely",
+      "He is more lovely",
+      "Summer is more lovely"
+     ]
+    }
+   ],
+   "sayToday": "Parting is such sweet sorrow.",
+   "track": "ren",
+   "sec": 2
+  },
+  {
+   "title": "Reading Shakespeare",
+   "tips": [
+    [
+     "Wherefore is why",
+     "<i>Wherefore art thou Romeo?</i> does not ask where Romeo is. Juliet asks <i>why</i> he is Romeo, a son of the family her own family hates."
+    ],
+    [
+     "Hence and hie",
+     "<i>hence</i> (from here, away): <i>get thee hence!</i> means <i>go away!</i> <i>hie</i> means hurry: <i>hie thee to church</i>."
+    ],
+    [
+     "Would means I wish",
+     "<i>Would I were in my bed!</i> means <i>I wish I were in bed!</i> <i>Would</i> alone, at the start, is a wish."
+    ],
+    [
+     "Soft and mark",
+     "<i>But soft!</i> means <i>wait, hush!</i> <i>Mark me</i> means <i>listen to me</i>. <i>Yonder</i> is <i>over there</i>, and <i>naught</i> is <i>nothing</i>."
+    ],
+    [
+     "Culture",
+     "Most lines have ten syllables in a da-DUM rhythm, iambic pentameter: <i>but SOFT, what LIGHT through YONder WINdow BREAKS</i>. The Globe opened in 1599."
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Wherefore art thou Romeo?",
+     "mod": "Why are you Romeo?",
+     "tag": "Vocabulary",
+     "rule": "wherefore: why, not where."
+    },
+    {
+     "en": "Get thee hence!",
+     "mod": "Go away!",
+     "tag": "Vocabulary",
+     "rule": "hence: from here, away."
+    },
+    {
+     "en": "But soft! What light through yonder window breaks?",
+     "mod": "Wait! What light is that in the window over there?",
+     "tag": "Vocabulary",
+     "rule": "soft: wait, hush. yonder: over there."
+    },
+    {
+     "en": "Would I were in my bed!",
+     "mod": "I wish I were in bed!",
+     "tag": "Vocabulary",
+     "rule": "would at the start of a sentence: I wish."
+    },
+    {
+     "en": "To be, or not to be, that is the question.",
+     "mod": "To live or to die, that's the question.",
+     "tag": "Vocabulary",
+     "rule": "Hamlet weighs living against dying."
+    },
+    {
+     "en": "All the world's a stage.",
+     "mod": "Life is like a play.",
+     "tag": "Vocabulary",
+     "rule": "As You Like It: we all play our parts."
+    },
+    {
+     "en": "What's in a name?",
+     "mod": "What does a name matter?",
+     "tag": "Vocabulary",
+     "rule": "Juliet: a rose would smell as sweet by any other name."
+    },
+    {
+     "en": "The course of true love never did run smooth.",
+     "mod": "True love never runs smoothly.",
+     "tag": "Conjugation",
+     "rule": "did run is an old way of saying ran or runs."
+    },
+    {
+     "en": "Hie thee to church.",
+     "mod": "Hurry to church.",
+     "tag": "Vocabulary",
+     "rule": "hie: hurry."
+    },
+    {
+     "en": "Now is the winter of our discontent.",
+     "mod": "Now is the time of our unhappiness.",
+     "tag": "Vocabulary",
+     "rule": "discontent: unhappiness."
+    }
+   ],
+   "words": [
+    {
+     "en": "hence",
+     "ipa": "hens",
+     "mod": "from here, away"
+    },
+    {
+     "en": "hie",
+     "ipa": "haɪ",
+     "mod": "hurry"
+    },
+    {
+     "en": "perchance",
+     "ipa": "pəˈtʃɑːns",
+     "mod": "perhaps"
+    },
+    {
+     "en": "soft",
+     "ipa": "sɒft",
+     "mod": "wait, hush!"
+    },
+    {
+     "en": "yonder",
+     "ipa": "ˈjɒndə",
+     "mod": "over there"
+    },
+    {
+     "en": "beseech",
+     "ipa": "bɪˈsiːtʃ",
+     "mod": "beg"
+    },
+    {
+     "en": "naught",
+     "ipa": "nɔːt",
+     "mod": "nothing"
+    },
+    {
+     "en": "mark",
+     "ipa": "mɑːk",
+     "mod": "listen to, heed"
+    }
+   ],
+   "fills": [
+    {
+     "before": "",
+     "after": "art thou Romeo?",
+     "answer": "Wherefore",
+     "options": [
+      "Wherefore",
+      "Where",
+      "Whither",
+      "Whence"
+     ],
+     "tag": "Vocabulary",
+     "rule": "Wherefore means why. Where, whither and whence are about places.",
+     "id": "p23f0"
+    },
+    {
+     "before": "Get thee",
+     "after": "!",
+     "answer": "hence",
+     "options": [
+      "hence",
+      "hither",
+      "here",
+      "thee"
+     ],
+     "tag": "Vocabulary",
+     "rule": "hence: away from here. Hither is towards here.",
+     "id": "p23f1"
+    },
+    {
+     "before": "But",
+     "after": "! What light through yonder window breaks?",
+     "answer": "soft",
+     "options": [
+      "soft",
+      "hard",
+      "oft",
+      "sooth"
+     ],
+     "tag": "Vocabulary",
+     "rule": "soft: wait, hush.",
+     "id": "p23f2"
+    },
+    {
+     "before": "",
+     "after": "thee to church.",
+     "answer": "Hie",
+     "options": [
+      "Hie",
+      "High",
+      "Hey",
+      "Hied"
+     ],
+     "tag": "Vocabulary",
+     "rule": "hie: hurry. It sounds like high.",
+     "id": "p23f3"
+    }
+   ],
+   "dialogues": [
+    {
+     "who": "bess",
+     "line": "Juliet asketh: wherefore art thou Romeo? What doth she mean?",
+     "answer": "She asketh why he is Romeo.",
+     "options": [
+      "She asketh why he is Romeo.",
+      "She asketh where he is.",
+      "She's like, where is he?",
+      "She inquires as to his whereabouts."
+     ],
+     "tag": "Vocabulary",
+     "rule": "Wherefore means why, not where.",
+     "id": "p23d0"
+    },
+    {
+     "who": "bess",
+     "line": "Methinks thou readest too much Shakespeare.",
+     "answer": "Perchance thou art right.",
+     "options": [
+      "Perchance thou art right.",
+      "Perchance thou is right.",
+      "Maybe you're right, lol.",
+      "I dare say you may be right."
+     ],
+     "tag": "Conjugation",
+     "rule": "With thou, be is art. I dare say is Victorian.",
+     "id": "p23d1"
+    }
+   ],
+   "readings": [
+    {
+     "src": "W. Shakespeare, Hamlet, Act 3, Scene 1 (c. 1600), public domain",
+     "passage": "To be, or not to be, that is the question:\nWhether 'tis nobler in the mind to suffer\nThe slings and arrows of outrageous fortune,\nOr to take arms against a sea of troubles,\nAnd by opposing end them.",
+     "q": "\"Whether 'tis nobler\" in modern English:",
+     "answer": "Whether it is nobler",
+     "options": [
+      "Whether it is nobler",
+      "Whether this is nobler",
+      "Whether it was nobler",
+      "Whether he is nobler"
+     ]
+    }
+   ],
+   "sayToday": "Get thee hence!",
+   "track": "ren",
+   "sec": 2
   }
  ],
  "placement": [
@@ -5142,6 +6078,11 @@
      "n": 1,
      "title": "Tavern talk",
      "goal": "Greet, question and banter in the English of Shakespeare's London."
+    },
+    {
+     "n": 2,
+     "title": "The playhouse and the court",
+     "goal": "Insult, swear, woo and read Shakespeare as his first audiences heard him."
     }
    ]
   },
