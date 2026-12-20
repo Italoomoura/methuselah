@@ -110,8 +110,11 @@ if native_changes:
     if not APK: print("Add --apk to build the APK after publishing.")
 
 changes = changed_files()
+run("git", "fetch", "-q", "origin", "main")
+unpushed = run("git", "log", "--oneline", "origin/main..HEAD", quiet=True)
 step("Changes")
-if not changes and not APK:
+if unpushed: print("Commits not live yet:\n  " + unpushed.replace("\n", "\n  "))
+if not changes and not unpushed and not APK:
     print("Nothing to publish."); sys.exit(0)
 for f in changes: print(" ", f)
 if DRY:
@@ -127,8 +130,8 @@ step("Test on GitHub before going live")
 run("git", "push", "-q", "--force", "origin", "HEAD:refs/heads/publish-check")
 run_id = None
 for _ in range(40):
-    out = run("gh", "run", "list", "--workflow", "check.yml", "--branch", "publish-check", "--limit", "5", "--json", "databaseId,headSha", quiet=True)
-    run_id = next((r["databaseId"] for r in json.loads(out or "[]") if r["headSha"] == sha), None)
+    out = run("gh", "run", "list", "--commit", sha, "--json", "databaseId,workflowName,event", quiet=True)
+    run_id = next((r["databaseId"] for r in json.loads(out or "[]") if r["workflowName"] == "Check" and r["event"] == "push"), None)
     if run_id: break
     time.sleep(3)
 if not run_id: sys.exit("Stopped: the Check workflow did not start. Nothing went live; main is unchanged on GitHub.")
