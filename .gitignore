@@ -16,3 +16,7 @@ dist/
 .DS_Store
 Thumbs.db
 desktop.ini
+# Capacitor: generated in the cloud build
+www/
+android/
+package-lock.json

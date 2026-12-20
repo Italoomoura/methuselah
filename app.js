@@ -249,7 +249,25 @@ const curIndex = t => { const N = t ? NODES_BY[t] : nodes(); const i = N.findInd
 
 /* ---------- audio ---------- */
 let voice = null, anyEn = null, tts = null, dict = null;
-const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+// Inside the Android app (Capacitor) the WebView has no working speech recognition, so the phone's own recogniser
+// is used through the speech-recognition plugin, wrapped to look like the browser's SpeechRecognition.
+const NATIVE = !!window.Capacitor?.isNativePlatform?.(), NP = (NATIVE && window.Capacitor.Plugins) || {};
+class NativeSR {
+  constructor() { this.lang = "en-GB"; this.onresult = this.onerror = this.onend = null; this.subs = []; this.done = false; }
+  async start() {
+    const R = NP.SpeechRecognition;
+    try {
+      const perm = await R.checkPermissions();
+      if (perm.speechRecognition !== "granted" && (await R.requestPermissions()).speechRecognition !== "granted") { this.onerror?.({ error: "not-allowed" }); return this.end(); }
+      this.subs.push(await R.addListener("partialResults", d => { const t = d?.matches?.[0]; if (t) this.onresult?.({ results: [[{ transcript: t }]] }); }));
+      this.subs.push(await R.addListener("listeningState", d => { if (d?.status === "stopped") this.end(); }));
+      await R.start({ language: this.lang, maxResults: 3, partialResults: true, popup: false });
+    } catch (e) { this.onerror?.({ error: "aborted" }); this.end(); }
+  }
+  stop() { NP.SpeechRecognition.stop().catch(() => {}).finally(() => setTimeout(() => this.end(), 400)); }
+  end() { if (this.done) return; this.done = true; this.subs.forEach(h => h.remove?.()); this.onend?.(); }
+}
+const SR = NP.SpeechRecognition ? NativeSR : window.SpeechRecognition || window.webkitSpeechRecognition;
 let inFrame = true; try { inFrame = window.top !== window; } catch {}
 // Only ever speak with an English voice: a British one first, then host's voice, then any English voice.
 // Never fall back to the device's default voice, which may be Portuguese.
@@ -836,6 +854,7 @@ function finishLesson() {
     ${say && passed ? `<div class="today"><small>Say it to a friend today</small><p>${esc(P.sayToday)}</p><small style="font-weight:600">Instead of: ${esc(ITEMS[Object.keys(ITEMS).find(k => ITEMS[k].en === P.sayToday)]?.mod || "")}</small> <button class="say" data-say="${esc(P.sayToday)}" aria-label="Listen">${I.play}</button></div>` : ""}
     <button class="btn wide" id="next">Continue</button></div></div>`;
   $$("[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say));
+  if (passed) planReminders();
   if (passed) { confetti(perfect); S.caw && S.eggs[21] ? caw() : chime(perfect ? [523, 659, 784, 1047] : [523, 659, 784]); }
   if (newAch.length) setTimeout(() => toast("Achievement: " + newAch.join(", ")), 600);
   $("#next").onclick = () => {
@@ -1222,8 +1241,10 @@ function viewFriends() {
   search();
   $("#copyInv").onclick = () => {
     const web = "https://italoomoura.github.io/methuselah/";
-    const link = S.group ? ` ${web}#join=${S.group}&add=${S.code}` : !inFrame && /^https?:/.test(location.protocol) ? ` ${location.origin}${location.pathname}#add=${S.code}` : "";
-    navigator.clipboard?.writeText(`Join me on Methuselah, and learn Victorian English!${S.group ? ` Our group code is ${fmtCode(S.group)} and my` : " My"} invite code is ${S.code}.${link}`).then(() => toast("Invite copied"), () => toast("Could not copy here"));
+    const link = S.group ? ` ${web}#join=${S.group}&add=${S.code}` : !inFrame && !NATIVE && /^https?:/.test(location.protocol) ? ` ${location.origin}${location.pathname}#add=${S.code}` : "";
+    const text = `Join me on Methuselah, and learn Victorian English!${S.group ? ` Our group code is ${fmtCode(S.group)} and my` : " My"} invite code is ${S.code}.${link}`;
+    if (NP.Share) return NP.Share.share({ title: "Methuselah", text, dialogTitle: "Invite a friend" }).catch(() => {});
+    navigator.clipboard?.writeText(text).then(() => toast("Invite copied"), () => toast("Could not copy here"));
   };
   $("#mkAv") && ($("#mkAv").onclick = wardrobe);
   bindGroupCard();
@@ -1276,6 +1297,7 @@ function viewProfile() {
     <h2 class="sec">Settings</h2>
     <div class="field"><label for="pn">Username</label><input id="pn" maxlength="24" value="${esc(S.name)}"></div>
     <p style="margin:12px 0 6px">Daily goal</p><div class="seg">${[10, 20, 30].map(v => `<button data-g="${v}" aria-pressed="${S.goal === v}">${v} XP</button>`).join("")}</div>
+    ${NP.LocalNotifications ? `<label class="check"><input type="checkbox" id="remind" ${S.remindOff ? "" : "checked"}> Remind me at 7 pm on days I have not studied</label>` : ""}
     <label class="check"><input type="checkbox" id="hideFeed" ${S.hideFeed ? "checked" : ""}> Hide my news from friends' feeds</label>
     ${S.eggs[13] || S.eggs[33] ? `<p style="margin:12px 0 6px">Colour theme</p><div class="seg"><button data-th="" aria-pressed="${!S.theme}">Classic</button>${[[13, "gaslight"], [33, "absinthe"]].filter(([l]) => S.eggs[l]).map(([, id]) => `<button data-th="${id}" aria-pressed="${S.theme === id}">${THEMES[id]}</button>`).join("")}</div>` : ""}
     ${S.eggs[21] ? `<label class="check"><input type="checkbox" id="caw" ${S.caw ? "checked" : ""}> Edgar's call when a lesson ends</label>` : ""}
@@ -1285,6 +1307,7 @@ function viewProfile() {
   $("#pn").onchange = e => { S.name = e.target.value.trim() || S.name; save(); render(); };
   $("#editAv").onclick = () => wardrobe();
   $("#profShop").onclick = () => { tab = "shop"; render(); scrollTo(0, 0); };
+  $("#remind") && ($("#remind").onchange = e => { S.remindOff = !e.target.checked; save(); planReminders(true); toast(S.remindOff ? "Reminders off" : "Edgar will remind you at 7 pm"); });
   $("#hideFeed").onchange = e => { S.hideFeed = e.target.checked; save(); toast(S.hideFeed ? "Your news is hidden from friends" : "Friends can see your news again"); };
   $$("[data-th]").forEach(b => b.onclick = () => { S.theme = b.dataset.th; save(); render(); });
   $("#caw") && ($("#caw").onchange = e => { S.caw = e.target.checked; save(); if (S.caw) caw(); });
@@ -1308,7 +1331,7 @@ window.addEventListener("methuselah-content", () => {
 });
 if (location.hostname === "localhost") window.__dbg = { get L() { return L; }, get S() { return S; }, spokenTexts, connect, render, save, levelUp, finishLesson, buildTask, RECIPES, startLesson, openNode }; // local testing only
 render();
-if ("serviceWorker" in navigator && !inFrame && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
+if ("serviceWorker" in navigator && !inFrame && !NATIVE && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
 async function connect(cl) {
   if (!cl?.use) return cloudStart();
   const host = cl;
@@ -1437,6 +1460,42 @@ function bindBackupCard() {
       };
       $("#no", sh).onclick = closeSheet;
     }));
+}
+
+/* ---------- Android app (Capacitor) ---------- */
+// Streak reminders: one local notification at 7 pm for each of the next 7 days, skipping today once you have studied.
+// Planned again whenever the app opens or a lesson ends, so nothing needs a server.
+const NUDGES = ["Edgar is waiting by the inkwell. A five-minute lesson keeps thy streak alive.", "Pray, spare a moment for thy studies: thy streak depends upon it.",
+  "Lady Ophelia enquires after your progress. One lesson will do.", "The candles are lit and the lesson is ready. Shall we?", "Upon my word, the day is nearly done! Keep thy streak."];
+async function planReminders(ask) {
+  const N = NP.LocalNotifications; if (!N || !S.onboarded) return;
+  try {
+    const ids = [1, 2, 3, 4, 5, 6, 7];
+    await N.cancel({ notifications: ids.map(id => ({ id })) });
+    if (S.remindOff) return;
+    let perm = await N.checkPermissions();
+    if (perm.display !== "granted" && (ask || day().tasks)) perm = await N.requestPermissions();
+    if (perm.display !== "granted") return;
+    const now = new Date(), list = [];
+    for (let i = 0; i < 7; i++) {
+      const at = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i, 19, 0, 0);
+      if (at <= now || (i === 0 && day().tasks)) continue;
+      list.push({ id: ids[i], title: streak() > 0 ? `Keep your ${streak()}-day streak` : "Time for a little archaic English", body: NUDGES[(at.getDate() + i) % NUDGES.length], schedule: { at, allowWhileIdle: true } });
+    }
+    if (list.length) await N.schedule({ notifications: list });
+  } catch (e) { console.warn("reminders", e); }
+}
+if (NATIVE) {
+  // Android back button: close a sheet, then offer to quit a lesson, then go back to the path, then leave the app.
+  NP.App?.addListener("backButton", () => {
+    if ($("#sheet")) return closeSheet();
+    if (L) return $("#quit")?.click();
+    if (tab !== "path") { tab = "path"; render(); return scrollTo(0, 0); }
+    NP.App.minimizeApp?.().catch(() => NP.App.exitApp());
+  });
+  // Coming back to the app: plan the reminders again (the day may have changed).
+  NP.App?.addListener("resume", () => planReminders());
+  planReminders();
 }
 
 // Start sharing last, once every setting above exists.
