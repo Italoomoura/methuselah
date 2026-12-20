@@ -20,6 +20,19 @@ Todo o conteúdo fica em arquivos JSON, separados do código:
 
 Ao abrir, o app (`boot.js`) usa a cópia mais nova entre a guardada no aparelho e a que veio com ele, e confere em segundo plano se há uma versão nova no GitHub Pages. Se houver, baixa e oferece recarregar. Não precisa reinstalar nada.
 
+## Gravar a voz das frases novas
+
+As falas são geradas pela voz britânica **Piper en_GB-cori-high** e conferidas pelo Whisper. As ferramentas ficam em `tools/voice/`; o modelo de voz (114 MB) fica fora do repositório, em `../Methuselah-audio-src/voice/`. Se ele se perder, baixe `en_GB-cori-high.onnx` e `.onnx.json` de https://huggingface.co/rhasspy/piper-voices (pasta `en/en_GB/cori/high`).
+
+Uma vez só: `pip install -r tools/voice/requirements.txt`
+
+Depois de escrever conteúdo novo:
+1. `python tools/voice/missing.py novas.json`: lista o que não tem áudio. As falas vitorianas e renascentistas vão para `novas.json`; as de inglês médio e antigo só aparecem na lista, porque precisam de pronúncia reconstruída (`me_record.py` / `oe_record.py`, com o IPA escrito à mão em cada script).
+2. `python tools/voice/record.py novas.json ../Methuselah-audio-src/voice/en_GB-cori-high.onnx saida`: grava. O `saida/report.json` mostra o que o Whisper não entendeu.
+3. O Whisper não conhece palavras arcaicas (entende "knave" como "nave" e "dost" como "dust"). Antes de regravar, veja como a voz pronuncia: `python tools/voice/ipa.py <modelo> --show "palavra"`. Se a sílaba tônica estiver errada, regrave com IPA: `python tools/voice/ipa.py <modelo> saida "gramercy=ɡɹəmˈɜːsi."`
+4. Copie os `.mp3` de `saida/` para `../Methuselah-audio-src/` e junte o `saida/index.json` ao `index.json` de lá.
+5. `python tools/publish.py "O que mudou" --audio`
+
 ## Publicar (um comando só)
 
 Depois de mudar conteúdo, código ou imagens:

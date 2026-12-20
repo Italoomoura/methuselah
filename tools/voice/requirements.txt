@@ -1,0 +1,5 @@
+# Voice recording tools (not needed by the app): pip install -r tools/voice/requirements.txt
+piper-tts
+faster-whisper
+lameenc
+numpy
