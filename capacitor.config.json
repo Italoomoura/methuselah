@@ -12,6 +12,16 @@
     "SystemBars": {
       "insetsHandling": "css",
       "style": "LIGHT"
+    },
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "updateUrl": "",
+      "channelUrl": "",
+      "statsUrl": "",
+      "appReadyTimeout": 15000,
+      "resetWhenUpdate": true,
+      "autoDeleteFailed": true,
+      "autoDeletePrevious": true
     }
   }
 }

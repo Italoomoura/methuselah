@@ -35,6 +35,9 @@ jobs:
       - name: Install Capacitor
         run: npm install --no-audit --no-fund
 
+      - name: Live update list is current
+        run: python3 tools/build_live.py --check || echo "::warning::live/latest.json is out of date; run python tools/build_live.py and push"
+
       - name: Collect the app files
         run: python3 tools/build_www.py
 

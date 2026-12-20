@@ -1,0 +1,313 @@
+{
+ "version": "1.1.0",
+ "serial": 1,
+ "minNative": 7,
+ "url": "https://italoomoura.github.io/methuselah/live/latest.json",
+ "files": [
+  {
+   "file_name": "app.js",
+   "file_hash": "bb05d8c07173beec44610b30420cb31c0a213d834b597a2ae7d6cdc706fb81c5",
+   "download_url": "https://italoomoura.github.io/methuselah/app.js?v=bb05d8c07173"
+  },
+  {
+   "file_name": "art/bess-angry.webp",
+   "file_hash": "bbbf6b814f6a1e9a5b02bdea71aad4d857d308232d66709791155b557d06e094",
+   "download_url": "https://italoomoura.github.io/methuselah/art/bess-angry.webp?v=bbbf6b814f6a"
+  },
+  {
+   "file_name": "art/bess-excited.webp",
+   "file_hash": "ff6b6eee320e6e0c9b18fae6f6446cd5307ce35e0542b2f049fd287e653d2b4f",
+   "download_url": "https://italoomoura.github.io/methuselah/art/bess-excited.webp?v=ff6b6eee320e"
+  },
+  {
+   "file_name": "art/bess-happy.webp",
+   "file_hash": "b812a39b9473decb2f915d7e4d5f7601dc0ae6c4a892b6abf7e2bb8e82a94046",
+   "download_url": "https://italoomoura.github.io/methuselah/art/bess-happy.webp?v=b812a39b9473"
+  },
+  {
+   "file_name": "art/bess-proud.webp",
+   "file_hash": "ca378f5245864af9a51340a6e7e3d1c6f4d5315fea03c4a418f3e0ffce0a1262",
+   "download_url": "https://italoomoura.github.io/methuselah/art/bess-proud.webp?v=ca378f524586"
+  },
+  {
+   "file_name": "art/bess-surprised.webp",
+   "file_hash": "5fc10f4aabcf3c2c8f0fca076a4d7899d19092c1c7376f1dd7732c15698904ed",
+   "download_url": "https://italoomoura.github.io/methuselah/art/bess-surprised.webp?v=5fc10f4aabcf"
+  },
+  {
+   "file_name": "art/bess-thinking.webp",
+   "file_hash": "01f6cb0e4abfe75eaf92d2393e70f5e46a5bff4018dbb02be94775739e0173bb",
+   "download_url": "https://italoomoura.github.io/methuselah/art/bess-thinking.webp?v=01f6cb0e4abf"
+  },
+  {
+   "file_name": "art/edgar-excited.webp",
+   "file_hash": "3df44a7bf1cdc4f60154a61fa74506bb35656ab7029e41536066b4d27db72fb9",
+   "download_url": "https://italoomoura.github.io/methuselah/art/edgar-excited.webp?v=3df44a7bf1cd"
+  },
+  {
+   "file_name": "art/edgar-happy.webp",
+   "file_hash": "fc318401db726303d69eb6bd01595f72b27f452c5314c903bc5ba2f0d67549c1",
+   "download_url": "https://italoomoura.github.io/methuselah/art/edgar-happy.webp?v=fc318401db72"
+  },
+  {
+   "file_name": "art/edgar-proud.webp",
+   "file_hash": "d64a605590ee1d47df81c509797997f2c8444fcb8efd116d84ab712f16ab51aa",
+   "download_url": "https://italoomoura.github.io/methuselah/art/edgar-proud.webp?v=d64a605590ee"
+  },
+  {
+   "file_name": "art/edgar-sad.webp",
+   "file_hash": "766956bb862b874ab4767f602b9a5202aefabbb9ba63e96c6e1b7e08566315d3",
+   "download_url": "https://italoomoura.github.io/methuselah/art/edgar-sad.webp?v=766956bb862b"
+  },
+  {
+   "file_name": "art/edgar-sleeping.webp",
+   "file_hash": "96cc841e6f9dd1de7001485e3c6c01e0fef2581db6eb8e44a14cdb3afab31058",
+   "download_url": "https://italoomoura.github.io/methuselah/art/edgar-sleeping.webp?v=96cc841e6f9d"
+  },
+  {
+   "file_name": "art/edgar-surprised.webp",
+   "file_hash": "5f01992671182c9e4a10832419ba59f325434a0de972532e9368f188132fe2d4",
+   "download_url": "https://italoomoura.github.io/methuselah/art/edgar-surprised.webp?v=5f0199267118"
+  },
+  {
+   "file_name": "art/edgar-thinking.webp",
+   "file_hash": "75daaac0af446df55910abbf43f4849e2040f515c25dff1a4771741118ab6c3a",
+   "download_url": "https://italoomoura.github.io/methuselah/art/edgar-thinking.webp?v=75daaac0af44"
+  },
+  {
+   "file_name": "art/ophelia-angry.webp",
+   "file_hash": "030924850aa9231ae4dcccdd464c6c5c6d7bac9875f9d72ed55dee9ed65aed4e",
+   "download_url": "https://italoomoura.github.io/methuselah/art/ophelia-angry.webp?v=030924850aa9"
+  },
+  {
+   "file_name": "art/ophelia-excited.webp",
+   "file_hash": "4852d61fa1efaddc8ac06643102a287aff650e3f812f04d94d56bf09674823a2",
+   "download_url": "https://italoomoura.github.io/methuselah/art/ophelia-excited.webp?v=4852d61fa1ef"
+  },
+  {
+   "file_name": "art/ophelia-happy.webp",
+   "file_hash": "823024c69e18528ad3b6ad575b2d817ef0524dd89f9600dc43ec62c9d3cf55d3",
+   "download_url": "https://italoomoura.github.io/methuselah/art/ophelia-happy.webp?v=823024c69e18"
+  },
+  {
+   "file_name": "art/ophelia-surprised.webp",
+   "file_hash": "aee50e46e19d40e03cea56a77d9999b25adb3a0647194d5826b12609a01da9d5",
+   "download_url": "https://italoomoura.github.io/methuselah/art/ophelia-surprised.webp?v=aee50e46e19d"
+  },
+  {
+   "file_name": "art/ophelia-thinking.webp",
+   "file_hash": "f43ea3601786f5d7df86c3b3c12c897126d4515d0d8f28cf9e133109703c25a5",
+   "download_url": "https://italoomoura.github.io/methuselah/art/ophelia-thinking.webp?v=f43ea3601786"
+  },
+  {
+   "file_name": "art/quill-excited.webp",
+   "file_hash": "dac06b35552c2b297b589dde48ad14cc8bae09c481fc6f7290666a8825e8d47b",
+   "download_url": "https://italoomoura.github.io/methuselah/art/quill-excited.webp?v=dac06b35552c"
+  },
+  {
+   "file_name": "art/quill-happy.webp",
+   "file_hash": "49cbff45b52de9f7c7c6fccdfdf43e755e96f29dee7374885a82c6f6bf5048e0",
+   "download_url": "https://italoomoura.github.io/methuselah/art/quill-happy.webp?v=49cbff45b52d"
+  },
+  {
+   "file_name": "art/quill-sad.webp",
+   "file_hash": "c3ccb9ac1dce8726219f8855e74017c1b2785d7ae40030e0e8fb77d28ea9ae23",
+   "download_url": "https://italoomoura.github.io/methuselah/art/quill-sad.webp?v=c3ccb9ac1dce"
+  },
+  {
+   "file_name": "art/quill-surprised.webp",
+   "file_hash": "142d36139c582748e6c3076ac280e07852ca5579426773ca11dc79b68384584d",
+   "download_url": "https://italoomoura.github.io/methuselah/art/quill-surprised.webp?v=142d36139c58"
+  },
+  {
+   "file_name": "art/quill-thinking.webp",
+   "file_hash": "39b5d866dee6aeae73a371466723b6d4f6815d628726a817166dbdb85f22a490",
+   "download_url": "https://italoomoura.github.io/methuselah/art/quill-thinking.webp?v=39b5d866dee6"
+  },
+  {
+   "file_name": "art/wulfric-excited.webp",
+   "file_hash": "04b4195ea812141355a59d92ea0c31dd34c8dc2d1a2df0645e0f6d722c3b0431",
+   "download_url": "https://italoomoura.github.io/methuselah/art/wulfric-excited.webp?v=04b4195ea812"
+  },
+  {
+   "file_name": "art/wulfric-happy.webp",
+   "file_hash": "6c5b1f582f3d40552a11be3cf995b64643fbf19e55a1d44a08a1d6c4209af1f2",
+   "download_url": "https://italoomoura.github.io/methuselah/art/wulfric-happy.webp?v=6c5b1f582f3d"
+  },
+  {
+   "file_name": "art/wulfric-neutral.webp",
+   "file_hash": "8ea2d29e812beade6486eb6d9e0104eb333e81d97ef8f8a2439d64886f693925",
+   "download_url": "https://italoomoura.github.io/methuselah/art/wulfric-neutral.webp?v=8ea2d29e812b"
+  },
+  {
+   "file_name": "art/wulfric-sad.webp",
+   "file_hash": "27ef879ba04724e21a72b5aadfb159f83f2915b8cd227987338bc483afbc0371",
+   "download_url": "https://italoomoura.github.io/methuselah/art/wulfric-sad.webp?v=27ef879ba047"
+  },
+  {
+   "file_name": "art/wulfric-surprised.webp",
+   "file_hash": "f99d911ccf53b7c10f85e9357ce253f88bbcacf208f53f0738f73f1dbbf899a8",
+   "download_url": "https://italoomoura.github.io/methuselah/art/wulfric-surprised.webp?v=f99d911ccf53"
+  },
+  {
+   "file_name": "art/wulfric-thinking.webp",
+   "file_hash": "c7f051f107a9c247c3f8206a95198120181b391568c0fecbf7a124742b2d4eae",
+   "download_url": "https://italoomoura.github.io/methuselah/art/wulfric-thinking.webp?v=c7f051f107a9"
+  },
+  {
+   "file_name": "audio/index.json",
+   "file_hash": "c08c2320d46d00414b0b1f8e9c6c566a33c1dc247c14c92e6bcaf16fbf621277",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/index.json?v=c08c2320d46d"
+  },
+  {
+   "file_name": "audio/pack-0-42dfe750.mp3",
+   "file_hash": "87ce91dd249265a9bce1e08c131adfeca90834e406b791fd9c8854ba2e9f03d9",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-0-42dfe750.mp3?v=87ce91dd2492"
+  },
+  {
+   "file_name": "audio/pack-1-b74df358.mp3",
+   "file_hash": "97f0e99ac3d9313c57ca3a6fbf4c93f0afbf4c2c883efd10d07675f69e0d2b6a",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-1-b74df358.mp3?v=97f0e99ac3d9"
+  },
+  {
+   "file_name": "audio/pack-2-88537606.mp3",
+   "file_hash": "a144812f451a4871c88900007ee5d6703226c1f4f1b3fa1e6b4a017880de3461",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-2-88537606.mp3?v=a144812f451a"
+  },
+  {
+   "file_name": "audio/pack-3-595afbbb.mp3",
+   "file_hash": "eea7030f8a58f010504cea82d3a64268dbb0728cc574956c233505b06d446476",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-3-595afbbb.mp3?v=eea7030f8a58"
+  },
+  {
+   "file_name": "audio/pack-4-7aef8584.mp3",
+   "file_hash": "dd7a0a658751d45913011a200caaec8f31cffefc078c34fa6be78c2bd5c7ea09",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-4-7aef8584.mp3?v=dd7a0a658751"
+  },
+  {
+   "file_name": "audio/pack-5-b1eee7d8.mp3",
+   "file_hash": "7e4ca3c8b270271a59e78cb1879623f5cce8d83a31715103b997970d94c4e788",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-5-b1eee7d8.mp3?v=7e4ca3c8b270"
+  },
+  {
+   "file_name": "audio/pack-6-cf128572.mp3",
+   "file_hash": "2a0d65181e7a050d6e41954eeecdebb07a70c4e0657bf882d6c07579f931f7dc",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-6-cf128572.mp3?v=2a0d65181e7a"
+  },
+  {
+   "file_name": "audio/pack-7-40926884.mp3",
+   "file_hash": "aaec62d7e3d9b97792a651bf93f64d8d549d4c368a1966f0ee2de547c04ea878",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-7-40926884.mp3?v=aaec62d7e3d9"
+  },
+  {
+   "file_name": "audio/pack-8-bff7ace5.mp3",
+   "file_hash": "c7a421543df509a707e1deb6e16aedaa274311f7eb44d3ace1d38ede9a2f868a",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-8-bff7ace5.mp3?v=c7a421543df5"
+  },
+  {
+   "file_name": "audio/pack-9-a2f2866c.mp3",
+   "file_hash": "eb333d205cf9573efdf183fc576772b534a2a9e397f040b8428485d23fb39146",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-9-a2f2866c.mp3?v=eb333d205cf9"
+  },
+  {
+   "file_name": "audio/pack-a-b1d4f2d4.mp3",
+   "file_hash": "8c3119b1062a75556109334367e8a3c4d5c19c2c58fce1b34f96ebc6d027bd1f",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-a-b1d4f2d4.mp3?v=8c3119b1062a"
+  },
+  {
+   "file_name": "audio/pack-b-5163c485.mp3",
+   "file_hash": "0d6469b452dcff7fe090f31806d02e9b98cba8a582cf18915217ab1cf40aa241",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-b-5163c485.mp3?v=0d6469b452dc"
+  },
+  {
+   "file_name": "audio/pack-c-80e45050.mp3",
+   "file_hash": "2d342aea9cc1e4e9018b86d25d27073a6afdd7b3ca2392ad662f2e907f73fe27",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-c-80e45050.mp3?v=2d342aea9cc1"
+  },
+  {
+   "file_name": "audio/pack-d-3682226a.mp3",
+   "file_hash": "fb76d061e2f3aa65d7467b6fc0458d9c1320d10f246337efbc8cdede1c0667a1",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-d-3682226a.mp3?v=fb76d061e2f3"
+  },
+  {
+   "file_name": "audio/pack-e-bd482bf2.mp3",
+   "file_hash": "e3323af894b2bb45c8fe5015a0e01e979ad5ae4bc7959883672d32481ae356bd",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-e-bd482bf2.mp3?v=e3323af894b2"
+  },
+  {
+   "file_name": "audio/pack-f-abb12de1.mp3",
+   "file_hash": "81ec36a77ee84c2c2caf1aabe93e0f83f96830b5973369f4fd4f69f9b13c7982",
+   "download_url": "https://italoomoura.github.io/methuselah/audio/pack-f-abb12de1.mp3?v=81ec36a77ee8"
+  },
+  {
+   "file_name": "avatar.js",
+   "file_hash": "ea782e319090dbd105a18151f1f7dc8627fe0c4da275b97bfe8bbe00b90c9aaa",
+   "download_url": "https://italoomoura.github.io/methuselah/avatar.js?v=ea782e319090"
+  },
+  {
+   "file_name": "boot.js",
+   "file_hash": "a280d28b2c9abc4e5522971479410a667a7e659e62bf418c9895992986ea9a4a",
+   "download_url": "https://italoomoura.github.io/methuselah/boot.js?v=a280d28b2c9a"
+  },
+  {
+   "file_name": "content/achievements.json",
+   "file_hash": "93bcfc5d172a48cf8f139652d46f881e4753e3a5dbddfa548da1bf238e5f7b86",
+   "download_url": "https://italoomoura.github.io/methuselah/content/achievements.json?v=93bcfc5d172a"
+  },
+  {
+   "file_name": "content/course.json",
+   "file_hash": "4726db705c9618fc3d198efbb7d900ee8d9ef8e6bc3d43bc81e05a42b0d1780e",
+   "download_url": "https://italoomoura.github.io/methuselah/content/course.json?v=4726db705c96"
+  },
+  {
+   "file_name": "content/events.json",
+   "file_hash": "f5c75a9e37cb14cb140820e3cedc4ce99fa3dc007a35cd71e49016049f71612f",
+   "download_url": "https://italoomoura.github.io/methuselah/content/events.json?v=f5c75a9e37cb"
+  },
+  {
+   "file_name": "content/manifest.json",
+   "file_hash": "7e662b8d7fc6123a9f3cd7af3c82e278674e4e3c942e5d84230c21f6a8884109",
+   "download_url": "https://italoomoura.github.io/methuselah/content/manifest.json?v=7e662b8d7fc6"
+  },
+  {
+   "file_name": "content/shop.json",
+   "file_hash": "931912d650aa45731c21c62c9dbce220dbd3fb6471e6a0736a1622927000850a",
+   "download_url": "https://italoomoura.github.io/methuselah/content/shop.json?v=931912d650aa"
+  },
+  {
+   "file_name": "edgar.png",
+   "file_hash": "c5685b9260d5f62732385bea4020611e3a23e0dc93325229da13d8f3463b0bee",
+   "download_url": "https://italoomoura.github.io/methuselah/edgar.png?v=c5685b9260d5"
+  },
+  {
+   "file_name": "icon.svg",
+   "file_hash": "3256eb8fd0a740ab2d63c4cbff7c2bad79c4c91ee037eea60232cd248d5ef16f",
+   "download_url": "https://italoomoura.github.io/methuselah/icon.svg?v=3256eb8fd0a7"
+  },
+  {
+   "file_name": "index.html",
+   "file_hash": "360000b4bb29fd3b7ee460b81e861a27f11111001ae951cafa4fe1dc994ac4a3",
+   "download_url": "https://italoomoura.github.io/methuselah/index.html?v=360000b4bb29"
+  },
+  {
+   "file_name": "manifest.webmanifest",
+   "file_hash": "5fd2b866f585babf1f4463aa2494375c06541ea98a8c3a9469f2086f1b5fa51c",
+   "download_url": "https://italoomoura.github.io/methuselah/manifest.webmanifest?v=5fd2b866f585"
+  },
+  {
+   "file_name": "mina.png",
+   "file_hash": "3cec7ca38e8cf4c3b354abc94e57dffa62224c535d4d41a258dffc7e3f7dac5f",
+   "download_url": "https://italoomoura.github.io/methuselah/mina.png?v=3cec7ca38e8c"
+  },
+  {
+   "file_name": "ophelia.png",
+   "file_hash": "66cf7b5f5e077445a85880a12325574ee306cd872e3d7bf7cd47c888692e81be",
+   "download_url": "https://italoomoura.github.io/methuselah/ophelia.png?v=66cf7b5f5e07"
+  },
+  {
+   "file_name": "quill.png",
+   "file_hash": "e2375a63907723fae4ce577efc0f20b716ce895e8e348952143a5e7c346cb253",
+   "download_url": "https://italoomoura.github.io/methuselah/quill.png?v=e2375a639077"
+  }
+ ]
+}

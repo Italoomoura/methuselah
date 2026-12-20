@@ -1500,7 +1500,30 @@ async function planReminders(ask) {
     if (list.length) await N.schedule({ notifications: list });
   } catch (e) { console.warn("reminders", e); }
 }
+// Live code updates (Android app): tools/build_live.py publishes live/latest.json on GitHub Pages with every app
+// file and its SHA-256. The updater plugin keeps the files this phone already has and downloads only the changed
+// ones, then switches to the new code the next time the app is closed or put in the background.
+// If new code fails to start (no notifyAppReady within 15 s), the plugin goes back to the last code that worked.
+let liveBusy = false;
+async function liveUpdate() {
+  const U = NP.CapacitorUpdater; if (!U || liveBusy) return;
+  liveBusy = true;
+  try {
+    const [info, cur, res] = await Promise.all([NP.App.getInfo(), U.current(), fetch(window.CONTENT.remote + "live/latest.json", { cache: "no-store" })]);
+    if (!res.ok) return;
+    const live = await res.json(), build = +info.build || 0;
+    if (!live?.version || !Array.isArray(live.files) || build < (live.minNative || 0)) return;
+    if (cur?.bundle?.version === live.version) return;
+    const have = (await U.list()).bundles?.find(b => b.version === live.version && b.status === "success");
+    const b = have || await U.download({ version: live.version, url: live.url, manifest: live.files });
+    await U.next({ id: b.id });
+  } catch (e) { console.warn("live update", e); }
+  liveBusy = false;
+}
 if (NATIVE) {
+  // This code started: tell the updater it works, so it does not roll back.
+  NP.CapacitorUpdater?.notifyAppReady().catch(() => {});
+  setTimeout(liveUpdate, 4000);
   // Android back button: close a sheet, then offer to quit a lesson, then go back to the path, then leave the app.
   NP.App?.addListener("backButton", () => {
     if ($("#sheet")) return closeSheet();
@@ -1509,7 +1532,7 @@ if (NATIVE) {
     NP.App.minimizeApp?.().catch(() => NP.App.exitApp());
   });
   // Coming back to the app: plan the reminders again (the day may have changed).
-  NP.App?.addListener("resume", () => planReminders());
+  NP.App?.addListener("resume", () => { planReminders(); liveUpdate(); });
   planReminders();
 }
 

@@ -62,3 +62,11 @@ Em `localhost` o app usa sempre os arquivos do disco. Use `http://localhost:8765
 - Perfil → **Move your progress → Copy progress code** gera uma linha `METHUSELAH1:...` com todo o progresso de estudo (XP, lições, palavras, sequência, coroas, peças, configurações) compactado.
 - No outro lugar: **Paste a progress code** no Perfil, ou **I already have a progress code** na primeira tela de quem acabou de instalar.
 - Funciona no artifact do host.ai, no site e no app, sem servidor. Amigos, grupo, presentes e o código de recuperação não vão junto: pertencem a cada lugar.
+
+## Atualizar o código sem reinstalar (Android)
+
+- O app usa o plugin `@capgo/capacitor-updater` no modo manual, **sem conta na Capgo**: estatísticas e consultas aos servidores deles estão desligadas em `capacitor.config.json`.
+- Depois de mudar `app.js`, `index.html`, `avatar.js`, imagens etc.: rode `python tools/build_live.py` e faça o push. Ele escreve `live/latest.json` com todos os arquivos e o SHA-256 de cada um.
+- Ao abrir (e ao voltar para o app), o celular lê esse arquivo, baixa só o que mudou direto do GitHub Pages, confere cada hash e troca para o código novo quando o app for fechado ou ficar em segundo plano.
+- Se o código novo não iniciar em 15 segundos, o plugin volta sozinho para a última versão que funcionava.
+- `MIN_NATIVE` em `tools/build_live.py`: suba para o número do próximo APK quando o código precisar de algo que só um APK novo tem (plugin ou permissão nova). APKs antigos ficam no código anterior até instalarem o novo.
