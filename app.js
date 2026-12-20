@@ -1596,4 +1596,6 @@ if (NATIVE) {
 
 // Start sharing last, once every setting above exists.
 connect(window.host);
+// Reached the end of the app's code without an error: the startup check (.github/workflows/check.yml) looks for this.
+document.documentElement.dataset.ready = "1";
 }

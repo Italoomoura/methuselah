@@ -1,0 +1,45 @@
+# Checks the app before it goes live. tools/publish.py pushes to the branch publish-check first and moves
+# main (the GitHub Pages site, and the live update every phone downloads) only when this passes.
+#  - JavaScript syntax of every script (node --check)
+#  - content validates and content/manifest.json is current; live/latest.json is current
+#  - the site opens in headless Chrome and the app code runs to its last line (html[data-ready="1"])
+name: Check
+
+on:
+  push:
+    branches: [main, publish-check]
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: JavaScript syntax
+        run: for f in boot.js app.js avatar.js sw.js; do node --check "$f" && echo "ok $f"; done
+
+      - name: Content and live update lists are current
+        run: |
+          python3 tools/build_content.py
+          git diff --exit-code content/manifest.json || { echo "::error::content/manifest.json is out of date: run python tools/build_content.py"; exit 1; }
+          python3 tools/build_live.py --check || { echo "::error::live/latest.json is out of date: run python tools/build_live.py"; exit 1; }
+
+      - name: The app starts in Chrome
+        run: |
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 1
+          # ?remote=1 would fetch from Pages; here the app must run on the files of this commit.
+          google-chrome --headless=new --no-sandbox --disable-gpu --virtual-time-budget=15000 \
+            --enable-logging=stderr --v=0 --dump-dom http://localhost:8765/ > dom.html 2> chrome.log || true
+          grep -E "Uncaught|SyntaxError|ReferenceError|TypeError" chrome.log | grep -v "favicon" | head -20 || true
+          if grep -q 'data-ready="1"' dom.html && grep -q "Get started" dom.html; then
+            echo "The app started and drew its welcome screen"
+          else
+            echo "::error::The app did not finish starting in Chrome"; head -c 3000 dom.html; tail -40 chrome.log; exit 1
+          fi
