@@ -6578,6 +6578,942 @@
    "sayToday": "That is sooth, quod she.",
    "track": "med",
    "sec": 2
+  },
+  {
+   "title": "On the hronrad: ships and the sea",
+   "tips": [
+    [
+     "The sea",
+     "<i>sæ</i> is the sea, <i>yð</i> a wave, <i>bat</i> a boat and <i>scip</i> a ship. Poets called the sea the <i>hronrad</i>, the whale-road."
+    ],
+    [
+     "Going: faran",
+     "<i>faran</i> means to go or travel, by land or sea: <i>ic fare</i>, <i>þu farest</i>, <i>we farað</i>. Our <i>farewell</i> means go well."
+    ],
+    [
+     "Where and where to",
+     "<i>hwær</i> asks where something is; <i>hwider</i> asks where it is going: <i>Hwider farest þu?</i> Later English kept it as <i>whither</i>."
+    ],
+    [
+     "The we ending",
+     "With <i>we, ge, hie</i> the present ends in <i>-að</i>: <i>we farað, hie rowað</i>. You met it in <i>wesað hale</i>."
+    ],
+    [
+     "Culture",
+     "The Anglo-Saxons came to Britain by sea from what is now Denmark and northern Germany. Their poems are full of the cold, the waves and the longing of the seafarer."
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Þæt scip is on þære sæ.",
+     "mod": "The ship is on the sea.",
+     "tag": "Gender",
+     "rule": "After on, a feminine noun takes þære: on þære sæ."
+    },
+    {
+     "en": "Se wind is strang.",
+     "mod": "The wind is strong.",
+     "tag": "Vocabulary",
+     "rule": "wind and strang barely changed."
+    },
+    {
+     "en": "Seo yð is micel.",
+     "mod": "The wave is big.",
+     "tag": "Gender",
+     "rule": "yð (wave) is feminine: seo yð."
+    },
+    {
+     "en": "We farað ofer sæ.",
+     "mod": "We're sailing over the sea.",
+     "tag": "Conjugation",
+     "rule": "With we, -að: farað."
+    },
+    {
+     "en": "Ic geseo land!",
+     "mod": "I see land!",
+     "tag": "Conjugation",
+     "rule": "geseo: I see."
+    },
+    {
+     "en": "Se fugol fleogeð.",
+     "mod": "The bird flies.",
+     "tag": "Conjugation",
+     "rule": "With he, she or it, -eð: fleogeð."
+    },
+    {
+     "en": "Hie rowað.",
+     "mod": "They're rowing.",
+     "tag": "Conjugation",
+     "rule": "With hie, -að: rowað."
+    },
+    {
+     "en": "Þæt wæter is ceald.",
+     "mod": "The water is cold.",
+     "tag": "Spelling",
+     "rule": "wæter: water, with æ."
+    },
+    {
+     "en": "Se bat is lytel.",
+     "mod": "The boat is small.",
+     "tag": "Vocabulary",
+     "rule": "bat: boat. lytel: little, small."
+    },
+    {
+     "en": "Hwider farest þu?",
+     "mod": "Where are you going?",
+     "tag": "Vocabulary",
+     "rule": "hwider: where to."
+    }
+   ],
+   "words": [
+    {
+     "en": "sæ",
+     "ipa": "sæː",
+     "mod": "sea"
+    },
+    {
+     "en": "bat",
+     "ipa": "bɑːt",
+     "mod": "boat"
+    },
+    {
+     "en": "wind",
+     "ipa": "wind",
+     "mod": "wind"
+    },
+    {
+     "en": "yð",
+     "ipa": "yːθ",
+     "mod": "wave"
+    },
+    {
+     "en": "land",
+     "ipa": "lɑnd",
+     "mod": "land"
+    },
+    {
+     "en": "fugol",
+     "ipa": "ˈfuɣol",
+     "mod": "bird"
+    },
+    {
+     "en": "wæter",
+     "ipa": "ˈwæter",
+     "mod": "water"
+    },
+    {
+     "en": "hwider",
+     "ipa": "ˈhwider",
+     "mod": "where to"
+    }
+   ],
+   "fills": [
+    {
+     "before": "Se",
+     "after": "is lytel.",
+     "answer": "bat",
+     "options": [
+      "bat",
+      "boat",
+      "boot",
+      "batas"
+     ],
+     "tag": "Vocabulary",
+     "rule": "bat: boat. Batas is the plural.",
+     "id": "p28f0"
+    },
+    {
+     "before": "We",
+     "after": "ofer sæ.",
+     "answer": "farað",
+     "options": [
+      "farað",
+      "fare",
+      "farest",
+      "færð"
+     ],
+     "tag": "Conjugation",
+     "rule": "With we, -að: farað. Fare goes with ic, farest with þu.",
+     "id": "p28f1"
+    },
+    {
+     "before": "Ic",
+     "after": "land!",
+     "answer": "geseo",
+     "options": [
+      "geseo",
+      "see",
+      "gesihð",
+      "seeth"
+     ],
+     "tag": "Conjugation",
+     "rule": "With ic: geseo. Gesihð goes with he.",
+     "id": "p28f2"
+    },
+    {
+     "before": "",
+     "after": "farest þu?",
+     "answer": "Hwider",
+     "options": [
+      "Hwider",
+      "Hwær",
+      "Whither",
+      "Whider"
+     ],
+     "tag": "Vocabulary",
+     "rule": "Hwider: where to. Hwær is where something is.",
+     "id": "p28f3"
+    }
+   ],
+   "dialogues": [
+    {
+     "who": "wulfric",
+     "line": "Hwider farest þu?",
+     "answer": "Ic fare ofer sæ.",
+     "options": [
+      "Ic fare ofer sæ.",
+      "I'm off to sea.",
+      "Ich wende over the see.",
+      "I sail upon the sea, forsooth."
+     ],
+     "tag": "Conjugation",
+     "rule": "With ic: fare. Ich wende is Middle English.",
+     "id": "p28d0"
+    },
+    {
+     "who": "wulfric",
+     "line": "Hwæt gesihst þu?",
+     "answer": "Ic geseo land!",
+     "options": [
+      "Ic geseo land!",
+      "I can see land!",
+      "I saugh lond!",
+      "Land ho, I dare say!"
+     ],
+     "tag": "Conjugation",
+     "rule": "With ic: geseo. Saugh is Middle English, and it is the past.",
+     "id": "p28d1"
+    }
+   ],
+   "readings": [
+    {
+     "src": "The Seafarer, lines 1 to 3, Exeter Book (c. 970), public domain",
+     "passage": "Mæg ic be me sylfum soðgied wrecan,\nsiþas secgan, hu ic geswincdagum\nearfoðhwile oft þrowade.",
+     "q": "\"be me sylfum\" means:",
+     "answer": "about myself",
+     "options": [
+      "about myself",
+      "by myself alone",
+      "to my lord",
+      "beside the sea"
+     ]
+    }
+   ],
+   "sayToday": "Ic geseo land!",
+   "track": "old",
+   "sec": 2
+  },
+  {
+   "title": "Riddles: saga hwæt ic hatte",
+   "tips": [
+    [
+     "The Exeter Book",
+     "A monk's book from about 970 holds over 90 riddles. Each thing speaks for itself, <i>ic eom…</i>, and ends with a dare: <i>Saga hwæt ic hatte!</i>, say what I'm called."
+    ],
+    [
+     "wiht",
+     "<i>wiht</i> is a creature, a thing. It became <i>wight</i>, and also the <i>-whit</i> in <i>not a whit</i>."
+    ],
+    [
+     "Saying no",
+     "<i>ne</i> goes before the verb: <i>ic ne hæbbe muð</i>, I have no mouth. <i>Ne wat</i> fuses into <i>nat</i>: <i>ic nat</i>, I don't know."
+    ],
+    [
+     "Word order",
+     "Poets moved words freely: <i>hrægl min swigað</i> is <i>my clothing is silent</i>, with <i>min</i> after the noun."
+    ],
+    [
+     "Answers",
+     "The riddles' answers include a swan, a shield, an onion, a bookworm and a ship. The book never prints the answers, so some are still argued over."
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Saga hwæt ic hatte.",
+     "mod": "Say what I'm called.",
+     "tag": "Vocabulary",
+     "rule": "saga: say! hatte: am called."
+    },
+    {
+     "en": "Ic eom wunderlicu wiht.",
+     "mod": "I'm a wondrous creature.",
+     "tag": "Vocabulary",
+     "rule": "wiht: creature."
+    },
+    {
+     "en": "Ic ne hæbbe muð.",
+     "mod": "I have no mouth.",
+     "tag": "Negation",
+     "rule": "ne before the verb."
+    },
+    {
+     "en": "Moððe word fræt.",
+     "mod": "A moth ate words.",
+     "tag": "Conjugation",
+     "rule": "fræt: ate (up)."
+    },
+    {
+     "en": "Ic eom anhaga.",
+     "mod": "I'm a lone dweller.",
+     "tag": "Vocabulary",
+     "rule": "anhaga: one who lives alone."
+    },
+    {
+     "en": "Hwæt eom ic?",
+     "mod": "What am I?",
+     "tag": "Conjugation",
+     "rule": "With ic: eom."
+    },
+    {
+     "en": "Þu eart scyld.",
+     "mod": "You're a shield.",
+     "tag": "Conjugation",
+     "rule": "With þu: eart. scyld: shield, sc as sh."
+    },
+    {
+     "en": "Hrægl min swigað.",
+     "mod": "My clothing is silent.",
+     "tag": "Vocabulary",
+     "rule": "hrægl: clothing. swigað: is silent."
+    },
+    {
+     "en": "Hit is swan.",
+     "mod": "It's a swan.",
+     "tag": "Vocabulary",
+     "rule": "swan has not changed."
+    },
+    {
+     "en": "Ic nat hwæt þu eart.",
+     "mod": "I don't know what you are.",
+     "tag": "Negation",
+     "rule": "nat: ne + wat, don't know."
+    }
+   ],
+   "words": [
+    {
+     "en": "saga",
+     "ipa": "ˈsɑɣɑ",
+     "mod": "say!"
+    },
+    {
+     "en": "wiht",
+     "ipa": "wiçt",
+     "mod": "creature"
+    },
+    {
+     "en": "moððe",
+     "ipa": "ˈmoθθe",
+     "mod": "moth"
+    },
+    {
+     "en": "word",
+     "ipa": "word",
+     "mod": "word"
+    },
+    {
+     "en": "scyld",
+     "ipa": "ʃyld",
+     "mod": "shield"
+    },
+    {
+     "en": "hrægl",
+     "ipa": "ˈhræjl",
+     "mod": "clothing"
+    },
+    {
+     "en": "swan",
+     "ipa": "swɑn",
+     "mod": "swan"
+    },
+    {
+     "en": "muð",
+     "ipa": "muːθ",
+     "mod": "mouth"
+    }
+   ],
+   "fills": [
+    {
+     "before": "",
+     "after": "hwæt ic hatte.",
+     "answer": "Saga",
+     "options": [
+      "Saga",
+      "Say",
+      "Secge",
+      "Seiþ"
+     ],
+     "tag": "Vocabulary",
+     "rule": "Saga: say! Secge means I say.",
+     "id": "p29f0"
+    },
+    {
+     "before": "Ic eom wunderlicu",
+     "after": ".",
+     "answer": "wiht",
+     "options": [
+      "wiht",
+      "wight",
+      "thing",
+      "wihtas"
+     ],
+     "tag": "Vocabulary",
+     "rule": "wiht: creature. Wihtas is the plural.",
+     "id": "p29f1"
+    },
+    {
+     "before": "Moððe word",
+     "after": ".",
+     "answer": "fræt",
+     "options": [
+      "fræt",
+      "ate",
+      "freteð",
+      "eat"
+     ],
+     "tag": "Conjugation",
+     "rule": "fræt: ate. Freteð is the present: eats.",
+     "id": "p29f2"
+    },
+    {
+     "before": "Ic",
+     "after": "hwæt þu eart.",
+     "answer": "nat",
+     "options": [
+      "nat",
+      "nis",
+      "not",
+      "nan"
+     ],
+     "tag": "Negation",
+     "rule": "nat: don't know. Nis is isn't; nan is none.",
+     "id": "p29f3"
+    }
+   ],
+   "dialogues": [
+    {
+     "who": "wulfric",
+     "line": "Ic eom anhaga. Hwæt eom ic?",
+     "answer": "Þu eart scyld.",
+     "options": [
+      "Þu eart scyld.",
+      "You're a shield, right?",
+      "Thou art a sheeld.",
+      "Thou art a shield, I dare say."
+     ],
+     "tag": "Conjugation",
+     "rule": "With þu: eart. Sheeld is Middle English.",
+     "id": "p29d0"
+    },
+    {
+     "who": "wulfric",
+     "line": "Moððe word fræt. Hwæt is þæt?",
+     "answer": "Hit is moððe.",
+     "options": [
+      "Hit is moððe.",
+      "It's a moth, obviously.",
+      "Hit is a mothe, ywis.",
+      "'Tis but a moth, forsooth."
+     ],
+     "tag": "Spelling",
+     "rule": "moððe: moth, with ð. Ywis is Middle English, 'tis Renaissance.",
+     "id": "p29d1"
+    }
+   ],
+   "readings": [
+    {
+     "src": "Exeter Book, Riddle 47 (c. 970), public domain",
+     "passage": "Moððe word fræt. Me þæt þuhte\nwrætlicu wyrd, þa ic þæt wundor gefrægn,\nþæt se wyrm forswealg wera gied sumes.",
+     "q": "What did the moth eat?",
+     "answer": "Words",
+     "options": [
+      "Words",
+      "Bread",
+      "A shield",
+      "A harp"
+     ]
+    }
+   ],
+   "sayToday": "Saga hwæt ic hatte.",
+   "track": "old",
+   "sec": 2
+  },
+  {
+   "title": "Sweord and scyld: battle",
+   "tips": [
+    [
+     "Weapons",
+     "<i>sweord</i> (sword), <i>gar</i> (spear), <i>scyld</i> (shield), <i>helm</i> (helmet)."
+    ],
+    [
+     "here",
+     "<i>here</i> is an army, usually a raiding one, so the Chronicle uses it for the Vikings. <i>hlaford</i> (loaf-keeper) is a lord, the one who gives out the bread."
+    ],
+    [
+     "nelle",
+     "<i>ne wille</i> fuses into <i>nelle</i>: <i>ic nelle fleon</i>, I will not flee. It survives in <i>willy-nilly</i>."
+    ],
+    [
+     "Past plurals",
+     "In the past, plurals end in <i>-on</i>: <i>com</i> (came) but <i>hie comon</i> (they came); <i>sang</i> but <i>hie sungon</i>."
+    ],
+    [
+     "Culture",
+     "In 991 Byrhtnoth, ealdorman of Essex, fought the Vikings at Maldon and fell. The poem about it praises the men who stayed by their dead lord to the end."
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Se eorl hæfð sweord.",
+     "mod": "The earl has a sword.",
+     "tag": "Conjugation",
+     "rule": "With he: hæfð."
+    },
+    {
+     "en": "Ic hæbbe gar and scyld.",
+     "mod": "I have a spear and a shield.",
+     "tag": "Vocabulary",
+     "rule": "gar: spear."
+    },
+    {
+     "en": "Þa wicingas comon ofer sæ.",
+     "mod": "The Vikings came over the sea.",
+     "tag": "Conjugation",
+     "rule": "Past plural in -on: comon."
+    },
+    {
+     "en": "Se here is micel.",
+     "mod": "The army is big.",
+     "tag": "Vocabulary",
+     "rule": "here: army."
+    },
+    {
+     "en": "We feohtað for urne hlaford.",
+     "mod": "We're fighting for our lord.",
+     "tag": "Conjugation",
+     "rule": "With we, -að: feohtað."
+    },
+    {
+     "en": "He bær helm.",
+     "mod": "He wore a helmet.",
+     "tag": "Conjugation",
+     "rule": "bær: carried, wore."
+    },
+    {
+     "en": "Byrhtnoð wæs heard.",
+     "mod": "Byrhtnoth was brave.",
+     "tag": "Vocabulary",
+     "rule": "heard: hard, brave."
+    },
+    {
+     "en": "Hige sceal þe heardra.",
+     "mod": "Courage must grow harder.",
+     "tag": "Vocabulary",
+     "rule": "hige: mind, courage. sceal: must."
+    },
+    {
+     "en": "Ic nelle fleon.",
+     "mod": "I won't flee.",
+     "tag": "Negation",
+     "rule": "nelle: ne + wille, will not."
+    },
+    {
+     "en": "Se gar is scearp.",
+     "mod": "The spear is sharp.",
+     "tag": "Spelling",
+     "rule": "scearp: sharp, sc as sh."
+    }
+   ],
+   "words": [
+    {
+     "en": "sweord",
+     "ipa": "sweord",
+     "mod": "sword"
+    },
+    {
+     "en": "gar",
+     "ipa": "ɡɑːr",
+     "mod": "spear"
+    },
+    {
+     "en": "helm",
+     "ipa": "helm",
+     "mod": "helmet"
+    },
+    {
+     "en": "here",
+     "ipa": "ˈhere",
+     "mod": "army"
+    },
+    {
+     "en": "eorl",
+     "ipa": "eorl",
+     "mod": "earl, warrior"
+    },
+    {
+     "en": "hlaford",
+     "ipa": "ˈhlɑːford",
+     "mod": "lord"
+    },
+    {
+     "en": "heard",
+     "ipa": "hæɑrd",
+     "mod": "hard, brave"
+    },
+    {
+     "en": "fleon",
+     "ipa": "ˈfleːon",
+     "mod": "flee"
+    }
+   ],
+   "fills": [
+    {
+     "before": "Se eorl hæfð",
+     "after": ".",
+     "answer": "sweord",
+     "options": [
+      "sweord",
+      "sword",
+      "swerd",
+      "sweordas"
+     ],
+     "tag": "Spelling",
+     "rule": "sweord: sword. Swerd is Middle English.",
+     "id": "p30f0"
+    },
+    {
+     "before": "Þa wicingas",
+     "after": "ofer sæ.",
+     "answer": "comon",
+     "options": [
+      "comon",
+      "com",
+      "comen",
+      "came"
+     ],
+     "tag": "Conjugation",
+     "rule": "Past plural: comon. Com is for one. Comen is Middle English.",
+     "id": "p30f1"
+    },
+    {
+     "before": "We feohtað for urne",
+     "after": ".",
+     "answer": "hlaford",
+     "options": [
+      "hlaford",
+      "lord",
+      "laverd",
+      "hlafordas"
+     ],
+     "tag": "Vocabulary",
+     "rule": "hlaford: lord. Laverd is early Middle English.",
+     "id": "p30f2"
+    },
+    {
+     "before": "Ic",
+     "after": "fleon.",
+     "answer": "nelle",
+     "options": [
+      "nelle",
+      "wille",
+      "nis",
+      "nat"
+     ],
+     "tag": "Negation",
+     "rule": "nelle: will not. Nis is isn't, nat is don't know.",
+     "id": "p30f3"
+    }
+   ],
+   "dialogues": [
+    {
+     "who": "wulfric",
+     "line": "Hwa comon ofer sæ?",
+     "answer": "Þa wicingas comon ofer sæ.",
+     "options": [
+      "Þa wicingas comon ofer sæ.",
+      "The Vikings did, mate.",
+      "The Vikinges comen over the see.",
+      "'Twas the Northmen, forsooth."
+     ],
+     "tag": "Conjugation",
+     "rule": "Past plural: comon.",
+     "id": "p30d0"
+    },
+    {
+     "who": "wulfric",
+     "line": "Wilt þu fleon?",
+     "answer": "Nese, ic nelle fleon!",
+     "options": [
+      "Nese, ic nelle fleon!",
+      "No way am I running!",
+      "Nay, ich nil nat flee!",
+      "Nay, I shall not flee, I dare say."
+     ],
+     "tag": "Negation",
+     "rule": "Nese: no. nelle: will not.",
+     "id": "p30d1"
+    }
+   ],
+   "readings": [
+    {
+     "src": "The Battle of Maldon, lines 312 to 313 (c. 1000), public domain",
+     "passage": "Hige sceal þe heardra, heorte þe cenre,\nmod sceal þe mare, þe ure mægen lytlað.",
+     "q": "What must grow greater as our strength grows less?",
+     "answer": "Courage",
+     "options": [
+      "Courage",
+      "The army",
+      "The ship",
+      "The king's gold"
+     ]
+    }
+   ],
+   "sayToday": "Ic nelle fleon!",
+   "track": "old",
+   "sec": 2
+  },
+  {
+   "title": "The Chronicle and the church",
+   "tips": [
+    [
+     "Her",
+     "Each entry in the <i>Anglo-Saxon Chronicle</i> starts with a year and <i>Her</i>, here, meaning in this year: <i>Her com se here</i>, in this year the army came."
+    ],
+    [
+     "Ælfred cyning",
+     "The title comes after the name: <i>Ælfred cyning</i>, King Alfred. Alfred (849 to 899) had books translated into English so that his people could read."
+    ],
+    [
+     "God and god",
+     "<i>God</i> (God) had a short o; <i>god</i> (good) had a long one, like <i>goad</i>. Scribes spelt them the same."
+    ],
+    [
+     "Church words",
+     "Latin came with the missionaries: <i>munuc</i> (monk), <i>cirice</i> (church, from Greek), <i>scol</i> (school). <i>halig</i> (holy) is home-grown."
+    ],
+    [
+     "Culture",
+     "Monks wrote the Chronicle for over 250 years. The Peterborough copy runs to 1154: the last long text in Old English."
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Her com se here.",
+     "mod": "In this year the army came.",
+     "tag": "Vocabulary",
+     "rule": "Her at the start of an entry: in this year."
+    },
+    {
+     "en": "Ælfred cyning wæs wis.",
+     "mod": "King Alfred was wise.",
+     "tag": "Vocabulary",
+     "rule": "The title comes after the name."
+    },
+    {
+     "en": "Ic ræde þa boc.",
+     "mod": "I'm reading the book.",
+     "tag": "Conjugation",
+     "rule": "ræde: I read. boc is feminine: þa boc."
+    },
+    {
+     "en": "Se munuc writeð.",
+     "mod": "The monk is writing.",
+     "tag": "Conjugation",
+     "rule": "With he, -eð: writeð."
+    },
+    {
+     "en": "Seo cirice is eald.",
+     "mod": "The church is old.",
+     "tag": "Gender",
+     "rule": "cirice is feminine: seo cirice."
+    },
+    {
+     "en": "God is god.",
+     "mod": "God is good.",
+     "tag": "Spelling",
+     "rule": "The same spelling: God with a short o, god (good) with a long one."
+    },
+    {
+     "en": "Crist is halig.",
+     "mod": "Christ is holy.",
+     "tag": "Vocabulary",
+     "rule": "halig: holy."
+    },
+    {
+     "en": "Þæt gear wæs ceald.",
+     "mod": "That year was cold.",
+     "tag": "Gender",
+     "rule": "gear is neuter: þæt gear."
+    },
+    {
+     "en": "Se winter wæs lang.",
+     "mod": "The winter was long.",
+     "tag": "Spelling",
+     "rule": "lang: long."
+    },
+    {
+     "en": "Ic gelyfe on God.",
+     "mod": "I believe in God.",
+     "tag": "Conjugation",
+     "rule": "gelyfe: I believe."
+    }
+   ],
+   "words": [
+    {
+     "en": "gear",
+     "ipa": "jæɑr",
+     "mod": "year"
+    },
+    {
+     "en": "boc",
+     "ipa": "boːk",
+     "mod": "book"
+    },
+    {
+     "en": "munuc",
+     "ipa": "ˈmunuk",
+     "mod": "monk"
+    },
+    {
+     "en": "cirice",
+     "ipa": "ˈtʃiritʃe",
+     "mod": "church"
+    },
+    {
+     "en": "halig",
+     "ipa": "ˈhɑːlij",
+     "mod": "holy"
+    },
+    {
+     "en": "eald",
+     "ipa": "æɑld",
+     "mod": "old"
+    },
+    {
+     "en": "gelyfe",
+     "ipa": "jeˈlyːve",
+     "mod": "I believe"
+    },
+    {
+     "en": "winter",
+     "ipa": "ˈwinter",
+     "mod": "winter"
+    }
+   ],
+   "fills": [
+    {
+     "before": "",
+     "after": "com se here.",
+     "answer": "Her",
+     "options": [
+      "Her",
+      "Hwær",
+      "Hit",
+      "Hwæt"
+     ],
+     "tag": "Vocabulary",
+     "rule": "Her at the start: in this year.",
+     "id": "p31f0"
+    },
+    {
+     "before": "Seo",
+     "after": "is eald.",
+     "answer": "cirice",
+     "options": [
+      "cirice",
+      "church",
+      "chirche",
+      "ciricas"
+     ],
+     "tag": "Spelling",
+     "rule": "cirice: church. Chirche is Middle English.",
+     "id": "p31f1"
+    },
+    {
+     "before": "Ic",
+     "after": "on God.",
+     "answer": "gelyfe",
+     "options": [
+      "gelyfe",
+      "believe",
+      "leve",
+      "gelyfð"
+     ],
+     "tag": "Conjugation",
+     "rule": "With ic: gelyfe. Gelyfð goes with he.",
+     "id": "p31f2"
+    },
+    {
+     "before": "Ic ræde þa",
+     "after": ".",
+     "answer": "boc",
+     "options": [
+      "boc",
+      "book",
+      "bok",
+      "bec"
+     ],
+     "tag": "Spelling",
+     "rule": "boc: book. Bec is the plural.",
+     "id": "p31f3"
+    }
+   ],
+   "dialogues": [
+    {
+     "who": "wulfric",
+     "line": "Hwæt dest þu?",
+     "answer": "Ic ræde þa boc.",
+     "options": [
+      "Ic ræde þa boc.",
+      "Just reading.",
+      "Ich rede the bok.",
+      "I am perusing a volume, I dare say."
+     ],
+     "tag": "Conjugation",
+     "rule": "With ic: ræde. Ich rede is Middle English.",
+     "id": "p31d0"
+    },
+    {
+     "who": "wulfric",
+     "line": "Hwa wæs Ælfred?",
+     "answer": "Ælfred cyning wæs wis.",
+     "options": [
+      "Ælfred cyning wæs wis.",
+      "Alfred? A wise king.",
+      "Alfred the kyng was wys.",
+      "He was a most sagacious monarch."
+     ],
+     "tag": "Vocabulary",
+     "rule": "The title after the name: Ælfred cyning.",
+     "id": "p31d1"
+    }
+   ],
+   "readings": [
+    {
+     "src": "The Anglo-Saxon Chronicle, entry for 878, public domain",
+     "passage": "Her hiene bestæl se here on midne winter ofer twelftan niht to Cippanhamme.",
+     "q": "When did the army steal to Chippenham?",
+     "answer": "In midwinter, after Twelfth Night",
+     "options": [
+      "In midwinter, after Twelfth Night",
+      "In high summer",
+      "At Easter",
+      "On a spring morning"
+     ]
+    }
+   ],
+   "sayToday": "Ic ræde þa boc.",
+   "track": "old",
+   "sec": 2
   }
  ],
  "placement": [
@@ -7061,6 +7997,11 @@
      "n": 1,
      "title": "Hwæt! In the mead hall",
      "goal": "Greet, describe and read simple Old English, the language of Beowulf."
+    },
+    {
+     "n": 2,
+     "title": "Heroes and the sea-road",
+     "goal": "Sail, fight, pray and solve riddles in Old English, and read the Seafarer, Maldon and the Chronicle."
     }
    ]
   }
