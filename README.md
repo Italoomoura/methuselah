@@ -70,3 +70,10 @@ Em `localhost` o app usa sempre os arquivos do disco. Use `http://localhost:8765
 - Ao abrir (e ao voltar para o app), o celular lê esse arquivo, baixa só o que mudou direto do GitHub Pages, confere cada hash e troca para o código novo quando o app for fechado ou ficar em segundo plano.
 - Se o código novo não iniciar em 15 segundos, o plugin volta sozinho para a última versão que funcionava.
 - `MIN_NATIVE` em `tools/build_live.py`: suba para o número do próximo APK quando o código precisar de algo que só um APK novo tem (plugin ou permissão nova). APKs antigos ficam no código anterior até instalarem o novo.
+
+## Teste no emulador antes de cada release
+
+- O workflow **Android APK** tem três etapas: `build` (gera e assina), `smoke` (abre o APK num emulador Android na nuvem por 45 s) e `release` (só publica se o app abriu sem travar e sem erro de JavaScript).
+- O log do sistema e um print da tela ficam no artefato `smoke-result` da execução.
+- **Android smoke test** (Actions) roda o mesmo teste num release já publicado: útil quando um amigo diz que o app não abre.
+- `tools/android-proguard.pro`: regras que impedem a minificação do build de release de apagar código usado por reflexão (foi o que travou o 1.0.7).
