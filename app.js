@@ -1118,7 +1118,8 @@ function iFollow(id) { const at = num(S.following[id]), o = others.find(x => x.i
 function followsMe(o) { const at = num(obj(o.following)[uid]); return at > 0 && !(num(S.removed[o.id]) > at); }
 function mutualIds() { return visibleOthers().filter(o => iFollow(o.id) && followsMe(o)).map(o => o.id); }
 const giftedToday = () => S.giftsOut.some(g => fmt(new Date(g.at)) === today());
-let pendingInvite = (location.hash.match(/^#add=([A-Z0-9]{6})$/i) || [])[1]?.toUpperCase() || "";
+let pendingInvite = (location.hash.match(/[#&]add=([A-Z0-9]{6})\b/i) || [])[1]?.toUpperCase() || "";
+
 
 function onOthers() {
   let changed = false;
@@ -1134,7 +1135,7 @@ function onOthers() {
   }
   if (checkAch().length) changed = true;
   if (changed) save();
-  if (pendingInvite && others.length) { const code = pendingInvite; pendingInvite = ""; const o = visibleOthers().find(x => clip(x.code, 6).toUpperCase() === code); if (o && S.onboarded) { tab = "friends"; render(); return personSheet(o.id); } }
+  if (pendingInvite && others.length && S.onboarded) { const code = pendingInvite; const o = visibleOthers().find(x => clip(x.code, 6).toUpperCase() === code); if (o) { pendingInvite = ""; tab = "friends"; render(); return personSheet(o.id); } }
   if (!L && !$("#sheet") && (tab === "leagues" || tab === "friends" || changed)) render();
 }
 function follow(id, on) {
@@ -1197,7 +1198,7 @@ function viewFriends() {
     ${!S.avatarSet ? `<div class="wotd avprompt">${AVATAR.svg(S.avatar, 56, "")}<div class="grow"><b>Make your portrait</b><small>Friends see it beside your name.</small></div><button class="btn" id="mkAv">Make it</button></div>` : ""}
     <div class="addf"><label for="fq"><b>Add a friend</b></label><div class="search"><input id="fq" placeholder="Username or invite code" value="${esc(fq)}" autocomplete="off"></div><div id="fres" class="rank"></div>
     <p class="note">Your invite code: <b class="code">${esc(S.code)}</b> <button class="link" id="copyInv">Copy invite</button></p></div>
-    ${leagueCol ? "" : `<p class="note">Friends appear when the app runs inside host with the shared database. Here you only see yourself.</p>`}
+    ${cloudOn() ? groupCard() : leagueCol ? "" : `<p class="note">Friends appear when you are online. Here you only see yourself.</p>`}
     ${gifts.length ? `<div class="rank" style="margin-top:12px">${gifts.map(g => `<div class="giftin">${I.gift}<span><b>${esc(g.name || "A friend")}</b> sent you ${num(g.v)} sovereigns · ${ago(g.at)}</span></div>`).join("")}</div>` : ""}
     <h2 class="sec">Friends ${mutual.length ? `(${mutual.length})` : ""}</h2>
     ${mutual.length ? `<div class="rank">${mutual.map(o => personRow(o, `<button class="btn ghost sm" data-gift="${esc(o.id)}" ${gDone || sov() < GIFT ? "disabled" : ""} aria-label="Send ${GIFT} sovereigns to ${esc(clip(o.name))}">${I.gift}${GIFT}</button>`)).join("")}</div><p class="note">${gDone ? "You sent today's gift. Another tomorrow." : `Once a day you can send a friend ${GIFT} of your sovereigns.`}</p>` : `<p class="note">Friends are people you follow who follow you back.</p>`}
@@ -1220,10 +1221,12 @@ function viewFriends() {
   $("#fq").oninput = e => { fq = e.target.value; search(); };
   search();
   $("#copyInv").onclick = () => {
-    const link = !inFrame && /^https?:/.test(location.protocol) ? ` ${location.origin}${location.pathname}#add=${S.code}` : "";
-    navigator.clipboard?.writeText(`Join me on Methuselah, and learn Victorian English! My invite code is ${S.code}.${link}`).then(() => toast("Invite copied"), () => toast("Could not copy here"));
+    const web = "https://italoomoura.github.io/methuselah/";
+    const link = S.group ? ` ${web}#join=${S.group}&add=${S.code}` : !inFrame && /^https?:/.test(location.protocol) ? ` ${location.origin}${location.pathname}#add=${S.code}` : "";
+    navigator.clipboard?.writeText(`Join me on Methuselah, and learn Victorian English!${S.group ? ` Our group code is ${fmtCode(S.group)} and my` : " My"} invite code is ${S.code}.${link}`).then(() => toast("Invite copied"), () => toast("Could not copy here"));
   };
   $("#mkAv") && ($("#mkAv").onclick = wardrobe);
+  bindGroupCard();
   $$("[data-gift]").forEach(b => b.onclick = () => gift(b.dataset.gift));
   $$("[data-react]").forEach(b => b.onclick = () => react(b.dataset.react, +b.dataset.r));
   $$("[data-unblock]").forEach(b => b.onclick = () => { delete S.blocked[b.dataset.unblock]; save(); render(); });
@@ -1277,6 +1280,7 @@ function viewProfile() {
     ${S.eggs[13] || S.eggs[33] ? `<p style="margin:12px 0 6px">Colour theme</p><div class="seg"><button data-th="" aria-pressed="${!S.theme}">Classic</button>${[[13, "gaslight"], [33, "absinthe"]].filter(([l]) => S.eggs[l]).map(([, id]) => `<button data-th="${id}" aria-pressed="${S.theme === id}">${THEMES[id]}</button>`).join("")}</div>` : ""}
     ${S.eggs[21] ? `<label class="check"><input type="checkbox" id="caw" ${S.caw ? "checked" : ""}> Edgar's call when a lesson ends</label>` : ""}
     <p class="note">Speaking: ${canSpeak() ? (micOk() ? "speech recognition on" : "paused for 15 min (Can't speak now)") : "not available in this browser; speaking exercises become listening"}. Voice: ${CLIPS ? "recorded British voice" : esc(voice ? voice.name : tts ? "host voice (English)" : anyEn ? anyEn.name : "no English voice found")}.</p>
+    ${backupCard()}
     <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 30px"><button class="btn ghost" id="replace">Retake placement test</button><button class="btn bad" id="reset">Erase progress</button></div>`);
   $("#pn").onchange = e => { S.name = e.target.value.trim() || S.name; save(); render(); };
   $("#editAv").onclick = () => wardrobe();
@@ -1285,9 +1289,10 @@ function viewProfile() {
   $$("[data-th]").forEach(b => b.onclick = () => { S.theme = b.dataset.th; save(); render(); });
   $("#caw") && ($("#caw").onchange = e => { S.caw = e.target.checked; save(); if (S.caw) caw(); });
   $$("[data-g]").forEach(b => b.onclick = () => { S.goal = +b.dataset.g; save(); render(); });
+  bindBackupCard();
   $("#replace").onclick = () => { onbStep = 4; S.onboarded = false; save(); render(); };
   $("#reset").onclick = () => sheet(`<h2>Erase all progress?</h2><p>XP, streak, words and sovereigns go back to zero. This cannot be undone.</p><div class="row"><button class="btn bad" id="y">Erase</button><button class="btn ghost" id="n">Cancel</button></div>`, s => {
-    $("#y", s).onclick = () => { const keep = S.name, keepAv = S.avatar, keepCode = S.code; S = fresh(); S.name = keep; S.avatar = keepAv; S.avatarSet = true; S.code = keepCode; onbStep = 3; closeSheet(); save(); render(); };
+    $("#y", s).onclick = () => { const keep = S.name, keepAv = S.avatar, keepCode = S.code, ids = { pid: S.pid, group: S.group, saveKey: S.saveKey }; S = fresh(); Object.assign(S, ids); S.name = keep; S.avatar = keepAv; S.avatarSet = true; S.code = keepCode; onbStep = 3; closeSheet(); save(); render(); };
     $("#n", s).onclick = closeSheet;
   });
 }
@@ -1305,7 +1310,7 @@ if (location.hostname === "localhost") window.__dbg = { get L() { return L; }, g
 render();
 if ("serviceWorker" in navigator && !inFrame && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
 async function connect(cl) {
-  if (!cl?.use) return;
+  if (!cl?.use) return cloudStart();
   const host = cl;
   host.use("dictation").then(d => { if (!d) return; dict = d; d.onFinal(({ text }) => { dictText += " " + text; }); d.onPartial(({ text }) => onP && onP((dictText + " " + text).trim())); d.onState(({ state }) => { if (state === "idle" && onF) { const f = onF; onF = null; f(dictText.trim()); } }); }).catch(() => {});
   host.use("tts").then(t => { tts = t; }).catch(() => {});
@@ -1321,5 +1326,119 @@ async function connect(cl) {
     leagueCol.onSnapshot(q => { others = q.docs.map(d => ({ id: d.id, ...d.data() })); onOthers(); });
   } catch (e) { console.warn(e); }
 }
+
+/* ---------- cloud: Firebase, free Spark plan ---------- */
+// Outside host the shared data lives in Firestore (rules in firestore.rules):
+//   saves/{saveKey}               your whole progress as JSON: the backup. saveKey is the recovery code in the profile.
+//   groups/{group}/league/{pid}   your public row (name, league, feed...) inside your group of friends.
+// The group code is the invitation: it is never stored in the repo, and nobody can list groups or saves.
+// pid is a random id of your own, kept in the backup, so a restored phone keeps the same friends.
+// The config below is public by design (it names the project); the rules are what protect the data.
+// var, not const: the first render() runs before this part of the file.
+var FIREBASE = {
+  apiKey: "AIzaSyDhsgVWLVHEeftvBBjjgn6MGPmqWBk8pCA",
+  authDomain: "methuselah-358ff.firebaseapp.com",
+  projectId: "methuselah-358ff",
+  storageBucket: "methuselah-358ff.firebasestorage.app",
+  messagingSenderId: "870438943036",
+  appId: "1:870438943036:web:3f7afddbee13e49f0b8639"
+};
+const FB_SDK = "https://www.gstatic.com/firebasejs/12.4.0/";
+var CODE_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const rndCode = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => CODE_ABC[b % 32]).join("");
+function groupCode(raw) { const c = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return c.length >= 12 && c.length <= 20 && [...c].every(x => CODE_ABC.includes(x)) ? c : ""; }
+const fmtCode = c => String(c || "").replace(/(.{4})(?=.)/g, "$1-");
+var fb = null, cloudErr = "", groupUnsub = null;
+function cloudOn() { return !!(FIREBASE && FIREBASE.apiKey) && !window.host?.use; }
+async function cloudStart() {
+  if (!cloudOn()) return;
+  try {
+    const [appM, authM, fs] = await Promise.all(["firebase-app", "firebase-auth", "firebase-firestore"].map(m => import(FB_SDK + m + ".js")));
+    const app = appM.initializeApp(FIREBASE), auth = authM.getAuth(app);
+    const user = await new Promise(ok => { const off = authM.onAuthStateChanged(auth, u => { off(); ok(u); }); });
+    if (!user) await authM.signInAnonymously(auth);
+    fb = { fs, db: fs.getFirestore(app) };
+  } catch (e) { cloudErr = "offline"; console.warn("cloud", e); return; }
+  if (!S.pid) S.pid = rndCode(16);
+  if (!S.saveKey) S.saveKey = rndCode(16);
+  const pendingGroup = groupCode((location.hash.match(/[#&]join=([A-Z0-9-]{12,24})/i) || [])[1] || "");
+  if (pendingGroup && !S.group) S.group = pendingGroup;
+  uid = S.pid;
+  dbDoc = saveDoc(S.saveKey);
+  try {
+    const snap = await dbDoc.get();
+    if (snap.exists) { const d = snap.data(); if ((d.updated || 0) > (S.updated || 0)) { S = migrate({ ...fresh(), ...d }); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} if (!L) render(); } }
+  } catch (e) { console.warn("cloud save", e); }
+  joinGroup(S.group);
+  save();
+}
+// Firestore documents shaped like the host database the app was written for: get() and set().
+function saveDoc(key) {
+  const ref = fb.fs.doc(fb.db, "saves", key);
+  return {
+    async get() { const s = await fb.fs.getDoc(ref); let d = null; try { d = s.exists() ? JSON.parse(s.data().json) : null; } catch {} return { exists: !!d, data: () => d }; },
+    set: o => fb.fs.setDoc(ref, { json: JSON.stringify(o), updated: Date.now() })
+  };
+}
+function joinGroup(g) {
+  if (groupUnsub) { groupUnsub(); groupUnsub = null; }
+  others = []; leagueCol = null;
+  if (!fb || !g) { if (!L) render(); return; }
+  const col = fb.fs.collection(fb.db, "groups", g, "league");
+  leagueCol = { doc: id => ({ set: o => fb.fs.setDoc(fb.fs.doc(col, id), { p: JSON.stringify(o), updated: Date.now() }) }) };
+  groupUnsub = fb.fs.onSnapshot(col, q => {
+    others = q.docs.map(d => { try { return { id: d.id, ...JSON.parse(d.data().p) }; } catch { return null; } }).filter(o => o && typeof o === "object");
+    onOthers();
+  }, e => { console.warn("group", e); cloudErr = "group"; });
+  if (S.onboarded) pushDb();
+}
+function setGroup(g) {
+  if (S.group === g) return;
+  if (S.group && fb && S.pid) fb.fs.deleteDoc(fb.fs.doc(fb.db, "groups", S.group, "league", S.pid)).catch(() => {});
+  S.group = g; save(); joinGroup(g); render();
+}
+function groupCard() {
+  if (!fb) return `<p class="note">${cloudErr === "offline" ? "You are offline: friends appear when you connect again." : "Connecting to your friends..."}</p>`;
+  if (!S.group) return `<div class="wotd groupcard"><div class="grow"><b style="font-size:18px">Your group of friends</b><small>Friends, leagues and news are shared inside a private group. Start one and send the code to your friends, or join theirs.</small>
+    <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" id="gNew">Start a group</button><button class="btn ghost sm" id="gJoin">Join with a code</button></div></div></div>`;
+  return `<p class="note">Group code: <b class="code">${esc(fmtCode(S.group))}</b> · ${others.filter(o => o.id !== uid).length} other${others.filter(o => o.id !== uid).length === 1 ? "" : "s"} in the group · <button class="link" id="gJoin">Change group</button></p>`;
+}
+function bindGroupCard() {
+  $("#gNew") && ($("#gNew").onclick = () => { setGroup(rndCode(12)); toast("Group started: copy the invite and send it to your friends"); });
+  $("#gJoin") && ($("#gJoin").onclick = () => sheet(`<h2>Join a group</h2><p>Paste the group code a friend sent you (12 letters and numbers).</p>
+    <div class="field"><input id="gc" placeholder="ABCD-EFGH-JKLM" autocomplete="off" style="font-size:20px;letter-spacing:.08em;text-transform:uppercase"></div>
+    ${S.group ? `<p class="note">You leave your current group: your progress stays, but you appear only in the new group.</p>` : ""}
+    <div class="row"><button class="btn wide" id="ok">Join</button><button class="btn ghost" id="no">Cancel</button></div>`, sh => {
+      $("#ok", sh).onclick = () => { const g = groupCode($("#gc", sh).value); if (!g) return toast("That code does not look right: 12 letters and numbers"); closeSheet(); setGroup(g); toast("Welcome to the group!"); };
+      $("#no", sh).onclick = closeSheet;
+    }));
+}
+function backupCard() {
+  if (!cloudOn()) return "";
+  return `<h2 class="sec">Backup</h2><div class="wotd"><div class="grow"><b style="font-size:18px">${fb ? "Your progress is saved online" : "Backup connects when you are online"}</b>
+    <small>Keep your recovery code somewhere safe. On a new phone, use it to bring back everything: XP, words, friends and pieces.</small>
+    ${S.saveKey ? `<p style="margin:6px 0 0">Recovery code: <b class="code">${esc(fmtCode(S.saveKey))}</b> <button class="link" id="copyKey">Copy</button></p>` : ""}
+    <div style="margin-top:8px"><button class="btn ghost sm" id="restore" ${fb ? "" : "disabled"}>Restore from a code</button></div></div></div>`;
+}
+function bindBackupCard() {
+  $("#copyKey") && ($("#copyKey").onclick = () => navigator.clipboard?.writeText(fmtCode(S.saveKey)).then(() => toast("Recovery code copied"), () => toast("Could not copy here")));
+  $("#restore") && ($("#restore").onclick = () => sheet(`<h2>Restore progress</h2><p>Paste your recovery code. The progress on this phone is replaced by the saved one.</p>
+    <div class="field"><input id="rk" placeholder="ABCD-EFGH-JKLM-NPQR" autocomplete="off" style="font-size:18px;letter-spacing:.06em;text-transform:uppercase"></div>
+    <div class="row"><button class="btn wide" id="ok">Restore</button><button class="btn ghost" id="no">Cancel</button></div>`, sh => {
+      $("#ok", sh).onclick = async () => {
+        const k = String($("#rk", sh).value).toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (k.length !== 16 || ![...k].every(x => CODE_ABC.includes(x))) return toast("A recovery code has 16 letters and numbers");
+        try {
+          const snap = await saveDoc(k).get();
+          if (!snap.exists) return toast("No progress saved with that code");
+          S = migrate({ ...fresh(), ...snap.data() }); S.saveKey = k; S.updated = Date.now();
+          localStorage.setItem(KEY, JSON.stringify(S)); closeSheet(); location.reload();
+        } catch (e) { toast("Could not reach the backup. Check your connection."); }
+      };
+      $("#no", sh).onclick = closeSheet;
+    }));
+}
+
+// Start sharing last, once every setting above exists.
 connect(window.host);
 }

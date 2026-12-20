@@ -38,3 +38,12 @@ python -m http.server 8765
 ```
 
 Em `localhost` o app usa sempre os arquivos do disco. Use `http://localhost:8765/?remote=1` para testar o download do GitHub Pages.
+
+## Amigos, liga e backup (Firebase, plano gratuito Spark)
+
+- Projeto Firebase `methuselah-358ff`: login anônimo e Firestore. A configuração em `app.js` é pública por natureza; quem protege os dados são as regras em [`firestore.rules`](firestore.rules).
+- `groups/{código do grupo}/league/{id}`: a linha pública de cada pessoa (nome, liga, feed). O código do grupo é o convite e nunca vai para o repositório.
+- `saves/{código de recuperação}`: o progresso inteiro, salvo automaticamente. O código aparece no Perfil e restaura tudo num celular novo.
+- Ninguém consegue listar grupos ou saves: só quem conhece o código acessa.
+- Mudou `firestore.rules`? Cole o arquivo em Firebase console → Firestore Database → Regras → Publicar.
+- Dentro do host.ai, o artifact continua usando o banco do próprio artifact.

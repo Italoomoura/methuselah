@@ -1,0 +1,31 @@
+rules_version = '2';
+// Methuselah security rules. Paste this file into Firebase console > Firestore Database > Rules > Publish.
+//
+// Nothing here can be listed by strangers: both kinds of document sit behind a long random key that only
+// its owners know (the recovery code for a save, the group code for a group of friends). Every request
+// also needs a signed-in (anonymous) user, which the app creates by itself.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Progress backup. The document id is the recovery code shown in the profile (16 characters).
+    // Get or write it if you know the code; listing all saves is never allowed.
+    match /saves/{key} {
+      allow get: if request.auth != null && key.size() >= 16;
+      allow create, update: if request.auth != null && key.size() >= 16
+        && request.resource.data.keys().hasOnly(['json', 'updated'])
+        && request.resource.data.json is string && request.resource.data.json.size() < 900000
+        && request.resource.data.updated is int;
+    }
+
+    // A group of friends. The group id is the invitation code (12+ characters); each row is one person,
+    // stored as a JSON string the app reads with every value clamped and escaped.
+    match /groups/{group}/league/{person} {
+      allow get, list: if request.auth != null && group.size() >= 12;
+      allow create, update: if request.auth != null && group.size() >= 12 && person.size() >= 12
+        && request.resource.data.keys().hasOnly(['p', 'updated'])
+        && request.resource.data.p is string && request.resource.data.p.size() < 200000
+        && request.resource.data.updated is int;
+      allow delete: if request.auth != null && group.size() >= 12;
+    }
+  }
+}
