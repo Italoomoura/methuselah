@@ -1,0 +1,177 @@
+[
+ {
+  "id": "courtly",
+  "name": "Courtly Love",
+  "from": "02-10",
+  "to": "02-17",
+  "col": [
+   "#6d0f20",
+   "#b3263f"
+  ],
+  "piece": "rosebrooch",
+  "who": "ophelia",
+  "intro": "Lady Ophelia declares a week of courtly manners. Woo thy studies with constancy, and a rose shall be thine.",
+  "missions": [
+   {
+    "k": "lessons",
+    "n": 8,
+    "t": "Finish 8 lessons or practices"
+   },
+   {
+    "k": "perfect",
+    "n": 2,
+    "t": "Finish 2 flawless lessons"
+   },
+   {
+    "k": "xp",
+    "n": 150,
+    "t": "Earn 150 XP"
+   },
+   {
+    "k": "days",
+    "n": 4,
+    "t": "Study on 4 different days"
+   }
+  ]
+ },
+ {
+  "id": "bard",
+  "name": "The Bard's Birthday",
+  "from": "04-20",
+  "to": "04-27",
+  "col": [
+   "#1f3d30",
+   "#2f5d4a"
+  ],
+  "piece": "laurel",
+  "who": "bess",
+  "intro": "Bess raises a cup: Master Shakespeare was born this week in 1564. Earn thy laurels, good friend!",
+  "missions": [
+   {
+    "k": "lessons",
+    "n": 8,
+    "t": "Finish 8 lessons or practices"
+   },
+   {
+    "k": "words",
+    "n": 15,
+    "t": "Learn or review 15 words and phrases"
+   },
+   {
+    "k": "xp",
+    "n": 150,
+    "t": "Earn 150 XP"
+   },
+   {
+    "k": "days",
+    "n": 4,
+    "t": "Study on 4 different days"
+   }
+  ]
+ },
+ {
+  "id": "midsummer",
+  "name": "Midsummer Revels",
+  "from": "06-18",
+  "to": "06-25",
+  "col": [
+   "#8a5a12",
+   "#c79328"
+  ],
+  "piece": "flowercrown",
+  "who": "bess",
+  "intro": "The shortest night of the year, and the merriest. Dance through thy lessons and crown thyself with flowers.",
+  "missions": [
+   {
+    "k": "lessons",
+    "n": 10,
+    "t": "Finish 10 lessons or practices"
+   },
+   {
+    "k": "perfect",
+    "n": 3,
+    "t": "Finish 3 flawless lessons"
+   },
+   {
+    "k": "xp",
+    "n": 200,
+    "t": "Earn 200 XP"
+   },
+   {
+    "k": "days",
+    "n": 5,
+    "t": "Study on 5 different days"
+   }
+  ]
+ },
+ {
+  "id": "gothic",
+  "name": "Gothic Night",
+  "from": "10-25",
+  "to": "11-01",
+  "col": [
+   "#14111a",
+   "#5b2340"
+  ],
+  "piece": "batwings",
+  "who": "ophelia",
+  "intro": "The candles gutter, the ravens gather. Lady Ophelia opens her castle for one week of gothic study. Dare ye enter?",
+  "missions": [
+   {
+    "k": "lessons",
+    "n": 10,
+    "t": "Finish 10 lessons or practices"
+   },
+   {
+    "k": "legend",
+    "n": 1,
+    "t": "Win or defend 1 legendary crown"
+   },
+   {
+    "k": "xp",
+    "n": 200,
+    "t": "Earn 200 XP"
+   },
+   {
+    "k": "days",
+    "n": 5,
+    "t": "Study on 5 different days"
+   }
+  ]
+ },
+ {
+  "id": "yule",
+  "name": "Yuletide at the Manor",
+  "from": "12-18",
+  "to": "01-01",
+  "col": [
+   "#1f3d30",
+   "#8a1d2c"
+  ],
+  "piece": "hollycrown",
+  "who": "edgar",
+  "intro": "Edgar has hung the holly and lit the Yule log. Keep thy studies warm through the festive fortnight, and the holly crown is thine.",
+  "missions": [
+   {
+    "k": "lessons",
+    "n": 12,
+    "t": "Finish 12 lessons or practices"
+   },
+   {
+    "k": "perfect",
+    "n": 3,
+    "t": "Finish 3 flawless lessons"
+   },
+   {
+    "k": "xp",
+    "n": 250,
+    "t": "Earn 250 XP"
+   },
+   {
+    "k": "days",
+    "n": 6,
+    "t": "Study on 6 different days"
+   }
+  ]
+ }
+]

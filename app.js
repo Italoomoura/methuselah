@@ -105,30 +105,29 @@ const EGGS = {
 };
 const THEMES = { gaslight: "Gaslight", absinthe: "Absinthe" };
 function applyTheme() { document.documentElement.dataset.theme = S.theme && S.eggs[S.theme === "gaslight" ? 13 : 33] ? S.theme : ""; }
+// Achievements come from content/achievements.json as rules { k, n, track? }. A rule kind this app version does not
+// know is skipped, so new content never breaks an older app (tools/build_content.py lists the known kinds).
+const ACH_RULES = {
+  lessons: () => Object.keys(S.attempts).length,
+  perfect: () => S.events.filter(e => e.t === "perfect" || e.t === "perfeita").length,
+  streak: () => streak(),
+  parts: r => (r.track ? trackParts(r.track) : C.parts.map((_, p) => p)).filter(p => S.tests["p" + p]).length,
+  sections: r => C.tracks.filter(T => !r.track || T.id === r.track).reduce((n, T) => n + T.sections.filter(s => S.tests[secKey(T.id, s.n)]).length, 0),
+  crowns: r => Object.keys(S.legend || {}).filter(p => !r.track || C.parts[p]?.track === r.track).length,
+  methuselah: () => methOpen() ? 1 : 0,
+  eventPieces: () => Object.keys(S.evPieces || {}).length,
+  seasonRun: () => S.methBest || 0,
+  seasons: () => S.methSeasons || 0,
+  words: () => Object.keys(S.cards).length,
+  level: () => levelInfo().L,
+  league: () => S.maxLeague,
+  friends: () => mutualIds().length,
+  wearing: () => Object.keys(AVATAR.clean(S.avatar).eq).length,
+  xp: () => S.xp,
+  owned: () => Object.keys(S.owned || {}).length
+};
 function achList() {
-  const lv = levelInfo().L, st = streak(), nW = Object.keys(S.cards).length, parts = C.parts.filter((_, p) => S.tests["p" + p]).length;
-  const friends = mutualIds().length;
-  return [
-    ["first", "First lesson", "Finish a lesson", Object.keys(S.attempts).length > 0],
-    ["flawless", "Not a scratch", "A lesson with no mistakes", S.events.some(e => e.t === "perfect" || e.t === "perfeita")],
-    ["week", "A week of tea", "A 7-day streak", st >= 7],
-    ["month", "Creature of habit", "A 30-day streak", st >= 30],
-    ["part", "Part complete", "Pass a part test", parts > 0],
-    ["section", "Section complete", "Pass a section test", C.tracks.some(T => T.sections.some(s => S.tests[secKey(T.id, s.n)]))],
-    ["bard", "Bard in training", "Pass a Renaissance part test", trackParts("ren").some(p => S.tests["p" + p])],
-    ["pilgrim", "Canterbury pilgrim", "Pass a Middle English part test", trackParts("med").some(p => S.tests["p" + p])],
-    ["scop", "Mead hall scop", "Pass an Old English part test", trackParts("old").some(p => S.tests["p" + p])],
-    ["legend", "Living legend", "Earn a legendary crown in any part", Object.keys(S.legend || {}).length > 0],
-    ["methuselah", "Methuselah", "Finish every track and enter Methuselah mode", methOpen()],
-    ["festive", "Festive spirit", "Finish every mission of a seasonal event", Object.keys(S.evPieces || {}).length > 0],
-    ["eternal", "Eternal", "Hold the Methuselah league 4 seasons in a row", (S.methBest || 0) >= 4],
-    ["words50", "Fifty words", "50 items in your words", nW >= 50],
-    ["lvl5", "Level 5", "Reach level 5", lv >= 5],
-    ["lvl10", "Level 10", "Reach level 10", lv >= 10],
-    ["knight", "Dubbed", "Reach the Knight league", S.maxLeague >= 1],
-    ["friend", "Good company", "Make a friend: two people who follow each other", friends > 0],
-    ["dressed", "Dressed for dinner", "Wear a piece you earned", Object.keys(AVATAR.clean(S.avatar).eq).length > 0]
-  ];
+  return (C.achievements || []).filter(a => ACH_RULES[a.rule?.k]).map(a => [a.id, a.name, a.desc, ACH_RULES[a.rule.k](a.rule) >= (a.rule.n || 1)]);
 }
 function checkAch() {
   // The first time this version runs, achievements already earned are recorded quietly, so the feed is not flooded.
@@ -269,12 +268,24 @@ function sayWith(v, text, slow) {
 }
 // Recorded audio: every phrase the app can say was pre-recorded with a British voice (Piper, en_GB-cori-high);
 // single words were cut out of carrier sentences and every clip was checked with a speech recogniser.
-// They ship in 16 packs (audio/pack-0.mp3 .. pack-f.mp3, plain mp3 frames back to back); audio/index.json maps { normalised text: [pack, offset, length] }.
+// They ship in 16 packs (audio/pack-<digit>-<hash>.mp3, plain mp3 frames back to back); audio/index.json maps { normalised text: [pack file, offset, length] }.
 // A pack is downloaded the first time one of its clips plays. Live voices are only a fallback.
-let CLIPS = null, player = null;
-fetch("audio/index.json").then(r => r.ok ? r.json() : null).then(j => { CLIPS = j; }).catch(() => {});
+// Pack names carry a hash of their bytes, so a cached pack is always the right one. A pack comes from the app bundle
+// when it is there, else from the audio cache, else from the online copy (then cached for offline use).
+let CLIPS = (window.CONTENT && window.CONTENT.audio) || null, player = null;
 const PACKS = {}, CLIP_URL = {};
-const loadPack = id => PACKS[id] ||= fetch(`audio/pack-${id}.mp3`).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error("pack " + id))).catch(e => { delete PACKS[id]; throw e; });
+async function fetchPack(file) {
+  const CT = window.CONTENT || { local: "", remote: "" }, online = CT.remote + "audio/" + file;
+  try { const r = await fetch(CT.local + "audio/" + file); if (r.ok) return await r.arrayBuffer(); } catch { /* not in the bundle */ }
+  const box = window.caches ? await caches.open("methuselah-audio").catch(() => null) : null;
+  const hit = box && await box.match(online);
+  if (hit) return hit.arrayBuffer();
+  const r = await fetch(online);
+  if (!r.ok) throw new Error("pack " + file);
+  if (box) box.put(online, r.clone()).catch(() => {});
+  return r.arrayBuffer();
+}
+const loadPack = file => PACKS[file] ||= fetchPack(file).catch(e => { delete PACKS[file]; throw e; });
 function playClip(text, slow) {
   const k = norm(text), e = CLIPS && CLIPS[k];
   if (!Array.isArray(e)) return false;
@@ -351,21 +362,19 @@ const I = {
 /* ---------- characters (PNG art; expressions are CSS effects on top) ---------- */
 // Each expression has its own drawing in art/<character>-<expression>.webp; ART maps every expression the app uses
 // to the closest drawing. Missing ones fall back to the neutral PNG with a CSS effect.
-const ART = {
-  edgar: { happy: "edgar-happy", proud: "edgar-proud", excited: "edgar-excited", sad: "edgar-sad", thinking: "edgar-thinking", surprised: "edgar-surprised", sleeping: "edgar-sleeping", angry: "edgar-sad" },
-  ophelia: { happy: "ophelia-happy", proud: "ophelia-happy", excited: "ophelia-excited", surprised: "ophelia-surprised", sad: "ophelia-surprised", thinking: "ophelia-thinking", angry: "ophelia-angry" },
-  quill: { happy: "quill-happy", proud: "quill-excited", excited: "quill-excited", sad: "quill-sad", angry: "quill-sad", thinking: "quill-thinking", surprised: "quill-surprised" },
-  mina: {},
-  bess: { neutral: "bess-happy", happy: "bess-happy", excited: "bess-excited", proud: "bess-proud", angry: "bess-angry", sad: "bess-angry", thinking: "bess-thinking", surprised: "bess-surprised" },
-  wulfric: { neutral: "wulfric-neutral", happy: "wulfric-happy", excited: "wulfric-excited", proud: "wulfric-excited", sad: "wulfric-sad", angry: "wulfric-sad", thinking: "wulfric-thinking", surprised: "wulfric-surprised" } // Middle English and Old English tracks (phase 3)
-};
-const NAMES = { edgar: "Edgar the raven", ophelia: "Lady Ophelia", quill: "Mr. Quill", mina: "Mina", bess: "Bess the tavern keeper", wulfric: "Sir Wulfric" };
+// Characters come from content/course.json: { id: { name, img, art: { expression: file } } }.
+// An image that is not in the app bundle (art added after the app was installed) loads from the online copy.
+const CHARACTERS = C.characters || {};
+const ART = Object.fromEntries(Object.entries(CHARACTERS).map(([id, c]) => [id, c.art || {}]));
+const NAMES = Object.fromEntries(Object.entries(CHARACTERS).map(([id, c]) => [id, c.name]));
+const safeFile = f => String(f || "").replace(/[^a-z0-9._-]/gi, "");
 const charImg = who => e => {
-  const art = ART[who][e];
-  return `<img src="${art ? "art/" + art + ".webp" : who + ".png"}" alt="${NAMES[who]}" class="char ${who} e-${e}${art ? " art" : ""}" draggable="false">${e === "sleeping" && !art ? '<span class="zz">z<b>Z</b></span>' : ""}`;
+  const c = CHARACTERS[who] || CHARACTERS.edgar, art = safeFile(c.art?.[e]), src = art ? "art/" + art + ".webp" : safeFile(c.img);
+  const online = esc((window.CONTENT?.remote || "") + src);
+  return `<img src="${esc(src)}" data-online="${online}" alt="${esc(c.name)}" class="char ${esc(who)} e-${esc(e)}${art ? " art" : ""}" draggable="false">${e === "sleeping" && !art ? '<span class="zz">z<b>Z</b></span>' : ""}`;
 };
-const edgar = charImg("edgar"), ophelia = charImg("ophelia"), quill = charImg("quill"), mina = charImg("mina"), bess = charImg("bess"), wulfric = charImg("wulfric");
-const CHARS = { edgar, ophelia, quill, mina, bess, wulfric };
+document.addEventListener("error", e => { const t = e.target; if (t.tagName === "IMG" && t.dataset.online && t.src !== t.dataset.online) t.src = t.dataset.online; }, true);
+const CHARS = new Proxy({}, { get: (_, who) => charImg(CHARACTERS[who] ? who : "edgar") });
 const ch = (who, e = "neutral", fx = "") => `<div class="ch ${fx ? "fx-" + fx : ""}">${CHARS[who](e)}</div>`;
 
 /* ---------- confetti ---------- */
@@ -1284,6 +1293,14 @@ function viewProfile() {
 }
 
 /* ---------- start ---------- */
+// New content was downloaded in the background (boot.js). Outside a lesson, offer to load it now; otherwise it loads next launch.
+window.addEventListener("methuselah-content", () => {
+  if (L || $(".sheet")) return;
+  sheet(`<div style="text-align:center">${ch("edgar", "excited", "bounce").replace('class="ch', 'style="width:110px;margin:0 auto" class="ch')}<h2>New things have arrived</h2>
+    <p>Fresh lessons, pieces or events are ready. Reload to see them now, or they appear the next time you open the app.</p>
+    <div class="row"><button class="btn wide" id="ok">Reload now</button><button class="btn ghost" id="later">Later</button></div></div>`,
+    sh => { $("#ok", sh).onclick = () => { save(); location.reload(); }; $("#later", sh).onclick = closeSheet; });
+});
 if (location.hostname === "localhost") window.__dbg = { get L() { return L; }, get S() { return S; }, spokenTexts, connect, render, save, levelUp, finishLesson, buildTask, RECIPES, startLesson, openNode }; // local testing only
 render();
 if ("serviceWorker" in navigator && !inFrame && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});

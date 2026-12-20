@@ -1,0 +1,175 @@
+[
+ {
+  "id": "first",
+  "name": "First lesson",
+  "desc": "Finish a lesson",
+  "rule": {
+   "k": "lessons",
+   "n": 1
+  }
+ },
+ {
+  "id": "flawless",
+  "name": "Not a scratch",
+  "desc": "A lesson with no mistakes",
+  "rule": {
+   "k": "perfect",
+   "n": 1
+  }
+ },
+ {
+  "id": "week",
+  "name": "A week of tea",
+  "desc": "A 7-day streak",
+  "rule": {
+   "k": "streak",
+   "n": 7
+  }
+ },
+ {
+  "id": "month",
+  "name": "Creature of habit",
+  "desc": "A 30-day streak",
+  "rule": {
+   "k": "streak",
+   "n": 30
+  }
+ },
+ {
+  "id": "part",
+  "name": "Part complete",
+  "desc": "Pass a part test",
+  "rule": {
+   "k": "parts",
+   "n": 1
+  }
+ },
+ {
+  "id": "section",
+  "name": "Section complete",
+  "desc": "Pass a section test",
+  "rule": {
+   "k": "sections",
+   "n": 1
+  }
+ },
+ {
+  "id": "bard",
+  "name": "Bard in training",
+  "desc": "Pass a Renaissance part test",
+  "rule": {
+   "k": "parts",
+   "n": 1,
+   "track": "ren"
+  }
+ },
+ {
+  "id": "pilgrim",
+  "name": "Canterbury pilgrim",
+  "desc": "Pass a Middle English part test",
+  "rule": {
+   "k": "parts",
+   "n": 1,
+   "track": "med"
+  }
+ },
+ {
+  "id": "scop",
+  "name": "Mead hall scop",
+  "desc": "Pass an Old English part test",
+  "rule": {
+   "k": "parts",
+   "n": 1,
+   "track": "old"
+  }
+ },
+ {
+  "id": "legend",
+  "name": "Living legend",
+  "desc": "Earn a legendary crown in any part",
+  "rule": {
+   "k": "crowns",
+   "n": 1
+  }
+ },
+ {
+  "id": "methuselah",
+  "name": "Methuselah",
+  "desc": "Finish every track and enter Methuselah mode",
+  "rule": {
+   "k": "methuselah"
+  }
+ },
+ {
+  "id": "festive",
+  "name": "Festive spirit",
+  "desc": "Finish every mission of a seasonal event",
+  "rule": {
+   "k": "eventPieces",
+   "n": 1
+  }
+ },
+ {
+  "id": "eternal",
+  "name": "Eternal",
+  "desc": "Hold the Methuselah league 4 seasons in a row",
+  "rule": {
+   "k": "seasonRun",
+   "n": 4
+  }
+ },
+ {
+  "id": "words50",
+  "name": "Fifty words",
+  "desc": "50 items in your words",
+  "rule": {
+   "k": "words",
+   "n": 50
+  }
+ },
+ {
+  "id": "lvl5",
+  "name": "Level 5",
+  "desc": "Reach level 5",
+  "rule": {
+   "k": "level",
+   "n": 5
+  }
+ },
+ {
+  "id": "lvl10",
+  "name": "Level 10",
+  "desc": "Reach level 10",
+  "rule": {
+   "k": "level",
+   "n": 10
+  }
+ },
+ {
+  "id": "knight",
+  "name": "Dubbed",
+  "desc": "Reach the Knight league",
+  "rule": {
+   "k": "league",
+   "n": 1
+  }
+ },
+ {
+  "id": "friend",
+  "name": "Good company",
+  "desc": "Make a friend: two people who follow each other",
+  "rule": {
+   "k": "friends",
+   "n": 1
+  }
+ },
+ {
+  "id": "dressed",
+  "name": "Dressed for dinner",
+  "desc": "Wear a piece you earned",
+  "rule": {
+   "k": "wearing",
+   "n": 1
+  }
+ }
+]
