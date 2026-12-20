@@ -56,3 +56,9 @@ Em `localhost` o app usa sempre os arquivos do disco. Use `http://localhost:8765
 - A assinatura usa a chave em `../Methuselah-keys` (nunca no repositório), copiada nos segredos `ANDROID_KEYSTORE_B64` e `ANDROID_KEYSTORE_PASS`. **Se a chave se perder, nenhuma atualização instala por cima** — faça backup da pasta.
 - Arquivos: `package.json` e `capacitor.config.json` (projeto), `tools/build_www.py` (o que vai dentro do app), `assets/` (ícone e splash), `.github/workflows/android.yml` (build).
 - No app: reconhecimento de voz do próprio celular, lembrete às 19h nos dias sem estudo (desliga no Perfil), botão Voltar do Android e o compartilhar do Android para convites.
+
+## Mover o progresso (código de progresso)
+
+- Perfil → **Move your progress → Copy progress code** gera uma linha `METHUSELAH1:...` com todo o progresso de estudo (XP, lições, palavras, sequência, coroas, peças, configurações) compactado.
+- No outro lugar: **Paste a progress code** no Perfil, ou **I already have a progress code** na primeira tela de quem acabou de instalar.
+- Funciona no artifact do host.ai, no site e no app, sem servidor. Amigos, grupo, presentes e o código de recuperação não vão junto: pertencem a cada lugar.
