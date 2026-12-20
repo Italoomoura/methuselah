@@ -1,0 +1,60 @@
+# Opens a released APK in an Android emulator and keeps the system log and a screenshot,
+# to see why the app does not start without needing a phone or Android Studio.
+# Actions tab > Android smoke test > Run workflow (tag: android-N, empty for the latest release).
+name: Android smoke test
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, e.g. android-7 (empty = latest)"
+        required: false
+        default: ""
+      api:
+        description: "Android API level"
+        required: false
+        default: "34"
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Download the APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -n "${{ inputs.tag }}" ]; then gh release download "${{ inputs.tag }}" -R "${{ github.repository }}" -p methuselah.apk
+          else gh release download -R "${{ github.repository }}" -p methuselah.apk; fi
+          ls -la methuselah.apk
+
+      - name: Run in the emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ inputs.api }}
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb install -r methuselah.apk
+            adb logcat -c
+            adb shell monkey -p io.github.italoomoura.methuselah -c android.intent.category.LAUNCHER 1
+            sleep 40
+            adb exec-out screencap -p > screen.png
+            adb shell pidof io.github.italoomoura.methuselah && echo "APP RUNNING" || echo "APP NOT RUNNING"
+            adb logcat -d > logcat.txt
+            grep -E "FATAL|AndroidRuntime|Capacitor|CapacitorUpdater|Capgo|chromium|Console|io.github.italoomoura" logcat.txt | tail -150 || true
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: smoke-result
+          path: |
+            screen.png
+            logcat.txt
