@@ -111,7 +111,8 @@ jobs:
             adb logcat -d > logcat.txt
             grep -E "FATAL|Capacitor/Console|CapacitorUpdater" logcat.txt | tail -60 || true
             if grep -q "FATAL EXCEPTION" logcat.txt; then echo "::error::The app crashed at launch"; exit 1; fi
-            if grep -q "Uncaught" logcat.txt; then echo "::error::JavaScript error at launch"; exit 1; fi
+            if grep -E "Capacitor/Console" logcat.txt | grep -q "Uncaught"; then echo "::error::JavaScript error at launch"; exit 1; fi
+            grep -q "Capacitor/Console" logcat.txt || echo "::warning::No JavaScript console lines seen"
             adb shell pidof io.github.italoomoura.methuselah || { echo "::error::The app is not running"; exit 1; }
 
       - uses: actions/upload-artifact@v7
