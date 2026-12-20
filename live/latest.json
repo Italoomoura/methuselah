@@ -1,13 +1,13 @@
 {
- "version": "1.11.0",
- "serial": 11,
+ "version": "1.12.0",
+ "serial": 12,
  "minNative": 7,
  "url": "https://italoomoura.github.io/methuselah/live/latest.json",
  "files": [
   {
    "file_name": "app.js",
-   "file_hash": "67dbe228254f8118a1a350fef53db92cd748808efe45bdac01293ba09e9c2bd9",
-   "download_url": "https://italoomoura.github.io/methuselah/app.js?v=67dbe228254f"
+   "file_hash": "ece8236694f639e6a7be3c759398a0e4f1595850e2f72dc9d0b4419803833558",
+   "download_url": "https://italoomoura.github.io/methuselah/app.js?v=ece8236694f6"
   },
   {
    "file_name": "art/bess-angry.webp",
@@ -305,11 +305,6 @@
    "download_url": "https://italoomoura.github.io/methuselah/edgar.png?v=c5685b9260d5"
   },
   {
-   "file_name": "icon.svg",
-   "file_hash": "3256eb8fd0a740ab2d63c4cbff7c2bad79c4c91ee037eea60232cd248d5ef16f",
-   "download_url": "https://italoomoura.github.io/methuselah/icon.svg?v=3256eb8fd0a7"
-  },
-  {
    "file_name": "icons/apple-touch-icon.png",
    "file_hash": "e773ea7467ff52129e5b852a97ad9ffd0a68939af51266bbcfc762db4e4ea57b",
    "download_url": "https://italoomoura.github.io/methuselah/icons/apple-touch-icon.png?v=e773ea7467ff"
@@ -336,8 +331,8 @@
   },
   {
    "file_name": "index.html",
-   "file_hash": "f6c8fd79efb72d0cae23ec84ff5606ec1461cc7d2806a8d4aeaf067a4b56014d",
-   "download_url": "https://italoomoura.github.io/methuselah/index.html?v=f6c8fd79efb7"
+   "file_hash": "2423072914d0172697238e6063c3dccd5b5176c8bfd67de2225332fe9e68b703",
+   "download_url": "https://italoomoura.github.io/methuselah/index.html?v=2423072914d0"
   },
   {
    "file_name": "manifest.webmanifest",

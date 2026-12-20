@@ -67,7 +67,8 @@ async function pushDb() {
   try {
     await dbDoc.set(JSON.parse(JSON.stringify(S)));
     if (leagueCol && uid && S.onboarded) await leagueCol.doc(uid).set(publicProfile());
-  } catch (e) { console.warn("db", e); }
+    if (owned && S.onboarded) await pushPerson();
+  } catch {}
   writing = false;
   if (dirty) { dirty = false; pushDb(); }
 }
@@ -248,7 +249,7 @@ const nodeDone = n => n.k === "b" ? bubbleDone(n.p, n.b) : n.k === "test" ? !!S.
 const curIndex = t => { const N = t ? NODES_BY[t] : nodes(); const i = N.findIndex(n => !nodeDone(n)); return i < 0 ? N.length : i; };
 
 /* ---------- audio ---------- */
-let voice = null, anyEn = null, tts = null, dict = null;
+let voice = null, anyEn = null;
 // Inside the Android app (Capacitor) the WebView has no working speech recognition, so the phone's own recogniser
 // is used through the speech-recognition plugin, wrapped to look like the browser's SpeechRecognition.
 const NATIVE = !!window.Capacitor?.isNativePlatform?.(), NP = (NATIVE && window.Capacitor.Plugins) || {};
@@ -269,7 +270,7 @@ class NativeSR {
 }
 const SR = NP.SpeechRecognition ? NativeSR : window.SpeechRecognition || window.webkitSpeechRecognition;
 let inFrame = true; try { inFrame = window.top !== window; } catch {}
-// Only ever speak with an English voice: a British one first, then host's voice, then any English voice.
+// Only ever speak with an English voice: a British one first, then any English voice.
 // Never fall back to the device's default voice, which may be Portuguese.
 function pickVoice() {
   const vs = window.speechSynthesis?.getVoices() || [];
@@ -338,11 +339,10 @@ function speak(text, slow) {
 function liveSpeak(text, slow) {
   if (window.speechSynthesis && !voice) pickVoice();
   if (voice) return sayWith(voice, text, slow);
-  if (tts) { tts.speak(text, { language: "en", rate: slow ? 0.7 : 1 }).catch(() => anyEn && sayWith(anyEn, text, slow)); return; }
   if (anyEn) return sayWith(anyEn, text, slow);
   if (!speak.warned) { speak.warned = 1; toast("No English voice is installed on this device. Add an English (UK) voice in your system's speech settings."); }
 }
-const canSpeak = () => !!dict || (!!SR && !inFrame);
+const canSpeak = () => !!SR && !inFrame;
 const micOk = () => canSpeak() && !(S.speakOffUntil > Date.now());
 
 /* ---------- icons ---------- */
@@ -818,13 +818,9 @@ document.addEventListener("keydown", e => {
 });
 
 /* ---------- speech recognition ---------- */
-let rec = null, onP = null, onF = null, onE = null, dictText = "";
+let rec = null, onP = null, onF = null, onE = null;
 function listenStart(partial, final, end) {
-  onP = partial; onF = final; onE = end; dictText = "";
-  if (dict) {
-    dict.start().catch(e => { toast(e?.code === "not_granted" ? "Microphone refused: speaking exercises are turned off." : "Could not listen just now."); if (e?.code === "not_granted") dict = null; onE && onE(); });
-    return;
-  }
+  onP = partial; onF = final; onE = end;
   if (SR) {
     rec = new SR(); rec.lang = "en-GB"; rec.interimResults = true; rec.maxAlternatives = 3;
     let best = "";
@@ -834,7 +830,7 @@ function listenStart(partial, final, end) {
     try { rec.start(); } catch { onE && onE(); }
   }
 }
-function listenStop() { if (dict) dict.stop().then(() => { const f = onF; onF = null; f && f(dictText.trim()); }).catch(() => {}); else rec?.stop(); }
+function listenStop() { rec?.stop(); }
 
 /* ---------- end of lesson ---------- */
 function finishLesson() {
@@ -976,7 +972,7 @@ function viewLeague() {
     <p>${Lg.up ? (mine >= Lg.up ? "Goal reached: you move up on Sunday!" : `${Lg.up - mine} XP to move up.`) : "Top league: earn 120 XP to stay."} ${Lg.stay ? `Minimum to stay: ${Lg.stay} XP.` : "Nobody drops out of this league."} The season closes on Sunday (${daysLeftInWeek()} day${daysLeftInWeek() === 1 ? "" : "s"} left).</p></div></div>
     ${S.league === C.leagues.length - 1 ? `<div class="wotd"><div class="grow"><b style="font-size:18px">Endless seasons</b><small>Seasons in a row: ${S.methRun || 0} · Best run: ${S.methBest || 0} · Trophies: ${S.methSeasons || 0}</small></div><span style="color:var(--coin)">${I.trophy}</span></div>` : ""}
     <h2 class="sec">This week's ranking</h2><div class="rank">${people.map((p, i) => `<div class="rrow av ${p.me ? "me" : ""}"><b>${i + 1}</b>${AVATAR.svg(p.avatar, 44, "")}<div><b>${esc(p.name || "Anonymous")}${p.me ? " (you)" : ""}</b><small>${esc(C.leagues[p.league]?.name || "")} · level ${+p.level || 1} · ${+p.streak || 0}-day streak</small></div><b>${+p.weekXP || 0} XP</b></div>`).join("")}</div>
-    <p class="note" style="margin-top:12px">${leagueCol ? "Every friend who opens the app joins this ranking. Promotion goes by XP goal, not by position." : "The ranking with friends appears when the app runs inside host with the shared database. Here it only shows you."}</p>`);
+    <p class="note" style="margin-top:12px">${leagueCol ? "Every friend who opens the app joins this ranking. Promotion goes by XP goal, not by position." : "The ranking with friends appears when you are online. Here it only shows you."}</p>`);
 }
 
 /* ---------- Seasonal events ---------- */
@@ -1193,11 +1189,13 @@ function onOthers() {
   }
   if (checkAch().length) changed = true;
   if (changed) save();
-  if (pendingInvite && others.length && S.onboarded) { const code = pendingInvite; const o = visibleOthers().find(x => clip(x.code, 6).toUpperCase() === code); if (o && !bgWait) { pendingInvite = ""; tab = "friends"; render(); return personSheet(o.id); } }
+  if (changed) syncFriends();
+  takeInvite();
   if (!L && !$("#sheet") && (tab === "leagues" || tab === "friends" || changed)) bgRender();
 }
 function follow(id, on) {
-  if (on) S.following[id] = Date.now(); else delete S.following[id];
+  if (on) { S.following[id] = Date.now(); knock(id); } else delete S.following[id];
+  syncFriends();
   const got = checkAch(); save(); render(); if (got.length) toast("Achievement: " + got.join(", "));
 }
 function gift(id) {
@@ -1254,8 +1252,8 @@ function viewFriends() {
   const feed = buildFeed();
   shell(`<div class="vhead"><h1>Friends</h1></div>
     ${!S.avatarSet ? `<div class="wotd avprompt">${AVATAR.svg(S.avatar, 56, "")}<div class="grow"><b>Make your portrait</b><small>Friends see it beside your name.</small></div><button class="btn" id="mkAv">Make it</button></div>` : ""}
-    <div class="addf"><label for="fq"><b>Add a friend</b></label><div class="search"><input id="fq" placeholder="Username or invite code" value="${esc(fq)}" autocomplete="off"></div><div id="fres" class="rank"></div>
-    <p class="note">Your invite code: <b class="code">${esc(S.code)}</b> <button class="link" id="copyInv">Copy invite</button></p></div>
+    <div class="addf"><label for="fq"><b>Add a friend</b></label><div class="search"><input id="fq" placeholder="Friend code or name" value="${esc(fq)}" autocomplete="off"></div><div id="fres" class="rank"></div>
+    <p class="note">Your friend code: <b class="code">${esc(S.code)}</b> <button class="link" id="copyInv">Send invite</button></p></div>
     ${cloudOn() ? groupCard() : leagueCol ? "" : `<p class="note">Friends appear when you are online. Here you only see yourself.</p>`}
     ${gifts.length ? `<div class="rank" style="margin-top:12px">${gifts.map(g => `<div class="giftin">${I.gift}<span><b>${esc(g.name || "A friend")}</b> sent you ${num(g.v)} sovereigns · ${ago(g.at)}</span></div>`).join("")}</div>` : ""}
     <h2 class="sec">Friends ${mutual.length ? `(${mutual.length})` : ""}</h2>
@@ -1273,15 +1271,18 @@ function viewFriends() {
     const q = fq.trim().toLowerCase();
     if (!q) return res.innerHTML = "";
     const hits = vis.filter(o => clip(o.name).toLowerCase().includes(q) || clip(o.code, 6).toLowerCase() === q).slice(0, 6);
-    res.innerHTML = hits.length ? hits.map(o => personRow(o, iFollow(o.id) ? `<small class="note">following</small>` : `<button class="btn sm" data-follow="${esc(o.id)}">Follow</button>`)).join("") : `<p class="note">${leagueCol ? "Nobody by that name or code yet. Friends appear once they open the app." : (cloudOn() && fb ? "Join or start a group first: you can find friends only inside your group." : "No shared database here.")}</p>`;
+    const asCode = /^[a-z0-9]{6}$/.test(q) && !hits.some(o => clip(o.code, 6).toLowerCase() === q) ? q.toUpperCase() : "";
+    res.innerHTML = hits.map(o => personRow(o, iFollow(o.id) ? `<small class="note">friend</small>` : `<button class="btn sm" data-follow="${esc(o.id)}">Add friend</button>`)).join("")
+      + (asCode ? `<div class="frow"><span class="fwho"><span><b class="code">${esc(asCode)}</b><small>Friend code</small></span></span><button class="btn sm" id="byCode">Add friend</button></div>` : "")
+      + (!hits.length && !asCode ? `<p class="note">${fb ? "Type your friend's 6-character code to add them." : "Friends appear when you are online."}</p>` : "");
+    $("#byCode", res) && ($("#byCode", res).onclick = () => addByCode(asCode));
     bindRows(res);
   };
   $("#fq").oninput = e => { fq = e.target.value; search(); };
   search();
   $("#copyInv").onclick = () => {
     const web = "https://italoomoura.github.io/methuselah/";
-    const link = S.group ? ` ${web}#join=${S.group}&add=${S.code}` : !inFrame && !NATIVE && /^https?:/.test(location.protocol) ? ` ${location.origin}${location.pathname}#add=${S.code}` : "";
-    const text = `Join me on Methuselah, and learn Victorian English!${S.group ? ` Our group code is ${fmtCode(S.group)} and my` : " My"} invite code is ${S.code}.${link}`;
+    const text = `Join me on Methuselah and learn Victorian English! My friend code is ${S.code}. ${web}#add=${S.code}`;
     if (NP.Share) return NP.Share.share({ title: "Methuselah", text, dialogTitle: "Invite a friend" }).catch(() => {});
     navigator.clipboard?.writeText(text).then(() => toast("Invite copied"), () => toast("Could not copy here"));
   };
@@ -1293,7 +1294,7 @@ function viewFriends() {
   bindRows($("#main"));
 }
 function bindRows(root) {
-  $$("[data-follow]", root).forEach(b => b.onclick = () => { fq = ""; follow(b.dataset.follow, true); toast("Following"); });
+  $$("[data-follow]", root).forEach(b => b.onclick = () => { fq = ""; follow(b.dataset.follow, true); toast("Friend added"); });
   $$("[data-person]", root).forEach(b => b.onclick = () => personSheet(b.dataset.person));
 }
 function personSheet(id) {
@@ -1341,7 +1342,7 @@ function viewProfile() {
     ${S.eggs[13] || S.eggs[33] ? `<p style="margin:12px 0 6px">Colour theme</p><div class="seg"><button data-th="" aria-pressed="${!S.theme}">Classic</button>${[[13, "gaslight"], [33, "absinthe"]].filter(([l]) => S.eggs[l]).map(([, id]) => `<button data-th="${id}" aria-pressed="${S.theme === id}">${THEMES[id]}</button>`).join("")}</div>` : ""}
     ${S.eggs[21] ? `<label class="check"><input type="checkbox" id="caw" ${S.caw ? "checked" : ""}> Edgar's call when a lesson ends</label>` : ""}
     <p class="note" id="verLine">Version: content ${esc(window.CONTENT?.version ?? "?")}</p>
-    <p class="note">Speaking: ${canSpeak() ? (micOk() ? "speech recognition on" : "paused for 15 min (Can't speak now)") : "not available in this browser; speaking exercises become listening"}. Voice: ${CLIPS ? "recorded British voice" : esc(voice ? voice.name : tts ? "host voice (English)" : anyEn ? anyEn.name : "no English voice found")}.</p>
+    <p class="note">Speaking: ${canSpeak() ? (micOk() ? "speech recognition on" : "paused for 15 min (Can't speak now)") : "not available in this browser; speaking exercises become listening"}. Voice: ${CLIPS ? "recorded British voice" : esc(voice ? voice.name : anyEn ? anyEn.name : "no English voice found")}.</p>
     ${installCard()}
     ${backupCard()}
     <div class="row" style="display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 30px"><button class="btn ghost" id="replace">Retake placement test</button><button class="btn bad" id="reset">Erase progress</button></div>`);
@@ -1371,31 +1372,15 @@ window.addEventListener("methuselah-content", () => {
     <div class="row"><button class="btn wide" id="ok">Reload now</button><button class="btn ghost" id="later">Later</button></div></div>`,
     sh => { $("#ok", sh).onclick = () => { save(); location.reload(); }; $("#later", sh).onclick = closeSheet; });
 });
-if (location.hostname === "localhost") window.__dbg = { get L() { return L; }, get S() { return S; }, spokenTexts, connect, render, bgRender, save, levelUp, finishLesson, buildTask, RECIPES, startLesson, openNode }; // local testing only
+if (location.hostname === "localhost") window.__dbg = { get L() { return L; }, get S() { return S; }, spokenTexts, render, bgRender, save, levelUp, finishLesson, buildTask, RECIPES, startLesson, openNode }; // local testing only
 render();
 if ("serviceWorker" in navigator && !inFrame && !NATIVE && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
-async function connect(cl) {
-  if (!cl?.use) return cloudStart();
-  const host = cl;
-  host.use("dictation").then(d => { if (!d) return; dict = d; d.onFinal(({ text }) => { dictText += " " + text; }); d.onPartial(({ text }) => onP && onP((dictText + " " + text).trim())); d.onState(({ state }) => { if (state === "idle" && onF) { const f = onF; onF = null; f(dictText.trim()); } }); }).catch(() => {});
-  host.use("tts").then(t => { tts = t; }).catch(() => {});
-  try {
-    const [db, user] = await Promise.all([host.use("db"), host.use("user")]);
-    if (!db || !user) return;
-    uid = await user.id(); if (!uid) return;
-    dbDoc = db.doc(`data/users/${uid}/state`);
-    leagueCol = db.collection("league");
-    const snap = await dbDoc.get();
-    if (snap.exists) { const d = snap.data(); if ((d.updated || 0) > (S.updated || 0)) { S = migrate({ ...fresh(), ...JSON.parse(JSON.stringify(d)) }); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} bgRender(); } }
-    if (S.onboarded) pushDb(); // also publishes the profile fields friends read
-    leagueCol.onSnapshot(q => { others = q.docs.map(d => ({ id: d.id, ...d.data() })); onOthers(); });
-  } catch (e) { console.warn(e); }
-}
 
 /* ---------- cloud: Firebase, free Spark plan ---------- */
-// Outside host the shared data lives in Firestore (rules in firestore.rules):
+// The shared data lives in Firestore (rules in firestore.rules):
 //   saves/{saveKey}               your whole progress as JSON: the backup. saveKey is the recovery code in the profile.
 //   groups/{group}/league/{pid}   your public row (name, league, feed...) inside your group of friends.
+//   people/{pid}                  the same row, read by the friends who follow you; codes/{code} finds a pid by friend code.
 // The group code is the invitation: it is never stored in the repo, and nobody can list groups or saves.
 // pid is a random id of your own, kept in the backup, so a restored phone keeps the same friends.
 // The config below is public by design (it names the project); the rules are what protect the data.
@@ -1413,17 +1398,17 @@ var CODE_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 const rndCode = n => Array.from(crypto.getRandomValues(new Uint8Array(n)), b => CODE_ABC[b % 32]).join("");
 function groupCode(raw) { const c = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return c.length >= 12 && c.length <= 20 && [...c].every(x => CODE_ABC.includes(x)) ? c : ""; }
 function fmtCode(c) { return String(c || "").replace(/(.{4})(?=.)/g, "$1-"); }
-var fb = null, cloudErr = "", groupUnsub = null;
-function cloudOn() { return !!(FIREBASE && FIREBASE.apiKey) && !window.host?.use; }
+var fb = null, cloudErr = "", groupUnsub = null, owned = false, groupRows = [], friendRows = {}, friendSubs = {};
+function cloudOn() { return !!(FIREBASE && FIREBASE.apiKey); }
 async function cloudStart() {
   if (!cloudOn()) return;
   try {
     const [appM, authM, fs] = await Promise.all(["firebase-app", "firebase-auth", "firebase-firestore"].map(m => import(FB_SDK + m + ".js")));
     const app = appM.initializeApp(FIREBASE), auth = authM.getAuth(app);
     const user = await new Promise(ok => { const off = authM.onAuthStateChanged(auth, u => { off(); ok(u); }); });
-    if (!user) await authM.signInAnonymously(auth);
-    fb = { fs, db: fs.getFirestore(app) };
-  } catch (e) { cloudErr = "offline"; console.warn("cloud", e); return; }
+    const me = user || (await authM.signInAnonymously(auth)).user;
+    fb = { fs, db: fs.getFirestore(app), uid: me.uid };
+  } catch { cloudErr = "offline"; return; }
   if (!S.pid) S.pid = rndCode(16);
   if (!S.saveKey) S.saveKey = rndCode(16);
   const pendingGroup = groupCode((location.hash.match(/[#&]join=([A-Z0-9-]{12,24})/i) || [])[1] || "");
@@ -1433,11 +1418,12 @@ async function cloudStart() {
   try {
     const snap = await dbDoc.get();
     if (snap.exists) { const d = snap.data(); if ((d.updated || 0) > (S.updated || 0)) { S = migrate({ ...fresh(), ...d }); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} bgRender(); } }
-  } catch (e) { console.warn("cloud save", e); }
+  } catch {}
   joinGroup(S.group);
   save();
+  claimMe();
 }
-// Firestore documents shaped like the host database the app was written for: get() and set().
+// A save document with get() and set().
 function saveDoc(key) {
   const ref = fb.fs.doc(fb.db, "saves", key);
   return {
@@ -1447,15 +1433,80 @@ function saveDoc(key) {
 }
 function joinGroup(g) {
   if (groupUnsub) { groupUnsub(); groupUnsub = null; }
-  others = []; leagueCol = null;
-  if (!fb || !g) { bgRender(); return; }
+  groupRows = []; leagueCol = null; mergeOthers();
+  if (!fb || !g) return;
   const col = fb.fs.collection(fb.db, "groups", g, "league");
   leagueCol = { doc: id => ({ set: o => fb.fs.setDoc(fb.fs.doc(col, id), { p: JSON.stringify(o), updated: Date.now() }) }) };
   groupUnsub = fb.fs.onSnapshot(col, q => {
-    others = q.docs.map(d => { try { return { id: d.id, ...JSON.parse(d.data().p) }; } catch { return null; } }).filter(o => o && typeof o === "object");
-    onOthers();
-  }, e => { console.warn("group", e); cloudErr = "group"; });
+    groupRows = q.docs.map(d => { try { return { ...JSON.parse(d.data().p), id: d.id }; } catch { return null; } }).filter(o => o && typeof o === "object");
+    mergeOthers();
+  }, () => { cloudErr = "group"; });
   if (S.onboarded) pushDb();
+}
+/* ---------- friends by code (no group needed) ---------- */
+// This device proves it owns pid with the recovery code, then publishes its friend code and listens for knocks.
+async function claimMe() {
+  const { fs, db } = fb, me = S.pid;
+  try { await fs.setDoc(fs.doc(db, "secrets", me), { k: S.saveKey }); } catch {} // only succeeds the first time
+  try { await fs.setDoc(fs.doc(db, "owners", me, "uids", fb.uid), { k: S.saveKey }); } catch { return; }
+  owned = true;
+  for (let i = 0; i < 3; i++) {
+    const ref = fs.doc(db, "codes", S.code);
+    try { await fs.setDoc(ref, { pid: me }); break; } catch {}
+    let taken = false;
+    try { const c = await fs.getDoc(ref); taken = c.exists() && c.data().pid !== me; } catch {}
+    if (!taken) break;
+    S.code = rndCode(6); save(); // two people drew the same code: draw again
+  }
+  fs.onSnapshot(fs.collection(db, "people", me, "knocks"), q => {
+    let added = 0;
+    for (const d of q.docs) {
+      const from = d.id, at = num(d.data().at);
+      if (from !== me && !S.blocked[from] && !(num(S.removed[from]) > at) && !S.following[from]) { S.following[from] = Date.now(); added++; }
+      fs.deleteDoc(d.ref).catch(() => {});
+    }
+    if (added) { save(); syncFriends(); toast(added === 1 ? "Someone added you as a friend" : `${added} people added you as a friend`); }
+  }, () => {});
+  syncFriends();
+  if (S.onboarded) pushPerson().catch(() => {});
+  takeInvite();
+}
+function pushPerson() { return fb.fs.setDoc(fb.fs.doc(fb.db, "people", S.pid), { p: JSON.stringify(publicProfile()), updated: Date.now() }); }
+// One live row per person I follow, merged with the group's rows.
+function syncFriends() {
+  if (!fb) return;
+  const want = new Set(Object.keys(S.following).filter(id => id !== S.pid && !S.blocked[id] && /^[A-Z0-9]{12,20}$/.test(id)));
+  for (const id in friendSubs) if (!want.has(id)) { friendSubs[id](); delete friendSubs[id]; delete friendRows[id]; }
+  for (const id of want) if (!friendSubs[id]) friendSubs[id] = fb.fs.onSnapshot(fb.fs.doc(fb.db, "people", id), d => {
+    let o = null; try { o = d.exists() ? JSON.parse(d.data().p) : null; } catch {}
+    if (o && typeof o === "object") friendRows[id] = { ...o, id }; else delete friendRows[id];
+    mergeOthers();
+  }, () => {});
+}
+function mergeOthers() {
+  const m = new Map(groupRows.map(o => [o.id, o]));
+  for (const o of Object.values(friendRows)) { const g = m.get(o.id); if (!g || num(o.updated) >= num(g.updated)) m.set(o.id, o); }
+  others = [...m.values()];
+  onOthers();
+}
+function knock(id) { if (fb && owned) fb.fs.setDoc(fb.fs.doc(fb.db, "people", id, "knocks", S.pid), { at: Date.now() }).catch(() => {}); }
+async function addByCode(raw) {
+  const code = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (code.length !== 6) return toast("A friend code has 6 letters and numbers");
+  if (code === S.code) return toast("That is your own code");
+  if (!fb || !owned) return toast("Connect to the internet to add friends");
+  let id = "";
+  try { const d = await fb.fs.getDoc(fb.fs.doc(fb.db, "codes", code)); id = d.exists() ? String(d.data().pid || "") : ""; } catch { return toast("Could not look that up just now"); }
+  if (!/^[A-Z0-9]{12,20}$/.test(id)) return toast("Nobody has that code yet");
+  if (id === S.pid) return toast("That is your own code");
+  if (S.blocked[id]) return toast("You blocked this person: unblock them first");
+  delete S.removed[id]; S.following[id] = Date.now(); knock(id);
+  fq = ""; save(); syncFriends(); tab = "friends"; render(); toast("Friend added");
+}
+// An invite link (#add=CODE) adds the friend once you are set up.
+function takeInvite() {
+  if (!pendingInvite || !owned || !S.onboarded) return;
+  const c = pendingInvite; pendingInvite = ""; addByCode(c);
 }
 function setGroup(g) {
   if (S.group === g) return;
@@ -1464,7 +1515,7 @@ function setGroup(g) {
 }
 function groupCard() {
   if (!fb) return `<p class="note">${cloudErr === "offline" ? "You are offline: friends appear when you connect again." : "Connecting to your friends..."}</p>`;
-  if (!S.group) return `<div class="wotd groupcard"><div class="grow"><b style="font-size:18px">Your group of friends</b><small>Friends, leagues and news are shared inside a private group. Start one and send the code to your friends, or join theirs.</small>
+  if (!S.group) return `<div class="wotd groupcard"><div class="grow"><b style="font-size:18px">Groups</b><small>Friends no longer need a group: add them with their friend code above. A group is an extra, private ranking for a circle of friends.</small>
     <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm" id="gNew">Start a group</button><button class="btn ghost sm" id="gJoin">Join with a code</button></div></div></div>`;
   return `<p class="note">Group code: <b class="code">${esc(fmtCode(S.group))}</b> · ${others.filter(o => o.id !== uid).length} other${others.filter(o => o.id !== uid).length === 1 ? "" : "s"} in the group · <button class="link" id="gJoin">Change group</button></p>`;
 }
@@ -1566,7 +1617,7 @@ async function planReminders(ask) {
       list.push({ id: ids[i], title: streak() > 0 ? `Keep your ${streak()}-day streak` : "Time for a little archaic English", body: NUDGES[(at.getDate() + i) % NUDGES.length], schedule: { at, allowWhileIdle: true } });
     }
     if (list.length) await N.schedule({ notifications: list });
-  } catch (e) { console.warn("reminders", e); }
+  } catch {}
 }
 // Live code updates (Android app): tools/build_live.py publishes live/latest.json on GitHub Pages with every app
 // file and its SHA-256. The updater plugin keeps the files this phone already has and downloads only the changed
@@ -1583,7 +1634,7 @@ async function showVersion() {
       const v = cur?.bundle?.version;
       parts.splice(1, 0, `code ${!v || v === "builtin" ? "as installed" : v}`);
     } catch {}
-  } else parts.unshift(inFrame ? "host artifact" : "website");
+  } else parts.unshift(inFrame ? "embedded page" : "website");
   if (el.isConnected) el.textContent = "Version: " + parts.join(" · ");
 }
 let liveBusy = false;
@@ -1599,7 +1650,7 @@ async function liveUpdate() {
     const have = (await U.list()).bundles?.find(b => b.version === live.version && b.status === "success");
     const b = have || await U.download({ version: live.version, url: live.url, manifest: live.files });
     await U.next({ id: b.id });
-  } catch (e) { console.warn("live update", e); }
+  } catch {}
   liveBusy = false;
 }
 if (NATIVE) {
@@ -1619,7 +1670,7 @@ if (NATIVE) {
 }
 
 // Start sharing last, once every setting above exists.
-connect(window.host);
+cloudStart();
 // Reached the end of the app's code without an error: the startup check (.github/workflows/check.yml) looks for this.
 document.documentElement.dataset.ready = "1";
 }

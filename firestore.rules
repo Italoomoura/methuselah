@@ -1,8 +1,8 @@
 rules_version = '2';
 // Methuselah security rules. Paste this file into Firebase console > Firestore Database > Rules > Publish.
 //
-// Nothing here can be listed by strangers: both kinds of document sit behind a long random key that only
-// its owners know (the recovery code for a save, the group code for a group of friends). Every request
+// Nothing here can be listed by strangers: every document sits behind a key that only its owners or friends
+// know (the recovery code for a save, the group code for a group, the friend code for a person). Every request
 // also needs a signed-in (anonymous) user, which the app creates by itself.
 service cloud.firestore {
   match /databases/{database}/documents {
@@ -26,6 +26,44 @@ service cloud.firestore {
         && request.resource.data.p is string && request.resource.data.p.size() < 200000
         && request.resource.data.updated is int;
       allow delete: if request.auth != null && group.size() >= 12;
+    }
+
+    // Friends without a group. Each person has a random id (pid, 16 characters, kept in the backup).
+    // secrets/{pid}: the person's recovery code, written once. Nobody can read it, the rules only compare with it.
+    match /secrets/{pid} {
+      allow create: if request.auth != null && pid.size() >= 12
+        && request.resource.data.keys().hasOnly(['k']) && request.resource.data.k is string && request.resource.data.k.size() >= 16;
+    }
+    // owners/{pid}/uids/{uid}: the signed-in devices that may write as pid. A device joins by proving the recovery
+    // code, so a restored phone keeps its friends. Unreadable.
+    match /owners/{pid}/uids/{uid} {
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['k'])
+        && request.resource.data.k == get(/databases/$(database)/documents/secrets/$(pid)).data.k;
+    }
+    // codes/{code}: the 6-character friend code, pointing at its pid. Readable one at a time, never listed.
+    match /codes/{code} {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && code.size() >= 6 && code.size() <= 10
+        && request.resource.data.keys().hasOnly(['pid'])
+        && exists(/databases/$(database)/documents/owners/$(request.resource.data.pid)/uids/$(request.auth.uid));
+    }
+    // people/{pid}: the public row friends read (name, league, feed...), written only by its owner's devices.
+    match /people/{pid} {
+      allow get: if request.auth != null;
+      allow create, update: if request.auth != null
+        && exists(/databases/$(database)/documents/owners/$(pid)/uids/$(request.auth.uid))
+        && request.resource.data.keys().hasOnly(['p', 'updated'])
+        && request.resource.data.p is string && request.resource.data.p.size() < 200000
+        && request.resource.data.updated is int;
+      // knocks/{from}: "from added you as a friend". Written by from, read and cleared by pid.
+      match /knocks/{from} {
+        allow create, update: if request.auth != null
+          && exists(/databases/$(database)/documents/owners/$(from)/uids/$(request.auth.uid))
+          && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at is int;
+        allow get, list, delete: if request.auth != null
+          && exists(/databases/$(database)/documents/owners/$(pid)/uids/$(request.auth.uid));
+      }
     }
   }
 }

@@ -3,7 +3,7 @@
 # tools/build_live.py uses the same list for live code updates.
 import os, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FILES = ["index.html", "boot.js", "app.js", "avatar.js", "manifest.webmanifest", "icon.svg", "edgar.png", "ophelia.png", "quill.png", "mina.png"]
+FILES = ["index.html", "boot.js", "app.js", "avatar.js", "manifest.webmanifest", "edgar.png", "ophelia.png", "quill.png", "mina.png"]
 DIRS = ["art", "audio", "content", "icons"]
 
 def app_files():
