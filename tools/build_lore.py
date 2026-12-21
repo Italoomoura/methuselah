@@ -30,7 +30,7 @@ def seal(obj, key):
     return base64.b64encode(bytes(out)).decode("ascii")
 
 KINDS = {"level": "n", "taps": "n", "xp": "n", "streak": "n", "lessons": "n", "moon": "n", "night": "n", "join": "n",
-         "part": "p", "date": "d", "event": "e", "ach": "a", "track": "t", "word": None, "fri13": None, "soc": None}
+         "part": "p", "date": "d", "event": "e", "ach": "a", "track": "t", "word": None, "fri13": None, "soc": None, "soclv": "n"}
 pages, words, nudges, whispers, errors = [], [], [], [], []
 cur = None
 for line in open(src, encoding="utf-8").read().splitlines() + ["=== end"]:

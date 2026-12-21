@@ -188,5 +188,35 @@
    "n": 1
   },
   "note": "Lady Ophelia approves. Mostly."
+ },
+ {
+  "id": "soc3",
+  "name": "The near end of the table",
+  "desc": "Your society reaches level 3",
+  "rule": {
+   "k": "socLevel",
+   "n": 3
+  },
+  "note": "Bess has set your places. Mind the wax."
+ },
+ {
+  "id": "soc5",
+  "name": "A proper society",
+  "desc": "Your society reaches level 5",
+  "rule": {
+   "k": "socLevel",
+   "n": 5
+  },
+  "note": "Somebody has started a slate in your name."
+ },
+ {
+  "id": "soc10",
+  "name": "The long table",
+  "desc": "Your society reaches level 10",
+  "rule": {
+   "k": "socLevel",
+   "n": 10
+  },
+  "note": "Seven chairs. Count again."
  }
 ]

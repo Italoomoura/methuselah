@@ -68,19 +68,34 @@
      "en": "I am delighted to make your acquaintance.",
      "mod": "I'm happy to meet you.",
      "tag": "Modern register",
-     "rule": "Use make your acquaintance instead of meet you."
+     "rule": "Use make your acquaintance instead of meet you.",
+     "alt": [
+      "I am pleased to make your acquaintance.",
+      "Delighted to make your acquaintance.",
+      "I am charmed to make your acquaintance."
+     ]
     },
     {
      "en": "Allow me to introduce my sister.",
      "mod": "This is my sister.",
      "tag": "Greeting formula",
-     "rule": "Allow me to introduce... is the polite way to present someone."
+     "rule": "Allow me to introduce... is the polite way to present someone.",
+     "alt": [
+      "Permit me to introduce my sister.",
+      "May I introduce my sister?",
+      "Allow me to present my sister."
+     ]
     },
     {
      "en": "Pray, take a seat.",
      "mod": "Please sit down.",
      "tag": "Politeness formula",
-     "rule": "Pray at the start of a sentence means please."
+     "rule": "Pray at the start of a sentence means please.",
+     "alt": [
+      "Pray, be seated.",
+      "Pray, sit down.",
+      "Do take a seat."
+     ]
     },
     {
      "en": "I trust you are well.",
@@ -98,19 +113,35 @@
      "en": "I bid you good night.",
      "mod": "Night!",
      "tag": "Vocabulary",
-     "rule": "To bid someone good night means to wish them good night."
+     "rule": "To bid someone good night means to wish them good night.",
+     "alt": [
+      "I bid you a good night.",
+      "I bid you goodnight.",
+      "I bid you a very good night."
+     ]
     },
     {
      "en": "It is a pleasure to see you again.",
      "mod": "Good to see you again.",
      "tag": "Modern register",
-     "rule": "No contraction: it is."
+     "rule": "No contraction: it is.",
+     "alt": [
+      "It is a delight to see you again.",
+      "What a pleasure to see you again.",
+      "How delightful to see you again."
+     ]
     },
     {
      "en": "I am much obliged to you.",
      "mod": "Thanks a lot.",
      "tag": "Vocabulary",
-     "rule": "Much obliged means very grateful."
+     "rule": "Much obliged means very grateful.",
+     "alt": [
+      "I am much obliged.",
+      "Much obliged to you.",
+      "I am most obliged to you.",
+      "I am very much obliged to you."
+     ]
     }
    ],
    "words": [
@@ -290,7 +321,12 @@
      "en": "Would you be so kind as to pass the salt?",
      "mod": "Could you pass the salt?",
      "tag": "Politeness formula",
-     "rule": "Would you be so kind as to + verb."
+     "rule": "Would you be so kind as to + verb.",
+     "alt": [
+      "Would you be so good as to pass the salt?",
+      "Would you be so kind as to pass me the salt?",
+      "Might I trouble you for the salt?"
+     ]
     },
     {
      "en": "I beg your pardon?",
@@ -308,43 +344,74 @@
      "en": "I should be most grateful.",
      "mod": "I'd really appreciate it.",
      "tag": "Conjugation",
-     "rule": "With I, Victorians used should where we use would."
+     "rule": "With I, Victorians used should where we use would.",
+     "alt": [
+      "I should be very grateful.",
+      "I should be most obliged."
+     ]
     },
     {
      "en": "I dare say it will rain.",
      "mod": "I guess it'll rain.",
      "tag": "Conjugation",
-     "rule": "I dare say is fixed: no to, no -s."
+     "rule": "I dare say is fixed: no to, no -s.",
+     "alt": [
+      "I daresay it will rain.",
+      "I dare say it shall rain."
+     ]
     },
     {
      "en": "Might I trouble you for a cup of tea?",
      "mod": "Can I have a cup of tea?",
      "tag": "Politeness formula",
-     "rule": "Might I trouble you for... is the polite request."
+     "rule": "Might I trouble you for... is the polite request.",
+     "alt": [
+      "May I trouble you for a cup of tea?",
+      "Might I trouble you for some tea?"
+     ]
     },
     {
      "en": "You are too kind.",
      "mod": "That's so nice of you.",
      "tag": "Modern register",
-     "rule": "No contraction: you are."
+     "rule": "No contraction: you are.",
+     "alt": [
+      "You are most kind.",
+      "How very kind of you.",
+      "You are very kind."
+     ]
     },
     {
      "en": "Forgive me for intruding.",
      "mod": "Sorry to interrupt.",
      "tag": "Vocabulary",
-     "rule": "To intrude means to interrupt or disturb."
+     "rule": "To intrude means to interrupt or disturb.",
+     "alt": [
+      "Forgive my intrusion.",
+      "Pardon me for intruding.",
+      "Forgive me for interrupting.",
+      "Pardon my intrusion."
+     ]
     },
     {
      "en": "Not at all, I assure you.",
      "mod": "No problem, really.",
      "tag": "Vocabulary",
-     "rule": "I assure you means I promise you."
+     "rule": "I assure you means I promise you.",
+     "alt": [
+      "It is no trouble at all, I assure you.",
+      "Not in the least, I assure you."
+     ]
     },
     {
      "en": "I am afraid I must decline.",
      "mod": "Sorry, I can't.",
      "tag": "Politeness formula",
-     "rule": "I am afraid means I regret; must decline means have to say no."
+     "rule": "I am afraid means I regret; must decline means have to say no.",
+     "alt": [
+      "I fear I must decline.",
+      "I am afraid I must respectfully decline."
+     ]
     }
    ],
    "words": [
@@ -530,25 +597,45 @@
      "en": "It is rather cold this evening.",
      "mod": "It's pretty cold tonight.",
      "tag": "Vocabulary",
-     "rule": "rather means fairly, somewhat."
+     "rule": "rather means fairly, somewhat.",
+     "alt": [
+      "It is rather cold tonight.",
+      "It is rather chilly this evening."
+     ]
     },
     {
      "en": "Indeed, you are quite right.",
      "mod": "Yes, you're totally right.",
      "tag": "Vocabulary",
-     "rule": "indeed means truly; quite means completely."
+     "rule": "indeed means truly; quite means completely.",
+     "alt": [
+      "You are quite right indeed.",
+      "Indeed, you are perfectly right.",
+      "Quite right indeed."
+     ]
     },
     {
      "en": "That is most peculiar.",
      "mod": "That's really weird.",
      "tag": "Vocabulary",
-     "rule": "most + adjective means very; peculiar means strange."
+     "rule": "most + adjective means very; peculiar means strange.",
+     "alt": [
+      "How very peculiar.",
+      "That is very peculiar.",
+      "That is most curious.",
+      "Most peculiar."
+     ]
     },
     {
      "en": "I shall return within a fortnight.",
      "mod": "I'll be back in two weeks.",
      "tag": "Conjugation",
-     "rule": "Formal future with I: I shall."
+     "rule": "Formal future with I: I shall.",
+     "alt": [
+      "I shall return in a fortnight.",
+      "I shall be back within a fortnight.",
+      "I shall be back in a fortnight."
+     ]
     },
     {
      "en": "He is amongst friends.",
@@ -560,25 +647,41 @@
      "en": "I am quite certain of it.",
      "mod": "I'm totally sure.",
      "tag": "Modern register",
-     "rule": "quite certain means completely sure."
+     "rule": "quite certain means completely sure.",
+     "alt": [
+      "I am quite certain.",
+      "I am quite sure of it."
+     ]
     },
     {
      "en": "Perhaps we ought to leave.",
      "mod": "Maybe we should go.",
      "tag": "Conjugation",
-     "rule": "ought to + verb means should."
+     "rule": "ought to + verb means should.",
+     "alt": [
+      "Perhaps we ought to go.",
+      "Perhaps we should leave.",
+      "Perhaps we ought to take our leave."
+     ]
     },
     {
      "en": "I have not the faintest idea.",
      "mod": "I have no idea.",
      "tag": "Negation",
-     "rule": "With have of possession: I have not the faintest idea."
+     "rule": "With have of possession: I have not the faintest idea.",
+     "alt": [
+      "I have not the slightest idea."
+     ]
     },
     {
      "en": "Upon my word, what a splendid evening!",
      "mod": "Wow, what a great night!",
      "tag": "Vocabulary",
-     "rule": "Upon my word! is an exclamation of surprise."
+     "rule": "Upon my word! is an exclamation of surprise.",
+     "alt": [
+      "Upon my word, what a splendid night!",
+      "My word, what a splendid evening!"
+     ]
     }
    ],
    "words": [
@@ -758,19 +861,33 @@
      "en": "The hour grows late.",
      "mod": "It's getting late.",
      "tag": "Vocabulary",
-     "rule": "To grow late means to get late."
+     "rule": "To grow late means to get late.",
+     "alt": [
+      "The hour is late.",
+      "It grows late.",
+      "The hour is growing late."
+     ]
     },
     {
      "en": "I fear something dreadful has happened.",
      "mod": "I think something terrible happened.",
      "tag": "Vocabulary",
-     "rule": "I fear means I'm worried; dreadful means terrible."
+     "rule": "I fear means I'm worried; dreadful means terrible.",
+     "alt": [
+      "I fear something terrible has happened.",
+      "I fear that something dreadful has happened."
+     ]
     },
     {
      "en": "A thick fog lay upon the moor.",
      "mod": "There was thick fog on the moor.",
      "tag": "Conjugation",
-     "rule": "lay is the past tense of lie (to rest on something)."
+     "rule": "lay is the past tense of lie (to rest on something).",
+     "alt": [
+      "A thick fog lay on the moor.",
+      "There lay a thick fog upon the moor.",
+      "A dense fog lay upon the moor."
+     ]
     },
     {
      "en": "What a ghastly sight!",
@@ -782,7 +899,11 @@
      "en": "Do not venture out after nightfall.",
      "mod": "Don't go out after dark.",
      "tag": "Negation",
-     "rule": "Victorian negative command: Do not + verb, no contraction."
+     "rule": "Victorian negative command: Do not + verb, no contraction.",
+     "alt": [
+      "Do not venture out after dark.",
+      "Pray, do not venture out after nightfall."
+     ]
     },
     {
      "en": "The candle flickered in the draught.",
@@ -794,7 +915,11 @@
      "en": "I could not sleep a wink.",
      "mod": "I couldn't sleep at all.",
      "tag": "Negation",
-     "rule": "No contraction: could not."
+     "rule": "No contraction: could not.",
+     "alt": [
+      "I did not sleep a wink.",
+      "I could not sleep a wink all night."
+     ]
     },
     {
      "en": "Who goes there?",
@@ -806,13 +931,21 @@
      "en": "The house was strangely silent.",
      "mod": "The house was weirdly quiet.",
      "tag": "Vocabulary",
-     "rule": "strangely means oddly."
+     "rule": "strangely means oddly.",
+     "alt": [
+      "The house was strangely quiet.",
+      "The house was oddly silent."
+     ]
     },
     {
      "en": "Make haste, the carriage awaits!",
      "mod": "Hurry, the car is waiting!",
      "tag": "Vocabulary",
-     "rule": "Make haste means hurry up."
+     "rule": "Make haste means hurry up.",
+     "alt": [
+      "Make haste, the carriage is waiting!",
+      "Make haste! The carriage awaits."
+     ]
     }
    ],
    "words": [
@@ -1004,13 +1137,20 @@
      "en": "What is thy name?",
      "mod": "What's your name?",
      "tag": "thou/thee mix-up",
-     "rule": "thy goes before a noun: thy name."
+     "rule": "thy goes before a noun: thy name.",
+     "alt": [
+      "What's thy name?"
+     ]
     },
     {
      "en": "I thank thee, good friend.",
      "mod": "Thanks, buddy.",
      "tag": "thou/thee mix-up",
-     "rule": "After a verb, use thee: I thank thee."
+     "rule": "After a verb, use thee: I thank thee.",
+     "alt": [
+      "I thank thee, friend.",
+      "I thank thee, my good friend."
+     ]
     },
     {
      "en": "Is this cup thine?",
@@ -1034,7 +1174,11 @@
      "en": "God be with thee.",
      "mod": "Goodbye.",
      "tag": "Greeting formula",
-     "rule": "God be with thee is the farewell that later shrank into goodbye."
+     "rule": "God be with thee is the farewell that later shrank into goodbye.",
+     "alt": [
+      "God be wi' thee.",
+      "God be with ye."
+     ]
     },
     {
      "en": "Sit thee down, sir.",
@@ -1226,7 +1370,11 @@
      "en": "Thou hast a fine voice.",
      "mod": "You have a nice voice.",
      "tag": "Conjugation",
-     "rule": "have with thou is hast."
+     "rule": "have with thou is hast.",
+     "alt": [
+      "Thou hast a good voice.",
+      "Thou hast a sweet voice."
+     ]
     },
     {
      "en": "He hath three horses.",
@@ -1268,7 +1416,10 @@
      "en": "The lady doth protest too much.",
      "mod": "She's objecting way too much.",
      "tag": "Conjugation",
-     "rule": "does with he or she is doth."
+     "rule": "does with he or she is doth.",
+     "alt": [
+      "The lady doth protest too much, methinks."
+     ]
     },
     {
      "en": "It raineth every day.",
@@ -1478,7 +1629,11 @@
      "en": "Wherefore dost thou weep?",
      "mod": "Why are you crying?",
      "tag": "Vocabulary",
-     "rule": "wherefore means why."
+     "rule": "wherefore means why.",
+     "alt": [
+      "Why dost thou weep?",
+      "Wherefore weepest thou?"
+     ]
     },
     {
      "en": "I care not for gold.",
@@ -1496,7 +1651,11 @@
      "en": "Methinks it will rain.",
      "mod": "I think it's going to rain.",
      "tag": "Vocabulary",
-     "rule": "methinks means I think."
+     "rule": "methinks means I think.",
+     "alt": [
+      "Methinks 'twill rain.",
+      "Methinks it shall rain."
+     ]
     },
     {
      "en": "Thou art not alone.",
@@ -1694,49 +1853,79 @@
      "en": "Whence comest thou?",
      "mod": "Where are you from?",
      "tag": "Vocabulary",
-     "rule": "whence means from where."
+     "rule": "whence means from where.",
+     "alt": [
+      "Whence dost thou come?",
+      "From whence comest thou?"
+     ]
     },
     {
      "en": "Whither goest thou?",
      "mod": "Where are you going?",
      "tag": "Vocabulary",
-     "rule": "whither means to where."
+     "rule": "whither means to where.",
+     "alt": [
+      "Whither dost thou go?",
+      "Whither art thou going?"
+     ]
     },
     {
      "en": "Come hither, lad.",
      "mod": "Come here, kid.",
      "tag": "Vocabulary",
-     "rule": "hither means to this place."
+     "rule": "hither means to this place.",
+     "alt": [
+      "Come hither, boy."
+     ]
     },
     {
      "en": "I shall return anon.",
      "mod": "I'll be right back.",
      "tag": "Vocabulary",
-     "rule": "anon means soon."
+     "rule": "anon means soon.",
+     "alt": [
+      "I shall be back anon."
+     ]
     },
     {
      "en": "Ere the sun sets, we ride.",
      "mod": "We ride before sunset.",
      "tag": "Vocabulary",
-     "rule": "ere means before."
+     "rule": "ere means before.",
+     "alt": [
+      "We ride ere the sun sets.",
+      "We ride ere sunset.",
+      "Ere sunset we ride."
+     ]
     },
     {
      "en": "Prithee, fill my cup.",
      "mod": "Please fill my glass.",
      "tag": "Politeness formula",
-     "rule": "prithee means please."
+     "rule": "prithee means please.",
+     "alt": [
+      "Fill my cup, prithee."
+     ]
     },
     {
      "en": "Forsooth, this ale is good.",
      "mod": "Honestly, this beer is great.",
      "tag": "Vocabulary",
-     "rule": "forsooth means truly."
+     "rule": "forsooth means truly.",
+     "alt": [
+      "Forsooth, this ale is fine.",
+      "Forsooth, 'tis good ale."
+     ]
     },
     {
      "en": "Fie upon thee, knave!",
      "mod": "Shame on you, you rascal!",
      "tag": "Vocabulary",
-     "rule": "fie means shame; a knave is a rascal."
+     "rule": "fie means shame; a knave is a rascal.",
+     "alt": [
+      "Fie upon thee, thou knave!",
+      "Fie on thee, knave!"
+     ]
     },
     {
      "en": "Go thither and wait.",
@@ -1748,7 +1937,11 @@
      "en": "Farewell, till we meet anon.",
      "mod": "Bye, see you soon.",
      "tag": "Greeting formula",
-     "rule": "farewell means goodbye; anon means soon."
+     "rule": "farewell means goodbye; anon means soon.",
+     "alt": [
+      "Farewell, until we meet anon.",
+      "Farewell, till we meet again."
+     ]
     }
    ],
    "words": [
@@ -2450,7 +2643,10 @@
      "en": "Lat us ryde!",
      "mod": "Let's ride!",
      "tag": "Vocabulary",
-     "rule": "lat us means let us."
+     "rule": "lat us means let us.",
+     "alt": [
+      "Lete us ryde!"
+     ]
     }
    ],
    "words": [
@@ -3800,7 +3996,10 @@
      "en": "I shall call upon you tomorrow afternoon.",
      "mod": "I'll come by tomorrow afternoon.",
      "tag": "Vocabulary",
-     "rule": "To call upon someone means to visit them."
+     "rule": "To call upon someone means to visit them.",
+     "alt": [
+      "I shall call on you tomorrow afternoon."
+     ]
     },
     {
      "en": "Is Mrs. Hale at home?",
@@ -3812,7 +4011,11 @@
      "en": "I regret that my mistress is not at home.",
      "mod": "Sorry, she's not available.",
      "tag": "Modern register",
-     "rule": "Not at home is the polite way to say someone cannot receive you."
+     "rule": "Not at home is the polite way to say someone cannot receive you.",
+     "alt": [
+      "I regret my mistress is not at home.",
+      "I am afraid my mistress is not at home."
+     ]
     },
     {
      "en": "Pray, leave your card with the maid.",
@@ -3830,31 +4033,51 @@
      "en": "I beg your pardon for not writing sooner.",
      "mod": "Sorry I didn't text back sooner.",
      "tag": "Politeness formula",
-     "rule": "I beg your pardon is a formal apology."
+     "rule": "I beg your pardon is a formal apology.",
+     "alt": [
+      "Forgive me for not writing sooner.",
+      "Pray, forgive me for not writing sooner."
+     ]
     },
     {
      "en": "Kindly reply at your earliest convenience.",
      "mod": "Get back to me as soon as you can.",
      "tag": "Modern register",
-     "rule": "At your earliest convenience means as soon as you can."
+     "rule": "At your earliest convenience means as soon as you can.",
+     "alt": [
+      "Pray, reply at your earliest convenience.",
+      "Kindly write at your earliest convenience."
+     ]
     },
     {
      "en": "I remain, sir, your humble servant.",
      "mod": "Cheers, talk soon.",
      "tag": "Greeting formula",
-     "rule": "I remain, your humble servant closes a very formal letter."
+     "rule": "I remain, your humble servant closes a very formal letter.",
+     "alt": [
+      "I remain your humble servant.",
+      "I remain, sir, your obedient servant."
+     ]
     },
     {
      "en": "We shall be glad to receive you on Thursday.",
      "mod": "Come over on Thursday, we'd love that.",
      "tag": "Conjugation",
-     "rule": "We shall expresses the future politely."
+     "rule": "We shall expresses the future politely.",
+     "alt": [
+      "We should be glad to receive you on Thursday.",
+      "We shall be delighted to receive you on Thursday."
+     ]
     },
     {
      "en": "The post has not yet arrived.",
      "mod": "The mail hasn't come yet.",
      "tag": "Vocabulary",
-     "rule": "In Britain the mail is the post. No contraction: has not."
+     "rule": "In Britain the mail is the post. No contraction: has not.",
+     "alt": [
+      "The post has not arrived yet.",
+      "The post has not come yet."
+     ]
     }
    ],
    "words": [
@@ -4034,13 +4257,21 @@
      "en": "Would you care for a cup of tea?",
      "mod": "Want some tea?",
      "tag": "Politeness formula",
-     "rule": "Would you care for + noun is a polite offer."
+     "rule": "Would you care for + noun is a polite offer.",
+     "alt": [
+      "Would you care for some tea?",
+      "Would you care for tea?"
+     ]
     },
     {
      "en": "I should like that very much.",
      "mod": "I'd love that.",
      "tag": "Conjugation",
-     "rule": "I should like replaces I'd like."
+     "rule": "I should like replaces I'd like.",
+     "alt": [
+      "I should like that very much indeed.",
+      "I should like that."
+     ]
     },
     {
      "en": "Dinner is served.",
@@ -4052,13 +4283,22 @@
      "en": "Would you pass me the butter, if you please?",
      "mod": "Pass the butter, please.",
      "tag": "Politeness formula",
-     "rule": "If you please is a polite please at the end of a request."
+     "rule": "If you please is a polite please at the end of a request.",
+     "alt": [
+      "Would you pass the butter, if you please?",
+      "Pray, pass the butter.",
+      "Would you be so kind as to pass the butter?"
+     ]
     },
     {
      "en": "Thank you, no; I have dined very well.",
      "mod": "No thanks, I'm full.",
      "tag": "Modern register",
-     "rule": "Decline politely with Thank you, no."
+     "rule": "Decline politely with Thank you, no.",
+     "alt": [
+      "No, thank you; I have dined very well.",
+      "Thank you, no. I have dined very well."
+     ]
     },
     {
      "en": "The soup is excellent this evening.",
@@ -4070,25 +4310,41 @@
      "en": "Shall I pour?",
      "mod": "Should I pour the tea?",
      "tag": "Conjugation",
-     "rule": "Shall I...? offers to do something."
+     "rule": "Shall I...? offers to do something.",
+     "alt": [
+      "Shall I pour the tea?",
+      "Shall I pour for you?"
+     ]
     },
     {
      "en": "We take luncheon at one o'clock.",
      "mod": "We have lunch at one.",
      "tag": "Vocabulary",
-     "rule": "Luncheon is the midday meal, and one takes a meal."
+     "rule": "Luncheon is the midday meal, and one takes a meal.",
+     "alt": [
+      "We take luncheon at one.",
+      "We take our luncheon at one o'clock."
+     ]
     },
     {
      "en": "Pray, help yourself to more cake.",
      "mod": "Have some more cake.",
      "tag": "Politeness formula",
-     "rule": "Help yourself to means take as much as you like."
+     "rule": "Help yourself to means take as much as you like.",
+     "alt": [
+      "Pray, help yourself to some more cake.",
+      "Do help yourself to more cake."
+     ]
     },
     {
      "en": "It was a most agreeable dinner.",
      "mod": "Dinner was really nice.",
      "tag": "Vocabulary",
-     "rule": "Agreeable means pleasant."
+     "rule": "Agreeable means pleasant.",
+     "alt": [
+      "That was a most agreeable dinner.",
+      "It was a most agreeable evening."
+     ]
     }
    ],
    "words": [
@@ -4268,13 +4524,22 @@
      "en": "Pray, could you direct me to the railway station?",
      "mod": "How do I get to the train station?",
      "tag": "Politeness formula",
-     "rule": "To direct someone means to show them the way."
+     "rule": "To direct someone means to show them the way.",
+     "alt": [
+      "Could you direct me to the railway station?",
+      "Pray, direct me to the railway station.",
+      "Pray, could you direct me to the station?"
+     ]
     },
     {
      "en": "Cabman, take me to Baker Street.",
      "mod": "Driver, Baker Street please.",
      "tag": "Vocabulary",
-     "rule": "The cab driver was the cabman."
+     "rule": "The cab driver was the cabman.",
+     "alt": [
+      "Cabman, Baker Street, if you please.",
+      "Cabman, to Baker Street."
+     ]
     },
     {
      "en": "Shall we take an omnibus?",
@@ -4286,13 +4551,19 @@
      "en": "The fog is uncommonly thick today.",
      "mod": "The fog's really bad today.",
      "tag": "Vocabulary",
-     "rule": "Uncommonly means unusually."
+     "rule": "Uncommonly means unusually.",
+     "alt": [
+      "The fog is uncommonly thick this morning."
+     ]
     },
     {
      "en": "I must go to the chemist for my mother.",
      "mod": "I've got to go to the pharmacy for my mum.",
      "tag": "Vocabulary",
-     "rule": "A chemist sells medicines."
+     "rule": "A chemist sells medicines.",
+     "alt": [
+      "I must go to the chemist's for my mother."
+     ]
     },
     {
      "en": "The weather is most inclement.",
@@ -4316,7 +4587,10 @@
      "en": "Do mind the puddles, my dear.",
      "mod": "Watch out for the puddles!",
      "tag": "Politeness formula",
-     "rule": "Do + verb makes a warning gentler."
+     "rule": "Do + verb makes a warning gentler.",
+     "alt": [
+      "Mind the puddles, my dear."
+     ]
     },
     {
      "en": "We are bound for Brighton.",
@@ -4502,7 +4776,11 @@
      "en": "I confess I am very fond of her.",
      "mod": "I'll admit I really like her.",
      "tag": "Vocabulary",
-     "rule": "I confess means I admit; fond of means liking very much."
+     "rule": "I confess means I admit; fond of means liking very much.",
+     "alt": [
+      "I confess I am most fond of her.",
+      "I confess I am rather fond of her."
+     ]
     },
     {
      "en": "He has been paying his addresses to my sister.",
@@ -4514,13 +4792,21 @@
      "en": "May I ask for your daughter's hand?",
      "mod": "Can I marry your daughter?",
      "tag": "Politeness formula",
-     "rule": "To ask for someone's hand is to ask to marry them."
+     "rule": "To ask for someone's hand is to ask to marry them.",
+     "alt": [
+      "May I ask for your daughter's hand in marriage?",
+      "Might I ask for your daughter's hand?"
+     ]
     },
     {
      "en": "I was a little vexed by his remark.",
      "mod": "His comment really annoyed me.",
      "tag": "Vocabulary",
-     "rule": "Vexed means annoyed."
+     "rule": "Vexed means annoyed.",
+     "alt": [
+      "I was rather vexed by his remark.",
+      "I was somewhat vexed by his remark."
+     ]
     },
     {
      "en": "She is quite smitten with the young officer.",
@@ -4538,7 +4824,10 @@
      "en": "Pray, do not trifle with my feelings.",
      "mod": "Don't play with my feelings.",
      "tag": "Vocabulary",
-     "rule": "To trifle with means to treat lightly."
+     "rule": "To trifle with means to treat lightly.",
+     "alt": [
+      "Do not trifle with my feelings."
+     ]
     },
     {
      "en": "I shall think of you every day.",
@@ -4550,7 +4839,11 @@
      "en": "Will you do me the honour of becoming my wife?",
      "mod": "Will you marry me?",
      "tag": "Politeness formula",
-     "rule": "The formal proposal: Will you do me the honour...?"
+     "rule": "The formal proposal: Will you do me the honour...?",
+     "alt": [
+      "Will you do me the honor of becoming my wife?",
+      "Would you do me the honour of becoming my wife?"
+     ]
     },
     {
      "en": "My heart is not my own.",
@@ -4748,7 +5041,10 @@
      "en": "Out of my sight, thou cur!",
      "mod": "Get out of my sight, you dog!",
      "tag": "Vocabulary",
-     "rule": "cur: a mean dog, and an insult for a man."
+     "rule": "cur: a mean dog, and an insult for a man.",
+     "alt": [
+      "Get thee out of my sight, thou cur!"
+     ]
     },
     {
      "en": "Thou art as fair as the morning.",
@@ -4982,7 +5278,10 @@
      "en": "By my troth, it is true.",
      "mod": "Honestly, it's true.",
      "tag": "Vocabulary",
-     "rule": "by my troth: on my honour, honestly."
+     "rule": "by my troth: on my honour, honestly.",
+     "alt": [
+      "By my troth, 'tis true."
+     ]
     },
     {
      "en": "Fie, for shame!",
@@ -5012,7 +5311,10 @@
      "en": "Lo, the king cometh!",
      "mod": "Look, here comes the king!",
      "tag": "Wrong ending",
-     "rule": "lo: look! With he, -eth: cometh."
+     "rule": "lo: look! With he, -eth: cometh.",
+     "alt": [
+      "Lo, here cometh the king!"
+     ]
     },
     {
      "en": "Fie, what a foul day!",
@@ -5024,7 +5326,10 @@
      "en": "Heaven forfend!",
      "mod": "God forbid!",
      "tag": "Vocabulary",
-     "rule": "forfend: forbid."
+     "rule": "forfend: forbid.",
+     "alt": [
+      "God forfend!"
+     ]
     }
    ],
    "words": [
@@ -5210,7 +5515,10 @@
      "en": "Dost thou love me?",
      "mod": "Do you love me?",
      "tag": "Question order",
-     "rule": "do with thou is dost, and it comes first in a question."
+     "rule": "do with thou is dost, and it comes first in a question.",
+     "alt": [
+      "Lovest thou me?"
+     ]
     },
     {
      "en": "Thine eyes are brighter than the stars.",
@@ -5222,13 +5530,20 @@
      "en": "I shall ne'er forget thee.",
      "mod": "I'll never forget you.",
      "tag": "Vocabulary",
-     "rule": "ne'er: never."
+     "rule": "ne'er: never.",
+     "alt": [
+      "I shall never forget thee.",
+      "I will ne'er forget thee."
+     ]
     },
     {
      "en": "'Tis a fair night for love.",
      "mod": "It's a lovely night for romance.",
      "tag": "Vocabulary",
-     "rule": "'tis: it is."
+     "rule": "'tis: it is.",
+     "alt": [
+      "It is a fair night for love."
+     ]
     },
     {
      "en": "Wilt thou be mine?",
@@ -5252,7 +5567,10 @@
      "en": "Shall I compare thee to a summer's day?",
      "mod": "Should I compare you to a summer day?",
      "tag": "thou/thee mix-up",
-     "rule": "After a verb, the object form: compare thee."
+     "rule": "After a verb, the object form: compare thee.",
+     "alt": [
+      "Shall I compare thee to a summer day?"
+     ]
     },
     {
      "en": "Parting is such sweet sorrow.",
@@ -5444,7 +5762,10 @@
      "en": "Get thee hence!",
      "mod": "Go away!",
      "tag": "Vocabulary",
-     "rule": "hence: from here, away."
+     "rule": "hence: from here, away.",
+     "alt": [
+      "Get thee gone!"
+     ]
     },
     {
      "en": "But soft! What light through yonder window breaks?",
@@ -5468,13 +5789,19 @@
      "en": "All the world's a stage.",
      "mod": "Life is like a play.",
      "tag": "Vocabulary",
-     "rule": "As You Like It: we all play our parts."
+     "rule": "As You Like It: we all play our parts.",
+     "alt": [
+      "All the world is a stage."
+     ]
     },
     {
      "en": "What's in a name?",
      "mod": "What does a name matter?",
      "tag": "Vocabulary",
-     "rule": "Juliet: a rose would smell as sweet by any other name."
+     "rule": "Juliet: a rose would smell as sweet by any other name.",
+     "alt": [
+      "What is in a name?"
+     ]
     },
     {
      "en": "The course of true love never did run smooth.",
@@ -5486,7 +5813,10 @@
      "en": "Hie thee to church.",
      "mod": "Hurry to church.",
      "tag": "Vocabulary",
-     "rule": "hie: hurry."
+     "rule": "hie: hurry.",
+     "alt": [
+      "Hie thee to the church."
+     ]
     },
     {
      "en": "Now is the winter of our discontent.",
@@ -5906,7 +6236,10 @@
      "en": "I thanke yow, sire.",
      "mod": "Thank you, sir.",
      "tag": "ye/yow mix-up",
-     "rule": "After a verb, yow: I thanke yow."
+     "rule": "After a verb, yow: I thanke yow.",
+     "alt": [
+      "I thank yow, sire."
+     ]
     },
     {
      "en": "I preye yow, sitteth doun.",
@@ -7864,38 +8197,38 @@
  "leagues": [
   {
    "name": "Squire",
-   "up": 100,
+   "up": 300,
    "stay": 0
   },
   {
    "name": "Knight",
-   "up": 150,
-   "stay": 45
+   "up": 450,
+   "stay": 100
   },
   {
    "name": "Baron",
-   "up": 200,
-   "stay": 60
+   "up": 600,
+   "stay": 150
   },
   {
    "name": "Earl",
-   "up": 250,
-   "stay": 75
+   "up": 800,
+   "stay": 200
   },
   {
    "name": "Marquess",
-   "up": 300,
-   "stay": 90
+   "up": 1000,
+   "stay": 260
   },
   {
    "name": "Duke",
-   "up": 350,
-   "stay": 105
+   "up": 1250,
+   "stay": 320
   },
   {
    "name": "Methuselah",
    "up": null,
-   "stay": 120
+   "stay": 400
   }
  ],
  "econ": {
@@ -8606,7 +8939,37 @@
      "k": "soc"
     },
     "key": "f41ab71e62d670e194a467a3",
-    "c": "RjCb5ymAoGF9JJ21HewJELILHHNsJiN2lZz5Z3tOG9KsPAOsssMq44sR0eHXYOALlVMKBWShT501RpX1dnKsIfXlXJzdCOVj2+0ukx40Kcis3t8Y5f5RHIv5G9Woyu42S/TzYr70XVTgbIu2JU5dExvaz9sozJyeyGZTaSNaMetGq5mZDkwnZaiM0MSId1eTFkl96jfNy3oMQlQNmmJPq1T7re7wMFWBdMP0SlbJoz0dXQkFY7W32/Dr3FmJxeS9WSzcxGBXk0Sg239/mKkxyW2cdh/1rdagdwWbTg2/vomtNuKhyBa/M6HgCurITLKqro+9JwbBiG6Eh7LPcE7p1N/4Lc00lQhTa5kPWk2/dWz7u9swdNwI4QFZOcNGotas6yxsrEaIeRNlEcgCdPEy4/U+KwlUinGbagNkEGjCvYisChpjj2Vnfvp7zBrSyl1FSXThpgf3iR5aWKgO1j0kxrx3w6VBkK6yCRiHrJUQg/itDhL0ms/4dPMp3+gtFoSqlLjdmGxw+FzQPl5Fw9KEpkAjMm5NwP5WMcRwF9rfwX1cujEDF4UZiS2ljL7tvhAqxaY5M8gm7gZNjzbi2+ruATYMR86kZLwu8sNon3HcExEDaefIhXQqyUiZXk+bYdoI2XZeh3xJSAFTLJhtqzlvtuCSWcmwR4I5cOWX20R7AvnooXa5NBIuR6A2uiHn2klrIPg8P/VkdXYVJtbAKVk+2XcpRT9ng6ywgISaW5EJhI6m8g=="
+    "c": "RjCb5ymAoGF9JJ21HewJELILHHNsJiN2lZz5Z3tOG9KsPAOsssMq44sR0eHXYOALlVMKBWShT501RpX1dnKsIfXlXJzdCOVj2+0ukx40Kcis3t8Y5f5RHIv5G9Woyu42S/TzYr70XVTgbIu2JU5dExvaz9sozJyeyGZTaSNaMetGq5mZDkwnZaiM0MSId1eTFkl96jfNy3oMQlQNmmJPq1T7re7wMFWBdMP0SlbJoz0dXQkFY7W32/Dr3FmJxeS9WSzcxGBXk0Sg239/mKkxyW2cdh/1rdagdwWbTg2/vomtNuKhyBa/M6HgCurITLKqro+9JwbBiG6Eh7LPcE7p1N/4Lc00lQhTa5kPWk2/dWz7u9swdNwI4QFZOcNGotas6yxsrEaIeRNlEcgCdPEy4/U+KwlUinGbagNkEGjCvYisChpjj2Vnfvp7zBrSyl1FSXThpgf3iR5aWKgO1j0kxrx3w6VBkK6yCRiHrJUQg/itDhL0ms/4dPMp3+gtFoSqlLjdmGxw+FzQPl5Fw9KEpkAjMm5NwP5WMcRwF9rfwX1cujEDF4UZiS2ljL7tvhAqxaY5M8gm7gZNjzbi2+ruATYMR86kZLwu8sNon3HcExEDaefIhXQqyUiZXk+bYdoI2XZeh3xJSAEtPw=="
+   },
+   {
+    "id": "x8",
+    "who": "bess",
+    "t": {
+     "k": "soclv",
+     "n": 3
+    },
+    "key": "83dcb152f684d2c1faa2ac41",
+    "c": "oC0/+22n+Y1bCYcXH5soBlH3UpzWNFr1p/rJiTR+8kMCtBQl5cGcqDSC+/R1c8JiY/B4QRIbsB6bKpEqmub8kAitprOscQD0BtI0ehf46aqcrtuCmwqtte1NLLS10EIQWY2omGKy7+OiJkJLB/Ycea5WpOJXLdjMR6p3OT9+qwlU9V3VVZRonmhw+fnx/tisvqMfeYSbZhQKQtY730c7pvQFPSPvjczDU0Lx+/CmNbRWxlzjGUSILj1ahWIMjYHZDwgpyiGCGp0sZCb7Z8X3ZWj3YROg0b51rpwWIVmQMYUL/gOslGipxBDZTGaLK55yZ9r2xj3lOyIcE6xcqCh2p/NBvYrh3WM3j8jRU9aeJV9hy0rwO6MiRQdfRIm+71k400NXrzgdQvcYTi2w8qbcwdA0ab/7Z1eYY8aVDIWdvk8LA7rHo93A0jVN/Dyf3IvxWxNHkhD7xC2ZO6abN76eOHaBlZ4+2Orw5qzcHoscUI9dCLJUiYpdLiBFxkynBnNYQ6uqARmAzFekPJiliiRGYvcG/CwYFMqTs9BZ30GGIQ21UeRU502g3U8ShGjLzWSgOv3ZHTa1xdBVkmfK6LJLs0IWQjFFZP/RnEpR1nsKYCbmULl3sro7FS0Y4Efk9C/9s5ZHt9eLy2e35XdxgnHc9MIbJrzO3CqDSjlAjvUZ6G1o6aT+dUzuUeQcnNUp0ApIZi6x1WATLE59quY5tKKrYlg82cd4K9aJ1QethDRfKOG4twsEFXKwHgPXTmpgqPxLuo/zVVcNWjT3xNUWtPQIwKMaHtEiGlP3ubA78j98dsd7V1LYU8e5PLuPyZ7dI8OlNVTNy8KwPQOYZ/unUb7BelMZeo2/EZPwnIPHPkkNM2FyeBfGAMKZhS7knw=="
+   },
+   {
+    "id": "x9",
+    "who": "edgar",
+    "t": {
+     "k": "soclv",
+     "n": 6
+    },
+    "key": "41500b00a55531986163e2f8",
+    "c": "MGqFCI0/cFUs/2GdOePvhbZJxIkBcm29ezxm6Dm5/kxsLvRQgQ5NJ9inKQ5s8aXI2qOWcYn2kNQdhGKsEx2zdl8Qu0zKYVx+HyZQuzox0DIJF/AQYhpj4f/CaHQjaUQ8LgIUL/w5AYUpwLzQJdljk/IWFqZAT+mps9DUls/VTSbzHvYcOqQqgg1G9M6zPk2EZC97YUJqZ/Dd47lq7SZkpSwwErpv9T25FoNQqKdlJdDFJt3bfOH8z1Qbf7dzMYA3/8Au7yWxhDibhYkj2KGphxH9Ipits/IT0DBUZ8Uaq9RU6482+YuIjMgKDOsb+YyPSmcS7zLs5WCzhMDRAw31zuqzN919H8isHtD3pyXZg/TbAc3s2joLw1oRF9zkSXNJ4VzqMg6pZpJRQwRLzeiNboG85GForai9Sd2eccOq0StOxizCwlU5NcDQKSg0sP9b+Qla37mZRdKIjKJIHFxqWH6j9mxU7wxbcBbaQCGN5l999H4mOtQzPr1eYG78pEg+8rF3Leea3slqdi6hdJngYHAOlqcA6Oyx3YLz6uoVqz7ay6JPA5UqAVcJ9aFAo2BYl/Z1r3P2xI/89n3kaYPRnnPvODLRXrX1gBKL9kaJvLo5sN9u3NuL04hv/9TUlXiE1wMoeknerPw83v1r1TEji1n4fxLje6eVMTu1Fmn2cZPQPI432dpftk/zV61NYnZEPO8h276BrKkv70EVFBjcgrKrheacVhJaWg0PY/VoW5YekSgM1jaM9jT3rGssJ1xI+SCWEq57LsvrYjEHVTawl0URq4NlMrbsktTvkHEjomlDps4EZSUCUV7MH/Nnx0E="
+   },
+   {
+    "id": "x10",
+    "who": "mina",
+    "t": {
+     "k": "soclv",
+     "n": 10
+    },
+    "key": "feb77e68f03fd94560cfed2e",
+    "c": "6REO07qjfXwfj4HAP/ovAj0fJGYhSwvXajMNrtuaw5zqjPZDyC9IjZOYb3uCbC/2IjgKWoz8KQkTrmfvZtTAhiq9uKDA++lqcZNuPg/QE4ccoaYuoWH71/QCAr8S/spVT4sM/+pIyW1zRm/KDGlKjm/R2M5l6kn3z9PyUyXZgdTuxE0y1gQFG4SQFmGWs/QpmkrzlPN/bnmARFpQoEXVJVRit93CCPi6UzABYeaMJDhDbIbI9YUns1GF+MNUQE6C1ZGjhMBrDqmZpoG2qoNaYV6ISlVFkMsx7N7YaIDfGhr/JwQrEgH0Br4PaXCYBQHWGjz6g93ImtC2JStiUPTzBwh0Ch4W8KrUMde35hXtTNgiSqNfAYxRzVqnwXahMUgwCzalvWdM8Cz+BbYoUPl0KPCw/uQtCEQBAVt6HKAJqLq+acskQJP7OV1zeGcC/hDCbE/7F/fLL6ny4tF/TkJiR7XAyfguJIH4oSTTEs6GmKh18g7VWXnkJkDPQ2EVtI8ALCLaKVfaGzfuOy44Cd56wlvLXqGp3K5uTkmbWc6Lmb9/iFyx+/OjEqxAtL+1AOlyQEhOvI0Lhrtc7an5ztXVNTG674NqV2opgnTYdVKgpGrhSzNRY5DuFAbJT6jwYnQ85acfEZJeQF9hE2WI6IE2nfL+32yXna5nFYuPkR283bGA2uYjZ7WmA/L/mX3TZ2hvdnN75SLHE7seS9KQRn6ACwCaHYgJsZZsJukSlSk0uqGse8RLijP6+g45xk4n6zW0bY3M4vUFIfryygL21KmAHGSuj81kmzmYStQSH458xidukBKrpo2Nvap8b6sdlzp7ftWbckx4y6VyE5RG0lKPM/3kFtq9P7/krtGZ51b4tPAOR3L6JHZDnGgMqy5jTKiiYr1b8tSu5VLjwy6EPKSHlcsCOWZdtCJvLms/DpvOiQ15pN2Y8N6MlVl3OhosqYPOmTeqKJ4BXSj4Ge5XF8CYHUQra4dWpe7RxGYKoFzxMNAbQCwkdblRdhyASPHlLmuQahQfILWW2FqW8h530ndQwyMWesvEnwSzIeY3BSOtN9qsF24c1yzNU4pHMpfhWjjYFKYrRXGDP+VwrHUe4iu5DF93HDQ="
    }
   ],
   "words": [

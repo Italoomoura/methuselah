@@ -11,7 +11,7 @@ Todo o conteúdo fica em arquivos JSON, separados do código:
 
 | Arquivo | O que tem |
 |---|---|
-| `content/course.json` | trilhas, seções, partes, personagens, ligas, economia |
+| `content/course.json` | trilhas, seções, partes, personagens, ligas, economia. Uma frase pode ter `alt`: outras traduções que também contam como certas |
 | `content/shop.json` | peças do avatar (loja, níveis, ligas, eventos), com o desenho em SVG |
 | `content/events.json` | eventos sazonais e missões |
 | `content/achievements.json` | conquistas, como regras (`{"k": "streak", "n": 7}`) |
@@ -71,7 +71,7 @@ Em `localhost` o app usa sempre os arquivos do disco. Use `http://localhost:8765
 ## Amigos, liga e backup (Firebase, plano gratuito Spark)
 
 - Projeto Firebase `methuselah-358ff`: login anônimo e Firestore. A configuração em `app.js` é pública por natureza; quem protege os dados são as regras em [`firestore.rules`](firestore.rules).
-- `groups/{código da sociedade}/league/{id}`: as Societies (os antigos grupos). Cada linha é a ficha pública de um membro, e é nela que viajam o nome e o brasão da sociedade (vale o mais recente) e o placar do jogo de salão do dia. A missão semanal soma o XP da semana dos membros (250 XP por membro, no mínimo 2); quando enche, cada um ganha 60 soberanos no próprio celular. O código é o convite e nunca vai para o repositório.
+- `groups/{código da sociedade}/league/{id}`: as Societies (os antigos grupos). Cada linha é a ficha pública de um membro, e é nela que viajam o nome e o brasão da sociedade (vale o mais recente) e o placar do jogo de salão do dia. A missão semanal soma o XP da semana dos membros (600 XP por membro, no mínimo 2); quando enche, cada um ganha 100 soberanos no próprio celular. A sociedade também tem nível (1 a 10): cada membro leva na ficha o XP que ganhou desde que entrou (`sx`), a soma define o nível (`SOC_LV` em app.js) e cada nível dá a cada membro, uma vez, o que está em `SOC_REWARDS` (soberanos, peças com `src: "soc"` e `lv`, emblemas e lemas novos do brasão). O código é o convite e nunca vai para o repositório.
 - `people/{id}` e `codes/{código de amigo}`: amigos sem grupo. Quem digita o código de alguém vira amigo dessa pessoa (as duas pontas se seguem). Só os aparelhos que provam o código de recuperação escrevem a própria linha.
 - `saves/{código de sincronização}`: o progresso inteiro. O código aparece em Perfil → Your account. Usado em outro aparelho (PC, outro celular), os dois ficam sincronizados ao vivo: cada aparelho guarda a última versão combinada (a base), e uma fusão de três vias junta o que foi feito dos dois lados (XP e contadores somam, listas se unem, configurações ficam com a mais nova). As gravações passam por transação, então dois aparelhos salvando juntos não se apagam.
 - Ninguém consegue listar grupos ou saves: só quem conhece o código acessa.

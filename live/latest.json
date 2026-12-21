@@ -1,13 +1,13 @@
 {
- "version": "1.16.0",
- "serial": 16,
+ "version": "1.17.0",
+ "serial": 17,
  "minNative": 7,
  "url": "https://italoomoura.github.io/methuselah/live/latest.json",
  "files": [
   {
    "file_name": "app.js",
-   "file_hash": "0c25dacd495c8c7792f4b4f737fec07e92536a9447d1ca7e61ced39671bd1f7f",
-   "download_url": "https://italoomoura.github.io/methuselah/app.js?v=0c25dacd495c"
+   "file_hash": "783570738129ac2deb7224ef79eb261e40afa2df7768c311fa3c6f3ed7f75f23",
+   "download_url": "https://italoomoura.github.io/methuselah/app.js?v=783570738129"
   },
   {
    "file_name": "art/bess-angry.webp",
@@ -276,13 +276,13 @@
   },
   {
    "file_name": "content/achievements.json",
-   "file_hash": "33ce38b26389507b913a36ca01f2f5bd2d86c13852c9bd632f4471c4cd80e0af",
-   "download_url": "https://italoomoura.github.io/methuselah/content/achievements.json?v=33ce38b26389"
+   "file_hash": "ded5712a133c428d61e12f1ba28b3ef36785ece72e05f7ad88d6cae5098c6ce0",
+   "download_url": "https://italoomoura.github.io/methuselah/content/achievements.json?v=ded5712a133c"
   },
   {
    "file_name": "content/course.json",
-   "file_hash": "4c1e440ea285258a8b6cd47121bfe3bceb1f74b11909a23cb0cc44d6d3ffd9a5",
-   "download_url": "https://italoomoura.github.io/methuselah/content/course.json?v=4c1e440ea285"
+   "file_hash": "857e5e927fdd0d512928f0f67d0b2769caf75567a768c3e686a0be369f3e64a6",
+   "download_url": "https://italoomoura.github.io/methuselah/content/course.json?v=857e5e927fdd"
   },
   {
    "file_name": "content/events.json",
@@ -291,13 +291,13 @@
   },
   {
    "file_name": "content/manifest.json",
-   "file_hash": "ecb635b448602f94748b33d6447263871cc54e6bc0a538101adfe4f8cbcbdaf5",
-   "download_url": "https://italoomoura.github.io/methuselah/content/manifest.json?v=ecb635b44860"
+   "file_hash": "49679d60066e0dd61bd2df922cef7167c28071d9c67100c7c1cf2a7f976b698d",
+   "download_url": "https://italoomoura.github.io/methuselah/content/manifest.json?v=49679d60066e"
   },
   {
    "file_name": "content/shop.json",
-   "file_hash": "fb969a7d2f6d1ec610f8927356c0082384e4f4a7ee2725815a3060756da2fa2f",
-   "download_url": "https://italoomoura.github.io/methuselah/content/shop.json?v=fb969a7d2f6d"
+   "file_hash": "c27c198a62b99008788e2f1df483b7ad34d16bec3ba86005a3b03a668a0f1fd3",
+   "download_url": "https://italoomoura.github.io/methuselah/content/shop.json?v=c27c198a62b9"
   },
   {
    "file_name": "edgar.png",
@@ -331,8 +331,8 @@
   },
   {
    "file_name": "index.html",
-   "file_hash": "96c4275edeb42498bd7b688ef43a01cea2a2dff1d1f3377c95e423d96ebb9328",
-   "download_url": "https://italoomoura.github.io/methuselah/index.html?v=96c4275edeb4"
+   "file_hash": "865fba05b363befe1d03269b39fe7895060a31999f026ab17b6410a876718fca",
+   "download_url": "https://italoomoura.github.io/methuselah/index.html?v=865fba05b363"
   },
   {
    "file_name": "manifest.webmanifest",

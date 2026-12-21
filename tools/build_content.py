@@ -11,7 +11,7 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 C = lambda *p: os.path.join(root, *p)
 load = lambda p: json.load(open(p, encoding="utf-8"))
 FILES = ["course", "shop", "events", "achievements"]
-RULES = {"lessons", "perfect", "streak", "parts", "sections", "crowns", "methuselah", "eventPieces", "seasonRun", "seasons",
+RULES = {"socLevel", "lessons", "perfect", "streak", "parts", "sections", "crowns", "methuselah", "eventPieces", "seasonRun", "seasons",
          "words", "level", "league", "friends", "wearing", "xp", "owned"}
 MISSIONS = {"lessons", "xp", "perfect", "days", "legend", "words"}
 SLOTS = {"hat", "outfit", "cape", "acc", "frame"}
@@ -57,10 +57,11 @@ lore = course.get("lore", {"pages": []})
 pages = {pg["id"] for pg in lore.get("pages", [])}
 for pid, pc in shop["pieces"].items():
     if pc.get("src") == "lore" and pc.get("page") not in pages: err(f"piece {pid}: unknown page {pc.get('page')}")
+    if pc.get("src") == "soc" and not (isinstance(pc.get("lv"), int) and 2 <= pc["lv"] <= 10): err(f"piece {pid}: society pieces need lv 2 to 10")
 for pg in lore.get("pages", []):
     if pg.get("who") not in course["characters"]: err(f"page {pg.get('id')}: unknown character {pg.get('who')}")
     if pg.get("piece") and pg["piece"] not in shop["pieces"]: err(f"page {pg['id']}: unknown piece {pg['piece']}")
-    if pg.get("t", {}).get("k") not in {"level", "taps", "xp", "streak", "lessons", "moon", "night", "join", "part", "date", "event", "ach", "track", "word", "fri13", "soc"}:
+    if pg.get("t", {}).get("k") not in {"level", "taps", "xp", "streak", "lessons", "moon", "night", "join", "part", "date", "event", "ach", "track", "word", "fri13", "soc", "soclv"}:
         err(f"page {pg.get('id')}: unknown trigger (needs new app code)")
 # events
 for e in events:
