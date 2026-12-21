@@ -73,6 +73,9 @@ if AUDIO:
     run(sys.executable, "tools/pack_audio.py")
 
 step("Content")
+# The hidden pages are sealed from a private source kept beside the repository, when this machine has it.
+if not DRY and os.path.exists(os.path.join(ROOT, "..", "Methuselah-audio-src", "lore", "lore.txt")):
+    run(sys.executable, "tools/build_lore.py")
 if DRY:
     keep = open(os.path.join(ROOT, "content", "manifest.json"), "rb").read()
     run(sys.executable, "tools/build_content.py")  # it rewrites the manifest: put the old one back

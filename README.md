@@ -108,3 +108,7 @@ Em `localhost` o app usa sempre os arquivos do disco. Use `http://localhost:8765
 - O app instalado no iPhone tem armazenamento separado do Safari: o progresso feito no Safari passa para o app pelo código de recuperação (o guia mostra o código).
 - Convites `#join=` abertos no iPhone caem no Safari, não no app instalado: lá dentro, use **Join with a code** com o código do grupo, que vai na mensagem do convite.
 - O que o iPhone não tem: lembretes às 19h (exigiriam um servidor de push). O reconhecimento de voz depende do Safari; sem ele, os exercícios de fala viram de escuta.
+
+## Páginas escondidas
+
+O app guarda uma história escondida em páginas ("torn pages") que vão aparecendo com o uso. O texto fica cifrado em `content/course.json` (`lore`); a fonte em texto puro fica fora do repositório, em `../Methuselah-audio-src/lore/`, e `tools/build_lore.py` a sela (o `publish.py` roda isso sozinho quando a fonte existe). Não coloque o texto das páginas no repositório.

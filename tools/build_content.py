@@ -52,6 +52,16 @@ for pid, pc in shop["pieces"].items():
     if pc.get("src") == "shop" and pc.get("rarity") not in shop["price"]: err(f"piece {pid}: bad rarity")
     if not re.match(r"^\s*<", pc.get("svg", "")) or re.search(r"<script|on\w+\s*=|javascript:", pc["svg"] + pc.get("over", ""), re.I):
         err(f"piece {pid}: svg must be plain markup, without scripts or event handlers")
+# hidden pages (sealed by tools/build_lore.py) and the pieces they unlock
+lore = course.get("lore", {"pages": []})
+pages = {pg["id"] for pg in lore.get("pages", [])}
+for pid, pc in shop["pieces"].items():
+    if pc.get("src") == "lore" and pc.get("page") not in pages: err(f"piece {pid}: unknown page {pc.get('page')}")
+for pg in lore.get("pages", []):
+    if pg.get("who") not in course["characters"]: err(f"page {pg.get('id')}: unknown character {pg.get('who')}")
+    if pg.get("piece") and pg["piece"] not in shop["pieces"]: err(f"page {pg['id']}: unknown piece {pg['piece']}")
+    if pg.get("t", {}).get("k") not in {"level", "taps", "xp", "streak", "lessons", "moon", "night", "join", "part", "date", "event", "ach", "track", "word", "fri13", "soc"}:
+        err(f"page {pg.get('id')}: unknown trigger (needs new app code)")
 # events
 for e in events:
     if e.get("piece") not in shop["pieces"]: err(f"event {e.get('id')}: unknown piece {e.get('piece')}")

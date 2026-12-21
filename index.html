@@ -373,6 +373,34 @@ span.rc{min-height:30px;color:var(--mute)}
 /* hidden themes, unlocked by levels */
 [data-theme=gaslight]{--bg:#fbf5ea;--soft:#f4ecdc;--panel:#efe4cf;--line:#e6d9bf;--ink:#2b2117;--mute:#7a6a55;--acc:#8a4b1f;--acc2:#64360f;--lock:#e8dcc4}
 [data-theme=absinthe]{--bg:#f3f8ef;--soft:#e9f2e3;--panel:#e0ecd8;--line:#d4e3ca;--ink:#1d2a1a;--mute:#5d6e57;--acc:#3f7a3a;--acc2:#2b5a27;--lock:#dce8d4}
+[data-theme=deluge]{--bg:#eef3f4;--soft:#e2ebee;--panel:#d6e3e7;--line:#c5d6db;--ink:#14252b;--mute:#55707a;--acc:#2c6274;--acc2:#1c4553;--lock:#d0dde1}
+/* torn pages */
+.achnote{display:block;font-style:italic;color:var(--acc);margin-top:2px}
+.pagesbtn{margin-top:14px;justify-content:center;font-family:Georgia,serif}
+.pdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#b3263f;margin-left:6px;vertical-align:middle}
+.pagelist{display:grid;gap:8px;max-height:52vh;overflow:auto;margin:10px 0}
+.pagerow{display:flex;justify-content:space-between;align-items:baseline;gap:10px;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fbf7ee;font-family:Georgia,serif;color:var(--ink)}
+.pagerow small{color:var(--mute);white-space:nowrap}
+.pagerow.unread b::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#b3263f;margin-left:6px;vertical-align:middle}
+.lorepage{background:#fbf6ea;border:1px solid #e4d7bb;border-radius:12px;padding:16px 18px;font-family:Georgia,"Times New Roman",serif;color:#2b2117;max-height:62vh;overflow:auto;box-shadow:inset 0 0 40px rgba(140,110,60,.12)}
+.lorepage>small{color:#8a7350;letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+.lorepage h2{font-family:Georgia,serif;margin:4px 0 10px}
+.lorepage p{line-height:1.6;margin:0 0 10px}
+.lorepage p.cipher{font-size:22px;letter-spacing:.18em;text-align:center;margin:14px 0;word-break:break-word}
+.mark{color:#a3162c;font-size:1.5em;font-weight:700;font-style:italic;padding:0 2px}
+.mark sup{font-size:.45em;color:#8a7350;margin-left:1px}
+.whisper{font-family:Georgia,serif;font-style:italic;color:var(--mute);max-width:420px;margin:4px auto 10px}
+.whisper span{font-style:normal;font-size:12px}
+.loreRow i{font-family:Georgia,serif}
+.visit{display:flex;align-items:center;gap:12px;background:#fbf6ea;border:1px solid #e4d7bb;border-radius:14px;padding:10px 12px;margin:10px 0}
+.visit .ch{width:64px;flex:none}
+.visit b{display:block;font-family:Georgia,serif;font-weight:600}
+.visit small{color:#8a7350;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.peck{animation:peck .25s ease}
+@keyframes peck{50%{transform:rotate(-6deg) translateY(2px)}}
+[data-day=flood] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;background:repeating-linear-gradient(100deg,transparent 0 22px,rgba(70,105,125,.13) 22px 23px);background-size:46px 46px;animation:rain .45s linear infinite}
+@keyframes rain{to{background-position:-8px 46px}}
+@media (prefers-reduced-motion:reduce){[data-day=flood] body::after{animation:none}.peck{animation:none}}
 [data-theme] .top{background:color-mix(in srgb,var(--bg) 94%,transparent)}
 [data-theme] nav.tabs,[data-theme] .sheet>div{background:var(--bg)}
 @media (max-width:420px){nav.tabs button{font-size:11px}.avrow{grid-template-columns:minmax(0,1fr)}}

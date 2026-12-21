@@ -39,7 +39,7 @@ const fresh = () => ({
   feed: [], achGot: {}, following: {}, blocked: {}, removed: {}, reacts: {}, giftsOut: [], giftsIn: {}, hideFeed: false,
   code: "", eggs: {}, theme: "", caw: false, achInit: false, track: "vic",
   owned: {}, potions: [], potionMs: 0, potionDay: "", freezes: 0, frozen: {}, freezeNote: "",
-  soc: null, socQuests: {}, parlour: null,
+  soc: null, socQuests: {}, parlour: null, lore: {}, loreKeys: {}, loreRead: {}, loreMoon: -1,
   legend: {}, dailyDone: "", methRun: 0, methBest: 0, methSeasons: 0, methSeen: false,
   evt: {}, evPieces: {}, evSeen: ""
 });
@@ -106,8 +106,9 @@ const EGGS = {
   33: { k: "theme", id: "absinthe", t: "Hidden theme unlocked: Absinthe, a pale green palette for late readers." },
   42: { k: "msg", t: "Lady Ophelia, in a whisper: \u201cForty-two levels. I have seen centuries pass with less devotion.\u201d" }
 };
-const THEMES = { gaslight: "Gaslight", absinthe: "Absinthe" };
-function applyTheme() { document.documentElement.dataset.theme = S.theme && S.eggs[S.theme === "gaslight" ? 13 : 33] ? S.theme : ""; }
+const THEMES = { gaslight: "Gaslight", absinthe: "Absinthe", deluge: "Deluge" };
+function themeOpen(t) { return t === "gaslight" ? !!S.eggs[13] : t === "absinthe" ? !!S.eggs[33] : t === "deluge" ? !!S.lore?.x4 : false; }
+function applyTheme() { document.documentElement.dataset.theme = S.theme && themeOpen(S.theme) ? S.theme : ""; document.documentElement.dataset.day = dayFx(); }
 // Achievements come from content/achievements.json as rules { k, n, track? }. A rule kind this app version does not
 // know is skipped, so new content never breaks an older app (tools/build_content.py lists the known kinds).
 const ACH_RULES = {
@@ -141,7 +142,7 @@ function checkAch() {
 }
 function unlockedPieces() {
   const L = levelInfo().L;
-  return Object.entries(AVATAR.PIECES).filter(([id, p]) => p.src === "event" ? !!S.evPieces[id] : p.src === "shop" ? !!S.owned[id] : p.src === "level" ? L >= p.at : S.maxLeague >= p.at).map(([id]) => id);
+  return Object.entries(AVATAR.PIECES).filter(([id, p]) => p.src === "lore" ? !!S.lore[p.page] : p.src === "event" ? !!S.evPieces[id] : p.src === "shop" ? !!S.owned[id] : p.src === "level" ? L >= p.at : S.maxLeague >= p.at).map(([id]) => id);
 }
 function day(d = today()) { return S.days[d] ||= { xp: 0, tasks: 0, min: 0 }; }
 function streak() {
@@ -561,6 +562,7 @@ function render() {
   closeWeeks();
   applyTheme();
   if (checkAch().length) save();
+  if (checkLore()) save();
   applyFreezes();
   { const un = unlockedPieces(), eq = (S.avatar.eq ||= {}); for (const k in eq) if (!un.includes(eq[k])) delete eq[k]; }
   ({ path: viewPath, vocab: viewVocab, leagues: viewLeague, friends: viewFriends, profile: viewProfile, shop: viewShop, meth: viewMeth, event: viewEvent })[tab]();
@@ -578,7 +580,8 @@ function viewPath() {
   let html = `<div class="tracks" role="tablist" aria-label="Track">${C.tracks.map(t => `<button role="tab" data-track="${t.id}" aria-selected="${t.id === T.id}"><b>${esc(t.name)}</b><small>${esc(t.period)} · ${Math.round(100 * curIndex(t.id) / NODES_BY[t.id].length)}%</small></button>`).join("")}</div>
   <section class="hero"><div><h1>${esc(Sec.title)}</h1><p>${esc(T.name)} track · Section ${Sec.n} · ${esc(T.period)}</p>
     <div class="goal" aria-label="Daily goal"><span style="width:${Math.min(100, dx / S.goal * 100)}%"></span></div>
-    <p>${dx >= S.goal ? "Daily goal reached. Splendid!" : `${S.goal - dx} XP to go for today's goal`}</p></div>${ch("edgar", dx >= S.goal ? "proud" : "neutral", "float")}</section>`;
+    <p>${dx >= S.goal ? "Daily goal reached. Splendid!" : `${S.goal - dx} XP to go for today's goal`}</p></div>${ch("edgar", dayFx() === "mourning" ? "sad" : dx >= S.goal ? "proud" : "neutral", "float")}</section>`;
+  html += visitCard();
   html += installBanner();
   if (risk) html += `<div class="risk">${ch("edgar", "sleeping")}<div><b>Your ${st}-day streak is at risk.</b><br>One lesson or practice today keeps it alive.</div></div>`;
   html += `<div class="wotd"><div class="grow"><small>Word of the day</small><b>${esc(w.en)}</b> <span class="ipa">/${ipaHtml(w.ipa)}/</span><small>Modern: ${esc(w.mod)}</small></div>
@@ -622,6 +625,7 @@ function viewPath() {
   $$("[data-say]").forEach(b => b.onclick = () => speak(b.dataset.say));
   $("#share").onclick = () => navigator.clipboard?.writeText(`Methuselah word of the day: ${w.en} /${w.ipa}/ (modern: ${w.mod}). Use it in a sentence today!`).then(() => toast("Copied. Send it to your friends!"), () => toast("Could not copy here"));
   $("#usei").onclick = () => { S.used[today()] = w.id; save(); toast("Noted. Upon my word!"); render(); };
+  bindLorePath();
   $("#prac") && ($("#prac").onclick = () => startLesson({ kind: "practice", id: "practice", exs: buildPractice(), part: 0 }));
   const cur = $(".node.cur span.start"); if (cur && !viewPath.scrolled) { viewPath.scrolled = 1; cur.closest(".node").scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" }); }
 }
@@ -864,7 +868,7 @@ function finishLesson() {
   L = null;
   app.innerHTML = `<div class="lesson"><div class="done ${perfect && passed ? "glow" : ""}">${ch("edgar", passed ? "excited" : "sad", passed ? "bounce" : "shake")}
     <h1>${!passed ? "Almost there" : o.crowned ? "Legendary!" : o.kind === "legend" ? "Crown defended!" : o.id === "daily" ? "Daily practice done!" : o.id === "parlour" ? "Parlour game done!" : o.kind === "practice" ? "Practice done!" : perfect ? "Flawless lesson!" : o.kind === "test" ? "Test complete!" : "Lesson complete!"}</h1>
-    ${msg ? `<p>${esc(msg)}</p>` : ""}
+    ${msg ? `<p>${esc(msg)}</p>` : ""}${passed && levelInfo().L >= 3 && Math.random() < 0.06 ? whisperHtml() : ""}
     <div class="cards"><div class="card"><small>XP${o.doubled ? " ×2" : ""}</small><b>+${xp}</b></div><div class="card g"><small>Accuracy</small><b>${acc}%</b></div><div class="card f"><small>Time</small><b>${min} min</b></div></div>
     ${say && passed ? `<div class="today"><small>Say it to a friend today</small><p>${esc(P.sayToday)}</p><small style="font-weight:600">Instead of: ${esc(ITEMS[Object.keys(ITEMS).find(k => ITEMS[k].en === P.sayToday)]?.mod || "")}</small> <button class="say" data-say="${esc(P.sayToday)}" aria-label="Listen">${I.play}</button></div>` : ""}
     <button class="btn wide" id="next">Continue</button></div></div>`;
@@ -1116,7 +1120,7 @@ function avatarEditor(box, pieces) {
     const thumbs = (key, idxs, names, view = "") => `<div class="pieces thumbs">${idxs.map(i => `<button class="piece" data-k="${key}" data-v="${i}" aria-pressed="${a[key] === i}">${A.svg({ ...a, eq: view ? {} : a.eq, [key]: i }, 60, "", view)}<small>${esc(names[i])}</small></button>`).join("")}</div>`;
     const row = (label, body) => `<div class="avrow col"><span>${label}</span>${body}</div>`;
     const all = list => list.map((_, i) => i);
-    const need = p => p.src === "event" ? `${(C.events.find(e => e.id === p.ev) || {}).name || "Event"}` : p.src === "shop" ? `Shop · ${A.PRICE[p.rarity]}` : p.src === "level" ? `Level ${p.at}` : `${C.leagues[p.at].name} league`;
+    const need = p => p.src === "lore" ? "???" : p.src === "event" ? `${(C.events.find(e => e.id === p.ev) || {}).name || "Event"}` : p.src === "shop" ? `Shop · ${A.PRICE[p.rarity]}` : p.src === "level" ? `Level ${p.at}` : `${C.leagues[p.at].name} league`;
     let body = "";
     if (avTab === "face") body = row("Complexion", sw("skin", A.SKIN, A.SKINN, A.ORDER.skin)) + row("Expression", thumbs("face", all(A.FACES), A.FACES, "face"))
       + row("Eyes", thumbs("eyes", all(A.EYES), A.EYES, "face")) + row("Lips", sw("lips", A.LIPC, A.LIPS))
@@ -1145,9 +1149,10 @@ function avatarEditor(box, pieces) {
     };
     $$("[data-slot]", box).forEach(b => b.onclick = () => {
       const id = b.dataset.id, slot = b.dataset.slot;
-      if (id && !un.includes(id)) return toast(A.PIECES[id].src === "event" ? `${A.PIECES[id].name}: finish every mission of ${need(A.PIECES[id])} (it comes back every year)` : A.PIECES[id].src === "shop" ? `${A.PIECES[id].name}: sold in the shop for ${A.PRICE[A.PIECES[id].rarity]} sovereigns, when it is in stock` : `${A.PIECES[id].name}: unlocks at ${need(A.PIECES[id])}`);
+      if (id && !un.includes(id)) return toast(A.PIECES[id].src === "lore" ? `${A.PIECES[id].name}: somewhere, a torn page mentions this.` : A.PIECES[id].src === "event" ? `${A.PIECES[id].name}: finish every mission of ${need(A.PIECES[id])} (it comes back every year)` : A.PIECES[id].src === "shop" ? `${A.PIECES[id].name}: sold in the shop for ${A.PRICE[A.PIECES[id].rarity]} sovereigns, when it is in stock` : `${A.PIECES[id].name}: unlocks at ${need(A.PIECES[id])}`);
       if (id) S.avatar.eq[slot] = id; else delete S.avatar.eq[slot];
       save(); draw(`[data-slot="${slot}"][data-id="${id}"]`);
+      if (id && A.PIECES[id].note) toast(A.PIECES[id].note);
     });
     if (focusSel) $(focusSel, box)?.focus();
   };
@@ -1276,11 +1281,13 @@ function viewFriends() {
     const q = fq.trim().toLowerCase();
     if (!q) return res.innerHTML = "";
     const hits = vis.filter(o => clip(o.name).toLowerCase().includes(q) || clip(o.code, 6).toLowerCase() === q).slice(0, 6);
-    const asCode = /^[a-z0-9]{6}$/.test(q) && !hits.some(o => clip(o.code, 6).toLowerCase() === q) ? q.toUpperCase() : "";
-    res.innerHTML = hits.map(o => personRow(o, iFollow(o.id) ? `<small class="note">friend</small>` : `<button class="btn sm" data-follow="${esc(o.id)}">Add friend</button>`)).join("")
+    const lw = loreWord(q);
+    const asCode = !lw && /^[a-z0-9]{6}$/.test(q) && !hits.some(o => clip(o.code, 6).toLowerCase() === q) ? q.toUpperCase() : "";
+    res.innerHTML = loreRow(lw) + hits.map(o => personRow(o, iFollow(o.id) ? `<small class="note">friend</small>` : `<button class="btn sm" data-follow="${esc(o.id)}">Add friend</button>`)).join("")
       + (asCode ? `<div class="frow"><span class="fwho"><span><b class="code">${esc(asCode)}</b><small>Friend code</small></span></span><button class="btn sm" id="byCode">Add friend</button></div>` : "")
-      + (!hits.length && !asCode ? `<p class="note">${fb ? "Type your friend's 6-character code to add them." : "Friends appear when you are online."}</p>` : "");
+      + (!hits.length && !asCode && !lw ? `<p class="note">${fb ? "Type your friend's 6-character code to add them." : "Friends appear when you are online."}</p>` : "");
     $("#byCode", res) && ($("#byCode", res).onclick = () => addByCode(asCode));
+    $("#loreGo", res) && ($("#loreGo", res).onclick = () => { const pg = lw.page; if (!S.lore[pg.id]) S.lore[pg.id] = Date.now(); S.loreKeys[pg.id] = lw.w; fq = ""; save(); openPage(pg); });
     bindRows(res);
   };
   $("#fq").oninput = e => { fq = e.target.value; search(); };
@@ -1326,7 +1333,7 @@ function personSheet(id) {
 function viewProfile() {
   const lv = levelInfo(), st = streak(), nW = Object.keys(S.cards).length, eggs = Object.keys(S.eggs).map(Number).sort((a, b) => a - b);
   const conj = S.tagStats["Conjugation"] || { r: 0, w: 0 }, conjAcc = conj.r + conj.w ? Math.round(100 * conj.r / (conj.r + conj.w)) : null;
-  const ach = achList().map(a => a.slice(1));
+  const ach = achList().map(([id, n, d, on]) => [n, d, on, on ? ((C.achievements || []).find(a => a.id === id) || {}).note || "" : ""]);
   const tags = Object.entries(S.tagStats).filter(([t]) => t !== "Speaking skipped").sort((a, b) => (b[1].r + b[1].w) - (a[1].r + a[1].w));
   shell(`<div class="prof"><button class="avbtn" id="editAv" aria-label="Edit your avatar">${AVATAR.svg(S.avatar, 120, "Your avatar")}<span>Edit</span></button><div><h1>${esc(S.name)}</h1><p class="note">Joined ${esc(S.created.split("-").reverse().join("/"))} · ${esc(C.leagues[S.league].name)} league</p>
     <b>Level ${lv.L}</b><div class="lvl"><span style="width:${lv.into / lv.need * 100}%"></span></div><small class="note">${lv.into}/${lv.need} XP to level ${lv.L + 1}</small></div></div>
@@ -1335,14 +1342,15 @@ function viewProfile() {
     <button class="btn ghost wide" id="profShop" style="margin-top:12px">${I.coin} Open the shop</button>
     <h2 class="sec">Accuracy by mistake type</h2>
     ${tags.length ? `<div class="rank">${tags.map(([t, v]) => { const a = Math.round(100 * v.r / (v.r + v.w)); return `<div><div style="display:flex;justify-content:space-between"><span>${esc(t)}</span><b>${a}%</b></div><div class="lvl"><span style="width:${a}%;background:${a >= 80 ? "var(--acc)" : "var(--bad)"}"></span></div></div>`; }).join("")}</div><p class="note">${conjAcc == null ? "" : `Conjugation: ${conjAcc}% correct. The track goal is 80%.`}</p>` : `<p class="note">Do some lessons to see where you shine and where you slip.</p>`}
-    <h2 class="sec">Achievements</h2><div class="ach">${ach.map(([n, d, on]) => `<div class="${on ? "" : "off"}"><span style="color:${on ? "var(--coin)" : "var(--lock)"}">${I.trophy}</span><div><b>${n}</b><br><small class="note">${d}</small></div></div>`).join("")}</div>
+    <h2 class="sec">Achievements</h2><div class="ach">${ach.map(([n, d, on, note]) => `<div class="${on ? "" : "off"}"><span style="color:${on ? "var(--coin)" : "var(--lock)"}">${I.trophy}</span><div><b>${n}</b><br><small class="note">${d}</small>${note ? `<small class="achnote">${esc(note)}</small>` : ""}</div></div>`).join("")}</div>
     ${eggs.length ? `<h2 class="sec">Curiosities</h2><div class="rank">${eggs.map(l => `<div class="egg"><small class="note">Level ${l}</small><br>${esc(EGGS[l].t)}</div>`).join("")}</div>` : ""}
+    ${Object.keys(S.lore).length ? `<button class="btn ghost wide pagesbtn" id="pages">Torn pages · ${Object.keys(S.lore).length}${loreData().pages.some(p => S.lore[p.id] && !S.loreRead[p.id]) ? ' <span class="pdot" aria-label="unread"></span>' : ""}</button>` : ""}
     <h2 class="sec">Settings</h2>
     <div class="field"><label for="pn">Username</label><input id="pn" maxlength="24" value="${esc(S.name)}"></div>
     <p style="margin:12px 0 6px">Daily goal</p><div class="seg">${[10, 20, 30].map(v => `<button data-g="${v}" aria-pressed="${S.goal === v}">${v} XP</button>`).join("")}</div>
     ${NP.LocalNotifications ? `<label class="check"><input type="checkbox" id="remind" ${S.remindOff ? "" : "checked"}> Remind me at 7 pm on days I have not studied</label>` : ""}
     <label class="check"><input type="checkbox" id="hideFeed" ${S.hideFeed ? "checked" : ""}> Hide my news from friends' feeds</label>
-    ${S.eggs[13] || S.eggs[33] ? `<p style="margin:12px 0 6px">Colour theme</p><div class="seg"><button data-th="" aria-pressed="${!S.theme}">Classic</button>${[[13, "gaslight"], [33, "absinthe"]].filter(([l]) => S.eggs[l]).map(([, id]) => `<button data-th="${id}" aria-pressed="${S.theme === id}">${THEMES[id]}</button>`).join("")}</div>` : ""}
+    ${Object.keys(THEMES).some(themeOpen) ? `<p style="margin:12px 0 6px">Colour theme</p><div class="seg"><button data-th="" aria-pressed="${!S.theme}">Classic</button>${Object.keys(THEMES).filter(themeOpen).map(id => `<button data-th="${id}" aria-pressed="${S.theme === id}">${THEMES[id]}</button>`).join("")}</div>` : ""}
     ${S.eggs[21] ? `<label class="check"><input type="checkbox" id="caw" ${S.caw ? "checked" : ""}> Edgar's call when a lesson ends</label>` : ""}
     <p class="note" id="verLine">Version: content ${esc(window.CONTENT?.version ?? "?")}</p>
     <p class="note">Speaking: ${canSpeak() ? (micOk() ? "speech recognition on" : "paused for 15 min (Can't speak now)") : "not available in this browser; speaking exercises become listening"}. Voice: ${CLIPS ? "recorded British voice" : esc(voice ? voice.name : anyEn ? anyEn.name : "no English voice found")}.</p>
@@ -1357,6 +1365,7 @@ function viewProfile() {
   $$("[data-th]").forEach(b => b.onclick = () => { S.theme = b.dataset.th; save(); render(); });
   $("#caw") && ($("#caw").onchange = e => { S.caw = e.target.checked; save(); if (S.caw) caw(); });
   $$("[data-g]").forEach(b => b.onclick = () => { S.goal = +b.dataset.g; save(); render(); });
+  $("#pages") && ($("#pages").onclick = () => pagesSheet());
   bindBackupCard();
   showVersion();
   $("#replace").onclick = () => { onbStep = 4; S.onboarded = false; save(); render(); };
@@ -1375,7 +1384,7 @@ window.addEventListener("methuselah-content", () => {
     <div class="row"><button class="btn wide" id="ok">Reload now</button><button class="btn ghost" id="later">Later</button></div></div>`,
     sh => { $("#ok", sh).onclick = () => { save(); location.reload(); }; $("#later", sh).onclick = closeSheet; });
 });
-if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__dbg = { get L() { return L; }, get S() { return S; }, spokenTexts, render, bgRender, save, mergeState, addXP, levelUp, finishLesson, buildTask, RECIPES, startLesson, openNode }; // local testing only
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__dbg = { get L() { return L; }, get S() { return S; }, spokenTexts, render, bgRender, save, mergeState, addXP, sha256, hexOf, loreWord, checkLore, openPage, pagesSheet, levelUp, finishLesson, buildTask, RECIPES, startLesson, openNode }; // local testing only
 render();
 if ("serviceWorker" in navigator && !inFrame && !NATIVE && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
 
@@ -1440,7 +1449,7 @@ async function cloudStart() {
 var BASE_KEY = KEY + ".base", syncBase = null;
 try { syncBase = JSON.parse(localStorage.getItem(BASE_KEY) || "null"); } catch {}
 function setBase(o) { syncBase = JSON.parse(JSON.stringify(o)); try { localStorage.setItem(BASE_KEY, JSON.stringify(syncBase)); } catch {} }
-var MERGE_MAX = /^(updated|created|at|maxLeague|methBest|methSeasons|speakOffUntil)$/, MERGE_LATEST = /^(goal|league|v|placement|potionDay|leagueWeek|dailyDone|methRun)$/,
+var MERGE_MAX = /^(updated|created|at|maxLeague|methBest|methSeasons|speakOffUntil|loreMoon)$/, MERGE_LATEST = /^(goal|league|v|placement|potionDay|leagueWeek|dailyDone|methRun)$/,
   MERGE_WHOLE = /^(avatar|soc|parlour|placement)$/; // settings-like objects: the newest copy wins whole
 function mergeState(base, local, remote) {
   const newerR = (remote?.updated || 0) > (local?.updated || 0), J = JSON.stringify;
@@ -1759,6 +1768,145 @@ function restoreSheet() {
       };
       $("#no", sh).onclick = closeSheet;
     });
+}
+
+/* ---------- torn pages ---------- */
+// A hidden story, sealed in content/course.json ("lore") by tools/build_lore.py: the text of each page is XORed with
+// a SHA-256 keystream. Pages found by a date, the moon, the hour, a level or a part carry their key; pages found by
+// a word typed in the friend box carry only a hash of the word, so only someone who found the word can read them.
+// (Plain function declarations only: the first render runs before the variables below this point exist.)
+function loreData() { return C.lore || { pages: [], words: [], nudges: [], whispers: "" }; }
+function primes(n) { const p = []; for (let k = 2; p.length < n; k++) if (p.every(q => k % q)) p.push(k); return p; }
+function sha256(str) {
+  const b = new TextEncoder().encode(str), l = b.length, n = ((l + 9 + 63) >> 6) << 6, m = new Uint8Array(n);
+  m.set(b); m[l] = 0x80;
+  const dv = new DataView(m.buffer), w = new Int32Array(64), r = (x, c) => (x >>> c) | (x << (32 - c));
+  dv.setUint32(n - 4, (l * 8) >>> 0); dv.setUint32(n - 8, Math.floor(l / 536870912));
+  const K = sha256.K ||= primes(64).map(q => (Math.pow(q, 1 / 3) * 4294967296) | 0);
+  let H = (sha256.H ||= primes(8).map(q => (Math.pow(q, 1 / 2) * 4294967296) | 0)).slice();
+  for (let i = 0; i < n; i += 64) {
+    for (let t = 0; t < 16; t++) w[t] = dv.getInt32(i + t * 4);
+    for (let t = 16; t < 64; t++) { const x = w[t - 15], y = w[t - 2]; w[t] = (w[t - 16] + (r(x, 7) ^ r(x, 18) ^ (x >>> 3)) + w[t - 7] + (r(y, 17) ^ r(y, 19) ^ (y >>> 10))) | 0; }
+    let [a, bb, c, d, e, f, g, h] = H;
+    for (let t = 0; t < 64; t++) {
+      const t1 = (h + (r(e, 6) ^ r(e, 11) ^ r(e, 25)) + ((e & f) ^ (~e & g)) + K[t] + w[t]) | 0, t2 = ((r(a, 2) ^ r(a, 13) ^ r(a, 22)) + ((a & bb) ^ (a & c) ^ (bb & c))) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+    }
+    H = [a, bb, c, d, e, f, g, h].map((v, j) => (v + H[j]) | 0);
+  }
+  const out = new Uint8Array(32), od = new DataView(out.buffer); H.forEach((v, j) => od.setInt32(j * 4, v)); return out;
+}
+function hexOf(u) { return Array.from(u, x => x.toString(16).padStart(2, "0")).join(""); }
+function unseal(c, key) {
+  try {
+    const b = Uint8Array.from(atob(c), x => x.charCodeAt(0));
+    for (let i = 0; i < b.length; i += 32) { const ks = sha256(key + "|" + (i >> 5)); for (let j = 0; j < 32 && i + j < b.length; j++) b[i + j] ^= ks[j]; }
+    return JSON.parse(new TextDecoder().decode(b));
+  } catch { return null; }
+}
+function loreText(p) {
+  const cache = loreText.c ||= {};
+  if (cache[p.id]) return cache[p.id];
+  const d = unseal(p.c, p.t.k === "word" ? "w|" + (S.loreKeys[p.id] || "") : "p|" + p.key);
+  if (d) cache[p.id] = d;
+  return d;
+}
+// Special days change the app a little: rain on the day the waters came, a sad raven on the day Poe died.
+function dayFx() { return ({ "02-17": "flood", "10-07": "mourning" })[today().slice(5)] || ""; }
+function moonDays() { return (Date.now() - Date.UTC(2000, 0, 6, 18, 14)) / 864e5; } // days since a known new moon
+function moonNo() { return Math.floor(moonDays() / 29.530588853); }
+function fullMoonNight() { const age = moonDays() - moonNo() * 29.530588853, h = new Date().getHours(); return Math.abs(age - 14.77) < 1.1 && (h >= 18 || h < 5); }
+function loreDue(t) {
+  const n = t.n;
+  switch (t.k) {
+    case "level": return levelInfo().L >= n;
+    case "xp": return S.xp >= n;
+    case "streak": return streak() >= n;
+    case "lessons": return Object.keys(S.attempts).length >= n;
+    case "date": return today().slice(5) === t.d;
+    case "night": return new Date().getHours() === n;
+    case "part": return !!S.tests["p" + t.p];
+    case "track": return trackParts(t.t).some(p => S.tests["p" + p]);
+    case "event": { const e = (C.events || []).find(x => x.id === t.e); return !!(e && S.evPieces[e.piece]); }
+    case "ach": return !!S.achGot[t.a];
+    case "fri13": { const d = new Date(); return d.getDate() === 13 && d.getDay() === 5; }
+    case "join": return diffDays(S.created, today()) >= 365 * n;
+    case "soc": return !!S.group;
+  }
+  return false;
+}
+// Finds the pages whose moment has come. Returns true when something new was found.
+function checkLore() {
+  if (!S.onboarded || !loreData().pages.length) return false;
+  const found = [];
+  for (const p of loreData().pages) if (!S.lore[p.id] && !["word", "taps", "moon"].includes(p.t.k) && loreDue(p.t)) { S.lore[p.id] = Date.now(); found.push(p); }
+  if (fullMoonNight() && S.loreMoon !== moonNo()) {
+    S.loreMoon = moonNo();
+    const next = loreData().pages.filter(p => p.t.k === "moon" && !S.lore[p.id]).sort((a, b) => a.t.n - b.t.n)[0];
+    if (next) { S.lore[next.id] = Date.now(); found.push(next); }
+  }
+  if (found.length) setTimeout(() => toast(found.length === 1 ? "Something was slipped between your pages. Look in your profile." : `${found.length} torn pages were slipped between yours. Look in your profile.`), 700);
+  return found.length > 0;
+}
+function pageBody(text) {
+  return esc(text).split(/\n\n+/).map(par => `<p${/^[^a-z]{3,80}$/.test(par) ? ' class="cipher"' : ""}>${par.replace(/\n/g, "<br>")}</p>`).join("").replace(/\[\[([A-Z])\|([ivx]+)\]\]/g, '<span class="mark">$1<sup>$2</sup></span>');
+}
+function openPage(p, back) {
+  const d = loreText(p);
+  if (!d) return toast("The ink has run. This page cannot be read.");
+  S.loreRead[p.id] = 1; save();
+  const piece = Object.values(AVATAR.PIECES).find(x => x.src === "lore" && x.page === p.id);
+  sheet(`<div class="lorepage"><small>${esc(NAMES[p.who] || "")}</small><h2>${esc(d.title)}</h2>${pageBody(d.text)}
+    ${piece ? `<p class="note">You may now wear: <b>${esc(piece.name)}</b>.</p>` : ""}${p.id === "x4" ? `<p class="note">A new colour theme waits in your profile.</p>` : ""}</div>
+    <div class="row"><button class="btn wide" id="pgOk">${back ? "Back to the pages" : "Close"}</button></div>`, sh => {
+    $("#pgOk", sh).onclick = () => back ? pagesSheet() : (closeSheet(), render());
+  });
+}
+function pagesSheet() {
+  const got = loreData().pages.filter(p => S.lore[p.id]).sort((a, b) => S.lore[a.id] - S.lore[b.id]);
+  sheet(`<h2>Torn pages</h2><p class="note">${got.length} of ${loreData().pages.length}. Some turn up on certain days, some under the moon, some at an hour when you ought to be asleep. Some are never found at all, only asked for.</p>
+    <div class="pagelist">${got.map(p => { const d = loreText(p) || {}; return `<button class="pagerow ${S.loreRead[p.id] ? "" : "unread"}" data-page="${p.id}"><b>${esc(d.title || "…")}</b><small>${esc(NAMES[p.who] || "")}</small></button>`; }).join("")}</div>
+    <div class="row"><button class="btn ghost wide" id="pgClose">Close</button></div>`, sh => {
+    $$("[data-page]", sh).forEach(b => b.onclick = () => openPage(loreData().pages.find(p => p.id === b.dataset.page), true));
+    $("#pgClose", sh).onclick = () => { closeSheet(); render(); };
+  });
+}
+// On a character's day, they turn up on the path with a line and their page.
+function visitCard() {
+  const p = loreData().pages.find(x => x.t.k === "date" && x.t.d === today().slice(5) && S.lore[x.id]), d = p && loreText(p);
+  if (!d || !d.card) return "";
+  return `<div class="visit">${ch(p.who, p.who === "edgar" && dayFx() === "mourning" ? "sad" : "neutral")}<div class="grow"><small>${esc(NAMES[p.who] || "")}</small><b>${esc(d.card)}</b></div><button class="btn ghost sm" data-visit="${p.id}">Read</button></div>`;
+}
+function bindLorePath() {
+  $$("[data-visit]").forEach(b => b.onclick = () => openPage(loreData().pages.find(p => p.id === b.dataset.visit)));
+  const e = $(".hero .ch");
+  if (!e) return;
+  const tp = bindLorePath;
+  e.onclick = () => {
+    const now = Date.now(); tp.n = now - (tp.at || 0) < 1500 ? (tp.n || 0) + 1 : 1; tp.at = now;
+    e.classList.remove("peck"); void e.offsetWidth; e.classList.add("peck");
+    const p = loreData().pages.find(x => x.t.k === "taps");
+    if (p && tp.n >= p.t.n) { tp.n = 0; if (!S.lore[p.id]) { S.lore[p.id] = Date.now(); save(); } openPage(p); }
+  };
+}
+function whisperHtml() {
+  const ws = whisperHtml.w ||= unseal(loreData().whispers, "whispers") || [];
+  if (!ws.length) return "";
+  return `<p class="whisper">“${esc(ws[Math.floor(Math.random() * ws.length)])}” <span>E.</span></p>`;
+}
+// Words typed in the friend box. A page word opens a page; a few others only get a reply.
+function loreWord(q) {
+  const w = String(q || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (w.length < 3 || !loreData().pages.length) return null;
+  const h = hexOf(sha256("h|" + w)), pw = (loreData().words || []).find(x => x.h === h);
+  if (pw) { const page = loreData().pages.find(p => p.id === pw.id); return page ? { w, page } : null; }
+  const n = (loreData().nudges || []).find(x => x.h === h);
+  return n ? { w, reply: unseal(n.c, "w|" + w) } : null;
+}
+function loreRow(lw) {
+  if (!lw) return "";
+  if (lw.page) return `<div class="frow loreRow"><span><i>${S.lore[lw.page.id] ? "A page you have read before." : "Something stirs between the pages."}</i></span><button class="btn sm" id="loreGo">Read</button></div>`;
+  return lw.reply ? `<div class="frow loreRow"><span><i>“${esc(lw.reply)}”</i> <small>E.</small></span></div>` : "";
 }
 
 /* ---------- installing: iPhone home screen app, Android APK ---------- */
