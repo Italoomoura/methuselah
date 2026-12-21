@@ -66,7 +66,7 @@ async function pushDb() {
   if (writing) { dirty = true; return; }
   writing = true;
   try {
-    await dbDoc.set(JSON.parse(JSON.stringify(S)));
+    await dbDoc.sync();
     if (leagueCol && uid && S.onboarded) await leagueCol.doc(uid).set(publicProfile());
     if (owned && S.onboarded) await pushPerson();
   } catch {}
@@ -891,7 +891,7 @@ function levelUp(l, after) {
 let onbStep = 0;
 function onboarding() {
   const steps = [
-    () => `<div class="onb">${ch("edgar", "happy", "bounce")}<h1 class="brand">Methuselah</h1><p>From today's English to Victorian English, in 5-minute lessons. Edgar, the raven in the top hat, will be your guide.</p><button class="btn wide" id="n">Get started</button>${cloudOn() ? `<button class="btn ghost wide" id="haveCode">I have a recovery code</button>` : ""}</div>`,
+    () => `<div class="onb">${ch("edgar", "happy", "bounce")}<h1 class="brand">Methuselah</h1><p>From today's English to Victorian English, in 5-minute lessons. Edgar, the raven in the top hat, will be your guide.</p><button class="btn wide" id="n">Get started</button><button class="btn ghost wide" id="haveCode">I have a sync code</button></div>`,
     () => `<div class="onb">${ch("ophelia", "neutral")}<h1 style="font-size:34px">What shall we call you?</h1><p>Lady Ophelia insists on proper introductions.</p><div class="field"><label for="nm">Your username</label><input id="nm" maxlength="24" autocomplete="nickname" value="${esc(S.name)}"></div><button class="btn wide" id="n" ${S.name ? "" : "disabled"}>Continue</button></div>`,
     () => `<div class="onb"><h1 style="font-size:34px">Sit for your portrait</h1><p>Edgar holds the brush. Friends see your portrait beside your name; change it, and add the pieces you earn, in your profile.</p><div id="avEd"></div><button class="btn wide" id="n">Continue</button></div>`,
     () => `<div class="onb">${ch("edgar", "thinking", "float")}<h1 style="font-size:34px">Daily goal</h1><p>How much XP a day? You can change it later in your profile.</p><div class="opts">${[[10, "Casual", "1 lesson"], [20, "Regular", "2 lessons"], [30, "Serious", "3 lessons"]].map(([v, n, d]) => `<button class="opt" data-goal="${v}" aria-pressed="${S.goal === v}"><b>${v} XP</b> · ${n} <span class="note">· ${d}</span></button>`).join("")}</div><button class="btn wide" id="n">Continue</button></div>`,
@@ -1375,13 +1375,13 @@ window.addEventListener("methuselah-content", () => {
     <div class="row"><button class="btn wide" id="ok">Reload now</button><button class="btn ghost" id="later">Later</button></div></div>`,
     sh => { $("#ok", sh).onclick = () => { save(); location.reload(); }; $("#later", sh).onclick = closeSheet; });
 });
-if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__dbg = { get L() { return L; }, get S() { return S; }, spokenTexts, render, bgRender, save, levelUp, finishLesson, buildTask, RECIPES, startLesson, openNode }; // local testing only
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) window.__dbg = { get L() { return L; }, get S() { return S; }, spokenTexts, render, bgRender, save, mergeState, addXP, levelUp, finishLesson, buildTask, RECIPES, startLesson, openNode }; // local testing only
 render();
 if ("serviceWorker" in navigator && !inFrame && !NATIVE && /^https?:/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
 
 /* ---------- cloud: Firebase, free Spark plan ---------- */
 // The shared data lives in Firestore (rules in firestore.rules):
-//   saves/{saveKey}               your whole progress as JSON: the backup. saveKey is the recovery code in the profile.
+//   saves/{saveKey}               your whole progress as JSON: the backup. saveKey is the sync code in the profile.
 //   groups/{group}/league/{pid}   your public row (name, league, feed...) inside your group of friends.
 //   people/{pid}                  the same row, read by the friends who follow you; codes/{code} finds a pid by friend code.
 // The group code is the invitation: it is never stored in the repo, and nobody can list groups or saves.
@@ -1420,19 +1420,98 @@ async function cloudStart() {
   dbDoc = saveDoc(S.saveKey);
   try {
     const snap = await dbDoc.get();
-    if (snap.exists) { const d = snap.data(); if ((d.updated || 0) > (S.updated || 0)) { S = migrate({ ...fresh(), ...d }); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} bgRender(); } }
+    if (snap.exists) {
+      const d = snap.data();
+      // Known base: merge both sides. First time on this device: the newer progress wins, as a restore does.
+      if (syncBase) S = migrate({ ...fresh(), ...mergeState(syncBase, S, d) });
+      else if ((d.updated || 0) > (S.updated || 0) || !S.onboarded) S = migrate({ ...fresh(), ...d });
+      setBase(d); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} bgRender();
+    }
   } catch {}
+  dbDoc.listen();
   joinGroup(S.group);
   save();
   claimMe();
 }
-// A save document with get() and set().
-function saveDoc(key) {
-  const ref = fb.fs.doc(fb.db, "saves", key);
-  return {
-    async get() { const s = await fb.fs.getDoc(ref); let d = null; try { d = s.exists() ? JSON.parse(s.data().json) : null; } catch {} return { exists: !!d, data: () => d }; },
-    set: o => fb.fs.setDoc(ref, { json: JSON.stringify(o), updated: Date.now() })
+// Live sync. Every device with the same sync code shares one save document. Each device remembers the base: the
+// last state it and the cloud agreed on. A three-way merge then keeps the progress made on both sides: counters
+// add up, lists join, and for settings the newest change wins. Writes go through a transaction, so two devices
+// saving at once merge instead of overwriting each other.
+var BASE_KEY = KEY + ".base", syncBase = null;
+try { syncBase = JSON.parse(localStorage.getItem(BASE_KEY) || "null"); } catch {}
+function setBase(o) { syncBase = JSON.parse(JSON.stringify(o)); try { localStorage.setItem(BASE_KEY, JSON.stringify(syncBase)); } catch {} }
+var MERGE_MAX = /^(updated|created|at|maxLeague|methBest|methSeasons|speakOffUntil)$/, MERGE_LATEST = /^(goal|league|v|placement|potionDay|leagueWeek|dailyDone|methRun)$/,
+  MERGE_WHOLE = /^(avatar|soc|parlour|placement)$/; // settings-like objects: the newest copy wins whole
+function mergeState(base, local, remote) {
+  const newerR = (remote?.updated || 0) > (local?.updated || 0), J = JSON.stringify;
+  const count = a => { const m = new Map(); for (const x of a) { const k = J(x); m.set(k, (m.get(k) || 0) + 1); } return m; };
+  const isObj = v => v && typeof v === "object" && !Array.isArray(v);
+  const go = (b, l, r, key) => {
+    const jl = J(l), jr = J(r);
+    if (jl === jr) return l;
+    const jb = J(b);
+    if (jl === jb) return r;
+    if (jr === jb) return l;
+    if (typeof l === "number" && typeof r === "number" && !MERGE_LATEST.test(key))
+      return MERGE_MAX.test(key) || l > 1e11 || r > 1e11 ? Math.max(l, r) : Math.max(0, l + r - (typeof b === "number" ? b : 0)); // timestamps: the later one
+    if (MERGE_WHOLE.test(key) || isObj(l) && isObj(r) && "ef" in l && "ef" in r) return newerR ? r : l; // a whole card or setting
+    if (Array.isArray(l) && Array.isArray(r)) {
+      const B = count(Array.isArray(b) ? b : []), Lc = count(l), Rc = count(r), want = new Map(), out = [];
+      for (const k of new Set([...Lc.keys(), ...Rc.keys()])) want.set(k, Math.max(0, (Lc.get(k) || 0) + (Rc.get(k) || 0) - (B.get(k) || 0)));
+      for (const x of [...l, ...r]) { const k = J(x), n = want.get(k); if (n > 0) { out.push(x); want.set(k, n - 1); } }
+      if (out.length && out.every(x => isObj(x) && typeof x.at === "number")) out.sort((x, y) => x.at - y.at);
+      return out;
+    }
+    if (isObj(l) && isObj(r)) {
+      const bo = isObj(b) ? b : {}, out = {};
+      for (const k of new Set([...Object.keys(l), ...Object.keys(r)])) {
+        if (k in l && k in r) out[k] = go(bo[k], l[k], r[k], k);
+        else if (k in l) { if (!(k in bo && J(bo[k]) === J(l[k]))) out[k] = l[k]; } // the other side deleted it, unchanged here
+        else if (!(k in bo && J(bo[k]) === J(r[k]))) out[k] = r[k];
+      }
+      return out;
+    }
+    return newerR ? r : l;
   };
+  return go(base, local, remote, "");
+}
+function saveDoc(key) {
+  const { fs, db } = fb, ref = fs.doc(db, "saves", key), J = JSON.stringify;
+  const parse = d => { try { return d.exists() ? JSON.parse(d.data().json) : null; } catch { return null; } };
+  return {
+    async get() { const d = parse(await fs.getDoc(ref)); return { exists: !!d, data: () => d }; },
+    // Read the cloud copy, merge this device's changes into it and write the result, all in one transaction.
+    async sync() {
+      const mine = JSON.parse(J(S));
+      const merged = await fs.runTransaction(db, async tx => {
+        const remote = parse(await tx.get(ref));
+        const m = remote ? mergeState(syncBase || remote, mine, remote) : mine;
+        tx.set(ref, { json: J(m), updated: Date.now() });
+        return m;
+      });
+      setBase(merged);
+      if (J(merged) !== J(mine)) took(mergeState(mine, S, merged));
+    },
+    // Changes made on another device arrive here while the app is open.
+    listen() {
+      fs.onSnapshot(ref, d => {
+        if (d.metadata.hasPendingWrites) return;
+        const remote = parse(d); if (!remote || (syncBase && J(remote) === J(syncBase))) return;
+        const m = mergeState(syncBase || remote, S, remote);
+        setBase(remote);
+        took(m);
+        if (J(m) !== J(remote)) { clearTimeout(saveTimer); saveTimer = setTimeout(pushDb, 1200); }
+      }, () => {});
+    }
+  };
+}
+// Progress from another device was merged in: keep it and redraw, unless a lesson or a sheet is open.
+function took(m) {
+  const before = JSON.stringify(S);
+  S = migrate({ ...fresh(), ...m });
+  if (JSON.stringify(S) === before) return;
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {}
+  if (!L && !$("#sheet")) bgRender();
 }
 function joinGroup(g) {
   if (groupUnsub) { groupUnsub(); groupUnsub = null; }
@@ -1447,7 +1526,7 @@ function joinGroup(g) {
   if (S.onboarded) pushDb();
 }
 /* ---------- friends by code (no group needed) ---------- */
-// This device proves it owns pid with the recovery code, then publishes its friend code and listens for knocks.
+// This device proves it owns pid with the sync code, then publishes its friend code and listens for knocks.
 async function claimMe() {
   const { fs, db } = fb, me = S.pid;
   try { await fs.setDoc(fs.doc(db, "secrets", me), { k: S.saveKey }); } catch {} // only succeeds the first time
@@ -1650,22 +1729,22 @@ function crestEditor(first) {
 }
 function backupCard() {
   if (!cloudOn()) return "";
-  return `<h2 class="sec">Backup</h2><div class="wotd"><div class="grow"><b style="font-size:18px">${fb ? "Your progress is saved online" : "Backup connects when you are online"}</b>
-    <small>Keep your recovery code somewhere safe. On a new phone, use it to bring back everything: XP, words, friends and pieces.</small>
-    ${S.saveKey ? `<p style="margin:6px 0 0">Recovery code: <b class="code">${esc(fmtCode(S.saveKey))}</b> <button class="link" id="copyKey">Copy</button></p>` : ""}
-    <div style="margin-top:8px"><button class="btn ghost sm" id="restore" ${fb ? "" : "disabled"}>Restore from a code</button></div></div></div>`;
+  return `<h2 class="sec">Your account</h2><div class="wotd"><div class="grow"><b style="font-size:18px">${fb ? "Synced on every device" : "Sync connects when you are online"}</b>
+    <small>Open Methuselah on your computer or another phone, tap <b>I have a sync code</b> (or <b>Use a code here</b> below) and paste this code. XP, words, friends and pieces then stay in step everywhere, live. Keep the code private: it is your account.</small>
+    ${S.saveKey ? `<p style="margin:6px 0 0">Sync code: <b class="code">${esc(fmtCode(S.saveKey))}</b> <button class="link" id="copyKey">Copy</button></p>` : ""}
+    <div style="margin-top:8px"><button class="btn ghost sm" id="restore" ${fb ? "" : "disabled"}>Use a code here</button></div></div></div>`;
 }
 function bindBackupCard() {
-  $("#copyKey") && ($("#copyKey").onclick = () => navigator.clipboard?.writeText(fmtCode(S.saveKey)).then(() => toast("Recovery code copied"), () => toast("Could not copy here")));
+  $("#copyKey") && ($("#copyKey").onclick = () => navigator.clipboard?.writeText(fmtCode(S.saveKey)).then(() => toast("Sync code copied"), () => toast("Could not copy here")));
   $("#restore") && ($("#restore").onclick = restoreSheet);
 }
 function restoreSheet() {
-  sheet(`<h2>Restore progress</h2><p>Paste your recovery code. The progress on this phone is replaced by the saved one.</p>
+  sheet(`<h2>Use your progress here</h2><p>Paste the sync code from your other device (Profile, Your account). From then on both stay in step, live. What was on this device before is replaced.</p>
     <div class="field"><input id="rk" placeholder="ABCD-EFGH-JKLM-NPQR" autocomplete="off" style="font-size:18px;letter-spacing:.06em;text-transform:uppercase"></div>
-    <div class="row"><button class="btn wide" id="ok">Restore</button><button class="btn ghost" id="no">Cancel</button></div>`, sh => {
+    <div class="row"><button class="btn wide" id="ok">Use this code</button><button class="btn ghost" id="no">Cancel</button></div>`, sh => {
       $("#ok", sh).onclick = async () => {
         const k = String($("#rk", sh).value).toUpperCase().replace(/[^A-Z0-9]/g, "");
-        if (k.length !== 16 || ![...k].every(x => CODE_ABC.includes(x))) return toast("A recovery code has 16 letters and numbers");
+        if (k.length !== 16 || ![...k].every(x => CODE_ABC.includes(x))) return toast("A sync code has 16 letters and numbers");
         if (!fb) {
           toast("Connecting to the backup…");
           for (let i = 0; i < 30 && !fb; i++) await new Promise(r => setTimeout(r, 500));
@@ -1674,8 +1753,8 @@ function restoreSheet() {
         try {
           const snap = await saveDoc(k).get();
           if (!snap.exists) return toast("No progress saved with that code");
-          S = migrate({ ...fresh(), ...snap.data() }); S.saveKey = k; S.updated = Date.now();
-          localStorage.setItem(KEY, JSON.stringify(S)); closeSheet(); location.reload();
+          S = migrate({ ...fresh(), ...snap.data() }); S.saveKey = k;
+          setBase(snap.data()); localStorage.setItem(KEY, JSON.stringify(S)); closeSheet(); location.reload();
         } catch (e) { toast("Could not reach the backup. Check your connection."); }
       };
       $("#no", sh).onclick = closeSheet;
@@ -1685,7 +1764,7 @@ function restoreSheet() {
 /* ---------- installing: iPhone home screen app, Android APK ---------- */
 // The website runs on every phone; installed it opens full screen with its own icon. iPhones install it from
 // Safari (Share > Add to Home Screen); Android phones get the APK. An app on the iPhone home screen keeps its
-// own storage, apart from Safari: progress made in Safari moves over with the recovery code.
+// own storage, apart from Safari: progress made in Safari moves over with the sync code.
 // Functions, not constants: the first screen is drawn before this part of the file runs.
 function apkUrl() { return "https://github.com/Italoomoura/methuselah/releases/latest/download/methuselah.apk"; }
 function isIOS() { return /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); }
@@ -1695,9 +1774,9 @@ function canInstall() { return !inFrame && !installed() && (isIOS() || isAndroid
 function shareIcon() { return `<svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:-3px" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Share"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>`; }
 function installSteps() {
   if (isIOS()) return `<ol style="margin:8px 0 0;padding-left:20px"><li>Open this page in <b>Safari</b>.</li><li>Tap Share ${shareIcon()} at the bottom of the screen.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open Methuselah from your home screen.</li></ol>
-    ${S.saveKey ? `<small style="display:block;margin-top:6px">Progress made here in the browser stays here. In the installed app, tap <b>I have a recovery code</b> and use <b class="code">${esc(fmtCode(S.saveKey))}</b>.</small>` : ""}`;
+    ${S.saveKey ? `<small style="display:block;margin-top:6px">Progress made here in the browser stays here. In the installed app, tap <b>I have a sync code</b> and use <b class="code">${esc(fmtCode(S.saveKey))}</b>.</small>` : ""}`;
   return `<p style="margin:6px 0 0">Download the app and open the file to install it. Android may ask you to allow installs from your browser.</p><p style="margin:8px 0 0"><a class="btn sm" href="${apkUrl()}">Download for Android</a></p>
-    ${S.saveKey ? `<small style="display:block;margin-top:6px">To keep this progress, tap <b>I have a recovery code</b> in the app and use <b class="code">${esc(fmtCode(S.saveKey))}</b>.</small>` : ""}`;
+    ${S.saveKey ? `<small style="display:block;margin-top:6px">To keep this progress, tap <b>I have a sync code</b> in the app and use <b class="code">${esc(fmtCode(S.saveKey))}</b>.</small>` : ""}`;
 }
 function installBanner() {
   if (!canInstall() || S.installHintOff) return "";
