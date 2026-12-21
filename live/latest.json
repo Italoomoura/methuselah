@@ -1,13 +1,13 @@
 {
- "version": "1.15.0",
- "serial": 15,
+ "version": "1.16.0",
+ "serial": 16,
  "minNative": 7,
  "url": "https://italoomoura.github.io/methuselah/live/latest.json",
  "files": [
   {
    "file_name": "app.js",
-   "file_hash": "526c7243d1b01d3aa9220da3b422dbaead838d7bf615423caf411a4670011951",
-   "download_url": "https://italoomoura.github.io/methuselah/app.js?v=526c7243d1b0"
+   "file_hash": "0c25dacd495c8c7792f4b4f737fec07e92536a9447d1ca7e61ced39671bd1f7f",
+   "download_url": "https://italoomoura.github.io/methuselah/app.js?v=0c25dacd495c"
   },
   {
    "file_name": "art/bess-angry.webp",
@@ -331,8 +331,8 @@
   },
   {
    "file_name": "index.html",
-   "file_hash": "5c46d65b1e1bda56f097ab587cf8b78c49ac6d44a4208eda1cc2911de4f3ab57",
-   "download_url": "https://italoomoura.github.io/methuselah/index.html?v=5c46d65b1e1b"
+   "file_hash": "96c4275edeb42498bd7b688ef43a01cea2a2dff1d1f3377c95e423d96ebb9328",
+   "download_url": "https://italoomoura.github.io/methuselah/index.html?v=96c4275edeb4"
   },
   {
    "file_name": "manifest.webmanifest",

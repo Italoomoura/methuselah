@@ -565,6 +565,7 @@ function render() {
   if (checkLore()) save();
   applyFreezes();
   { const un = unlockedPieces(), eq = (S.avatar.eq ||= {}); for (const k in eq) if (!un.includes(eq[k])) delete eq[k]; }
+  delete app.dataset.track;
   ({ path: viewPath, vocab: viewVocab, leagues: viewLeague, friends: viewFriends, profile: viewProfile, shop: viewShop, meth: viewMeth, event: viewEvent })[tab]();
   if (tab === "path") { methWelcome(); eventWelcome(); }
   bindInstall();
@@ -602,8 +603,12 @@ function viewPath() {
     for (let b = 0; b < NB; b++, idx++) {
       const th = C.themes[b], done = bubbleDone(p, b), cur = idx === ci, cnt = bubbleCount(p, b);
       const off = Math.round(Math.sin((b + p) * 1.1) * 90);
-      const ring = cnt && !done ? `<svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#e3dee6" stroke-width="7"/><circle cx="50" cy="50" r="46" fill="none" stroke="#8b2e48" stroke-width="7" stroke-linecap="round" stroke-dasharray="${289 * cnt / NT} 289" transform="rotate(-90 50 50)"/></svg>` : "";
-      html += `<div style="transform:translateX(${off}px);display:grid;justify-items:center;gap:14px"><button class="node ${done ? "done" : cur ? "cur" : idx < ci ? "cur" : "lock"}" data-node="${idx}" aria-label="${esc(thName(b, p))}, ${cnt} of ${NT} lessons">${cur ? '<span class="start">START</span>' : ""}${ring}${I[th.id]}</button><span class="nodeLbl">${esc(thName(b, p))}</span></div>`;
+      // Two doodles per part: beside the node that swings furthest right, and the one furthest left, on the other side.
+      const sw = y => Math.sin((y + p) * 1.1), ks = [...Array(NB).keys()];
+      const farR = ks.reduce((x, y) => sw(y) > sw(x) ? y : x, 0), farL = ks.reduce((x, y) => sw(y) < sw(x) ? y : x, 0);
+      const doodle = b === farR || b === farL ? `<span class="doodle" aria-hidden="true" style="left:calc(50% + ${-off - Math.sign(off || 1) * 108}px);--rot:${off > 0 ? -9 : 8}deg">${doodleSvg(T.id, lp * 2 + (b === farL ? 1 : 0))}</span>` : "";
+      const ring = cnt && !done ? `<svg class="ring" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="#e3dbd0" stroke-width="7"/><circle cx="50" cy="50" r="46" fill="none" style="stroke:var(--tc)" stroke-width="7" stroke-linecap="round" stroke-dasharray="${289 * cnt / NT} 289" transform="rotate(-90 50 50)"/></svg>` : "";
+      html += `<div style="transform:translateX(${off}px);display:grid;justify-items:center;gap:14px;position:relative">${doodle}<button class="node ${done ? "done" : cur ? "cur" : idx < ci ? "cur" : "lock"}" data-node="${idx}" aria-label="${esc(thName(b, p))}, ${cnt} of ${NT} lessons">${cur ? '<span class="start">START</span>' : ""}${ring}${I[th.id]}</button><span class="nodeLbl">${esc(thName(b, p))}</span></div>`;
     }
     const tDone = !!S.tests["p" + p], cDone = !!S.chests[p];
     html += `<div style="display:grid;justify-items:center;gap:14px"><button class="node test ${tDone ? "done" : idx === ci ? "cur" : "lock"}" data-node="${idx}" aria-label="Part test">${idx === ci ? '<span class="start">TEST</span>' : ""}${I.test}</button><span class="nodeLbl">Part test</span></div>`; idx++;
@@ -616,6 +621,7 @@ function viewPath() {
   const nS = T.sections.length, secDone = trackDone(T), others = C.tracks.filter(t => t.id !== T.id);
   html += `<div class="soon"><h3>${secDone ? `Section ${nS} complete!` : `Section ${nS + 1} is coming`}</h3><p>${secDone ? `You have reached the end of the ${esc(T.name)} content for now. Daily practice and word review carry on, and new sections arrive in updates.` : `New sections of the ${esc(T.name)} track arrive in regular updates.`} Meanwhile, the ${others.map(o => `<button class="link" data-track="${o.id}">${esc(o.name)}</button>`).join(" and ")} tracks are open too.</p>${methOpen() ? `<button class="btn" data-meth style="margin-top:10px">${I.crown} Methuselah mode</button>` : `<p class="note" style="margin-top:8px">Finish all ${C.tracks.length} tracks (${tracksDone()}/${C.tracks.length} so far) to enter Methuselah mode: legendary levels, daily practice from every era and endless seasons.</p>`}</div>`;
   shell(html);
+  app.dataset.track = T.id;
   $$("[data-node]").forEach(b => b.onclick = () => openNode(+b.dataset.node));
   $$("[data-track]").forEach(b => b.onclick = () => { if (S.track === b.dataset.track) return; S.track = b.dataset.track; save(); viewPath.scrolled = 0; render(); scrollTo(0, 0); });
   $$("[data-tips]").forEach(b => b.onclick = () => showTips(+b.dataset.tips));
@@ -1768,6 +1774,30 @@ function restoreSheet() {
       };
       $("#no", sh).onclick = closeSheet;
     });
+}
+
+/* ---------- doodles beside the path, four per track ---------- */
+function doodleSvg(track, n) {
+  const D = {
+    vic: ['<path d="M14 26h30v10a15 15 0 0 1-30 0z"/><path d="M44 29h4a6 6 0 0 1 0 12h-5"/><path d="M8 54h42"/><path d="M24 18c-3-4 3-6 0-10M33 18c-3-4 3-6 0-10"/>',
+      '<path d="M18 46V14h28v32"/><path d="M8 46c8 7 40 7 48 0"/><path d="M18 37h28"/>',
+      '<path d="M20 44h20l-3 12H23z"/><path d="M28 44C32 30 42 16 56 8c-4 12-12 25-25 36"/><path d="M33 40c6-9 12-17 19-26"/>',
+      '<circle cx="32" cy="36" r="18"/><path d="M32 18v-6M27 11h10M32 36V25M32 36l8 5"/>'],
+    ren: ['<path d="M6 14c8 4 20 4 28 0v14c0 10-6 18-14 18S6 38 6 28z"/><path d="M13 24h4M23 24h4M14 34c3 3 9 3 12 0"/><path d="M36 22c6 3 15 3 21 0v12c0 9-5 15-10 15s-11-6-11-15"/><path d="M42 31h3M49 31h3M43 43c2-2 6-2 8 0"/>',
+      '<ellipse cx="24" cy="42" rx="12" ry="15" transform="rotate(-38 24 42)"/><path d="M32 33l18-18M46 9l9 9"/><circle cx="23" cy="43" r="3"/>',
+      '<path d="M10 44 8 20l12 10 12-16 12 16 12-10-2 24z"/><path d="M10 51h44"/>',
+      '<circle cx="32" cy="20" r="9"/><path d="M28 18c2 4 6 4 8 0M32 29v27M32 44c-6-6-12-4-14 0 6 2 10 2 14 0zM32 40c6-6 12-4 14 0-6 2-10 2-14 0z"/>'],
+    med: ['<path d="M12 40c0-18 40-18 40 0l-6 8H18z"/><path d="M32 22v26M22 26l5 22M42 26l-5 22M15 32l9 16M49 32l-9 16"/><path d="M26 48h12v6H26z"/>',
+      '<path d="M18 56V22h28v34"/><path d="M14 22V12h7v5h7v-5h8v5h7v-5h7v10z"/><path d="M28 56V45a4 4 0 0 1 8 0v11M30 30h4"/>',
+      '<path d="M20 56V8"/><path d="M20 10h26l-8 8 8 8H20"/>',
+      '<path d="M8 46c8-4 16-4 24 0 8-4 16-4 24 0V20c-8-4-16-4-24 0-8-4-16-4-24 0z"/><path d="M32 20v26"/>'],
+    old: ['<path d="M6 40h52c-4 8-12 12-26 12S10 48 6 40z"/><path d="M6 40c-2-6 0-10 4-12M58 40c2-6 0-10-4-12"/><path d="M30 40V10M30 12l16 14H30"/>',
+      '<path d="M18 56c-4-16-2-34 8-44 10-6 20 4 22 18 2 10 0 18-4 26z"/><path d="M28 22v20M28 26l6-4M28 32l6 4M38 26v16M38 30l-4 4"/>',
+      '<path d="M14 40c0-16 8-26 18-26s18 10 18 26"/><path d="M14 40h36M32 14v26M24 40v9a8 8 0 0 0 16 0v-9"/>',
+      '<path d="M8 20c10 0 30 6 44 28 2 4-2 8-6 6C36 40 22 30 8 30z"/><path d="M8 20v10M16 21l-1 10M24 23l-2 10"/>']
+  };
+  const set = D[track] || D.vic;
+  return `<svg viewBox="0 0 64 64">${set[n % set.length]}</svg>`;
 }
 
 /* ---------- torn pages ---------- */
