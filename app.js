@@ -265,7 +265,7 @@ class NativeSR {
     try {
       const perm = await R.checkPermissions();
       if (perm.speechRecognition !== "granted" && (await R.requestPermissions()).speechRecognition !== "granted") { this.onerror?.({ error: "not-allowed" }); return this.end(); }
-      this.subs.push(await R.addListener("partialResults", d => { const m = (d?.matches || []).filter(Boolean); if (m.length) this.onresult?.({ results: [m.map(t => ({ transcript: t }))] }); }));
+      this.subs.push(await R.addListener("partialResults", d => { const m = d?.matches || []; if (m[0]) this.onresult?.({ results: [[m[0], ...m.slice(1).filter(Boolean)].map(t => ({ transcript: t }))] }); }));
       this.subs.push(await R.addListener("listeningState", d => { if (d?.status === "stopped") this.end(); }));
       await R.start({ language: this.lang, maxResults: 3, partialResults: true, popup: false });
     } catch (e) { this.onerror?.({ error: "aborted" }); this.end(); }
